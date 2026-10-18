@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const roles = ["Materials Engineer", "Founder @ PoomBot", "Hardware Tinkerer", "Taekwondo Champion", "Product Builder"];
+const roles = ["Entrepreneur", "Innovator", "Creator"];
 
 const projects = [
   { tag: "CEO · 2025—Now", title: "PoomBot", sub: "Martial arts AI startup", body: "AI/ML-powered digital twin platform for real-time motion analysis, technique feedback and expert mentorship — expanding access to skill development and reducing injury risk.", stack: ["AI/ML", "Motion Capture", "Digital Twin"] },
@@ -176,7 +176,7 @@ function Index() {
             <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />ONLINE · TORONTO, CA</p></Reveal>
             <Reveal delay={100}><h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl"><span className="animate-glitch inline-block">Sylvia</span><br /><span className="text-gradient">Wang.</span></h1></Reveal>
             <Reveal delay={200}><p className="mt-6 h-8 text-xl md:text-2xl"><Typer /></p></Reveal>
-            <Reveal delay={300}><p className="mt-6 max-w-lg text-lg text-muted-foreground">Materials Science & Engineering at the University of Toronto. I build at the intersection of hardware, AI and human performance.</p></Reveal>
+            <Reveal delay={300}><p className="mt-6 max-w-lg text-lg text-muted-foreground">Materials Science &amp; Engineering @ University of Toronto<br />Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator</p></Reveal>
             <Reveal delay={400}>
               <div className="mt-10 flex flex-wrap gap-4">
                 <a href="#projects" className="rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">Explore my work →</a>
