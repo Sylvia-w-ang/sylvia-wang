@@ -176,7 +176,7 @@ function Index() {
             <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />ONLINE · TORONTO, CA</p></Reveal>
             <Reveal delay={100}><h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl"><span className="animate-glitch inline-block">Sylvia</span><br /><span className="text-gradient">Wang.</span></h1></Reveal>
             <Reveal delay={200}><p className="mt-6 h-8 text-xl md:text-2xl"><Typer /></p></Reveal>
-            <Reveal delay={300}><p className="mt-6 max-w-lg text-lg text-muted-foreground">Materials Science &amp; Engineering @ University of Toronto<br />Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator</p></Reveal>
+            <Reveal delay={300}><p className="mt-6 whitespace-nowrap text-[clamp(0.6rem,2.2vw,1.125rem)] text-muted-foreground">Materials Science &amp; Engineering @ University of Toronto<br />Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator</p></Reveal>
             <Reveal delay={400}>
               <div className="mt-10 flex flex-wrap gap-4">
                 <a href="#projects" className="rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">Explore my work →</a>
@@ -190,10 +190,10 @@ function Index() {
             <div className="absolute inset-16 animate-floaty rounded-3xl glass glow flex flex-col items-center justify-center gap-2 rotate-6">
               <span className="font-mono text-xs text-muted-foreground">UofT · BASc + PEY</span>
               <span className="text-5xl font-bold text-gradient">MSE</span>
-              <span className="font-mono text-xs text-lime">2026 → 2031</span>
+              <span className="font-mono text-xs text-lime">2026 ~ 2031</span>
             </div>
-            {["⚙", "⚡", "🥋", "🧬"].map((e, i) => (
-              <span key={e} className="absolute animate-floaty text-3xl" style={{ animationDelay: `${i * 1.2}s`, top: `${[5, 20, 75, 80][i]}%`, left: `${[70, 0, 85, 10][i]}%` }}>{e}</span>
+            {["🚀", "🏀", "🎹", "🎨", "⚙", "⚡", "🥋", "🧬"].map((e, i) => (
+              <span key={e} className="absolute animate-floaty text-3xl" style={{ animationDelay: `${i * 0.7}s`, top: `${[4, 18, 76, 84, 30, 62, 88, 8][i]}%`, left: `${[68, 2, 86, 8, 88, 0, 46, 26][i]}%` }}>{e}</span>
             ))}
           </Reveal>
         </div>
