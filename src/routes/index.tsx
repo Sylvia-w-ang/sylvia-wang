@@ -61,11 +61,12 @@ function Particles() {
         if (d < 140) { p.x += dx / d * 1.5; p.y += dy / d * 1.5; }
       }
       for (let i = 0; i < pts.length; i++) {
+        const a = pts[i]!;
         for (let j = i + 1; j < pts.length; j++) {
-          const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-          if (d < 130) { ctx.globalAlpha = 1 - d / 130; ctx.strokeStyle = neon; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+          const b = pts[j]!; const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) { ctx.globalAlpha = 1 - d / 130; ctx.strokeStyle = neon; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
         }
-        ctx.globalAlpha = .9; ctx.fillStyle = neon; ctx.fillRect(pts[i].x - 1, pts[i].y - 1, 2, 2);
+        ctx.globalAlpha = .9; ctx.fillStyle = neon; ctx.fillRect(a.x - 1, a.y - 1, 2, 2);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -87,7 +88,7 @@ function CursorGlow() {
 function Typer() {
   const [i, setI] = useState(0); const [t, setT] = useState(""); const [del, setDel] = useState(false);
   useEffect(() => {
-    const full = roles[i % roles.length];
+    const full = roles[i % roles.length]!;
     const id = setTimeout(() => {
       if (!del && t === full) return setDel(true);
       if (del && t === "") { setDel(false); return setI(i + 1); }
@@ -101,7 +102,7 @@ function Typer() {
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const o = new IntersectionObserver(([e]) => e.isIntersecting && ref.current?.classList.add("in"), { threshold: .15 });
+    const o = new IntersectionObserver(([e]) => e?.isIntersecting && ref.current?.classList.add("in"), { threshold: .15 });
     o.observe(ref.current!); return () => o.disconnect();
   }, []);
   return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
@@ -128,7 +129,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const [n, setN] = useState(0); const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const o = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; o.disconnect(); const s = performance.now();
+      if (!e?.isIntersecting) return; o.disconnect(); const s = performance.now();
       const f = (t: number) => { const p = Math.min(1, (t - s) / 1500); setN(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f); };
       requestAnimationFrame(f);
     });
