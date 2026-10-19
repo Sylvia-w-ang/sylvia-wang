@@ -26,11 +26,17 @@ const projects = [
 ];
 
 const experience = [
-  ["Head of Student Advisory", "iPerform Education", "2026 — Present", "Vancouver, BC"],
-  ["Ambassador", "YELL Canada", "2026 — Present", "Vancouver, BC"],
-  ["Apprentice", "Creative Destruction Lab", "2026", "Vancouver, BC"],
-  ["Math & Science Tutor", "Self-Employed", "2024 — 2026", "Burnaby, BC"],
-  ["Social Media Marketing Intern", "Gogolook", "2025", "Taipei, Taiwan"],
+  { role: "Head of Student Advisory", org: "iPerform Education", date: "2026 — Present", loc: "Vancouver, BC" },
+  { role: "Ambassador", org: "YELL Canada", date: "2026 — Present", loc: "Vancouver, BC" },
+  { role: "Operations Director & Staff Instructor", org: "University of Toronto Taekwondo Organization", date: "2026 — Present", loc: "Toronto, ON" },
+  { role: "Sports and Wellness Director", org: "University of Toronto Materials Science and Engineering Club", date: "2026 — Present", loc: "Toronto, ON" },
+  { role: "Apprentice", org: "Creative Destruction Lab", date: "2026", loc: "Vancouver, BC" },
+  { role: "Co-Founder & Co-President", org: "Burnaby Mountain Secondary School Business Club", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "CRA-Certified Tax Preparer", org: "Burnaby Mountain Secondary School Tax Clinic", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "Math & Science Tutor", org: "Self-Employed", date: "2024 — 2026", loc: "Burnaby, BC" },
+  { role: "Social Media Marketing Intern", org: "Gogolook", date: "2025", loc: "Taipei, Taiwan" },
+  { role: "Summer Camps Leader", org: "SFU Camps", date: "2025", loc: "Burnaby, BC" },
+  { role: "Pharmacist Assistant", org: "Shoppers Drug Mart", date: "2024", loc: "Burnaby, BC" },
 ];
 
 const awards = [
@@ -121,14 +127,13 @@ function SkillTicker() {
   );
 }
 
-function Stat({ prefix = "", n, suffix = "", label, index, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; index: number; delay?: number }) {
+function Stat({ prefix = "", n, suffix = "", label, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
       <div className="group relative flex h-full min-h-[220px] flex-col justify-between border-l border-t bg-transparent p-7 transition-colors duration-300 hover:bg-neon/5 md:p-8">
         <span className="pointer-events-none absolute right-0 top-0 size-6 border-r-2 border-t-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
         <span className="pointer-events-none absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
-        <span className="font-mono text-xs tracking-[0.3em] text-muted-foreground transition-colors duration-300 group-hover:text-lime">{String(index + 1).padStart(2, "0")}</span>
-        <p className="mt-8 text-5xl font-bold leading-none text-foreground transition-colors duration-300 group-hover:text-neon md:text-6xl">
+        <p className="text-5xl font-bold leading-none text-foreground transition-colors duration-300 group-hover:text-neon md:text-6xl">
           {prefix && <span className="mr-3 align-middle font-mono text-lg font-semibold text-muted-foreground">{prefix}</span>}
           <Counter to={n} suffix={suffix} />
         </p>
