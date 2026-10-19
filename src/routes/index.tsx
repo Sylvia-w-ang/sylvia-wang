@@ -29,10 +29,10 @@ const experience = [
   { role: "Head of Student Advisory", org: "iPerform Education", date: "2026 — Present", loc: "Vancouver, BC" },
   { role: "Ambassador", org: "YELL Canada", date: "2026 — Present", loc: "Vancouver, BC" },
   { role: "Operations Director & Staff Instructor", org: "University of Toronto Taekwondo Organization", date: "2026 — Present", loc: "Toronto, ON" },
-  { role: "Sports and Wellness Director", org: "University of Toronto Materials Science and Engineering Club", date: "2026 — Present", loc: "Toronto, ON" },
-  { role: "Apprentice", org: "Creative Destruction Lab", date: "2026", loc: "Vancouver, BC" },
-  { role: "Co-Founder & Co-President", org: "Burnaby Mountain Secondary School Business Club", date: "2025 — 2026", loc: "Burnaby, BC" },
-  { role: "CRA-Certified Tax Preparer", org: "Burnaby Mountain Secondary School Tax Clinic", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "Sports and Wellness Director", org: "Materials Science and Engineering Club, University of Toronto ", date: "2026 — Present", loc: "Toronto, ON" },
+  { role: "Apprentice", org: "Creative Destruction Lab Vancouver", date: "2026", loc: "Vancouver, BC" },
+  { role: "Co-Founder & Co-President", org: "Business Club, Burnaby Mountain Secondary School", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "CRA-Certified Tax Preparer", org: "Tax Clinic, Burnaby Mountain Secondary School ", date: "2025 — 2026", loc: "Burnaby, BC" },
   { role: "Math & Science Tutor", org: "Self-Employed", date: "2024 — 2026", loc: "Burnaby, BC" },
   { role: "Social Media Marketing Intern", org: "Gogolook", date: "2025", loc: "Taipei, Taiwan" },
   { role: "Summer Camps Leader", org: "SFU Camps", date: "2025", loc: "Burnaby, BC" },
@@ -302,7 +302,7 @@ function Index() {
       <Section id="contact" label="init_connection()" title="Let's build something.">
         <Reveal>
           <Tilt className="p-10 md:p-14">
-            <p className="max-w-xl text-lg text-muted-foreground">Open to internships, research, collaborations and startup conversations.</p>
+            <p className="max-w-xl text-lg text-muted-foreground">Open to internships, research, collaborations, chats...</p>
             <div className="mt-8 grid gap-4 font-mono md:grid-cols-3">
               <a href="mailto:wangsylvia15@gmail.com" className="rounded-xl border border-border p-4 transition hover:border-neon hover:text-neon">✉ wangsylvia15@gmail.com</a>
               <a href="https://www.linkedin.com/in/wang-sylvia" target="_blank" rel="noreferrer" className="rounded-xl border border-border p-4 transition hover:border-lime hover:text-lime">in/ wang-sylvia</a>
