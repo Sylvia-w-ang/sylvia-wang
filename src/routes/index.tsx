@@ -294,7 +294,7 @@ function Index() {
       <Section id="awards" label="achievements.log" title="Trophies">
         <div className="grid gap-4 md:grid-cols-2">
           {awards.map((a, i) => (
-            <Reveal key={a} delay={(i % 2) * 100}><div className="flex items-center gap-4 rounded-xl border border-border p-4 transition hover:bg-muted"><span className="font-mono text-amber">#{String(i + 1).padStart(2, "0")}</span>{a}</div></Reveal>
+            <Reveal key={a} delay={(i % 2) * 100}><div className="flex items-center gap-4 rounded-xl border border-border p-4 transition hover:bg-muted"><span className="font-mono text-amber">◆</span>{a}</div></Reveal>
           ))}
         </div>
       </Section>
