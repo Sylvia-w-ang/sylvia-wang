@@ -26,11 +26,17 @@ const projects = [
 ];
 
 const experience = [
-  ["Head of Student Advisory", "iPerform Education", "2026 — Present", "Vancouver, BC"],
-  ["Ambassador", "YELL Canada", "2026 — Present", "Vancouver, BC"],
-  ["Apprentice", "Creative Destruction Lab", "2026", "Vancouver, BC"],
-  ["Math & Science Tutor", "Self-Employed", "2024 — 2026", "Burnaby, BC"],
-  ["Social Media Marketing Intern", "Gogolook", "2025", "Taipei, Taiwan"],
+  { role: "Head of Student Advisory", org: "iPerform Education", date: "2026 — Present", loc: "Vancouver, BC" },
+  { role: "Ambassador", org: "YELL Canada", date: "2026 — Present", loc: "Vancouver, BC" },
+  { role: "Operations Director & Staff Instructor", org: "University of Toronto Taekwondo Organization", date: "2026 — Present", loc: "Toronto, ON" },
+  { role: "Sports and Wellness Director", org: "University of Toronto Materials Science and Engineering Club", date: "2026 — Present", loc: "Toronto, ON" },
+  { role: "Apprentice", org: "Creative Destruction Lab", date: "2026", loc: "Vancouver, BC" },
+  { role: "Co-Founder & Co-President", org: "Burnaby Mountain Secondary School Business Club", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "CRA-Certified Tax Preparer", org: "Burnaby Mountain Secondary School Tax Clinic", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "Math & Science Tutor", org: "Self-Employed", date: "2024 — 2026", loc: "Burnaby, BC" },
+  { role: "Social Media Marketing Intern", org: "Gogolook", date: "2025", loc: "Taipei, Taiwan" },
+  { role: "Summer Camps Leader", org: "SFU Camps", date: "2025", loc: "Burnaby, BC" },
+  { role: "Pharmacist Assistant", org: "Shoppers Drug Mart", date: "2024", loc: "Burnaby, BC" },
 ];
 
 const awards = [
@@ -121,14 +127,13 @@ function SkillTicker() {
   );
 }
 
-function Stat({ prefix = "", n, suffix = "", label, index, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; index: number; delay?: number }) {
+function Stat({ prefix = "", n, suffix = "", label, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
       <div className="group relative flex h-full min-h-[220px] flex-col justify-between border-l border-t bg-transparent p-7 transition-colors duration-300 hover:bg-neon/5 md:p-8">
         <span className="pointer-events-none absolute right-0 top-0 size-6 border-r-2 border-t-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
         <span className="pointer-events-none absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
-        <span className="font-mono text-xs tracking-[0.3em] text-muted-foreground transition-colors duration-300 group-hover:text-lime">{String(index + 1).padStart(2, "0")}</span>
-        <p className="mt-8 text-5xl font-bold leading-none text-foreground transition-colors duration-300 group-hover:text-neon md:text-6xl">
+        <p className="text-5xl font-bold leading-none text-foreground transition-colors duration-300 group-hover:text-neon md:text-6xl">
           {prefix && <span className="mr-3 align-middle font-mono text-lg font-semibold text-muted-foreground">{prefix}</span>}
           <Counter to={n} suffix={suffix} />
         </p>
@@ -244,7 +249,7 @@ function Index() {
       <section className="mx-auto max-w-4xl px-6 py-20">
         <div className="grid border-b border-r border-border/60 sm:grid-cols-2">
           {stats.map((s, i) => (
-            <Stat key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} index={i} delay={i * 100} />
+            <Stat key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} delay={i * 100} />
           ))}
         </div>
       </section>
@@ -268,27 +273,28 @@ function Index() {
 
       <Section id="experience" label="experience.log" title="Where I've been">
         <div className="relative border-l border-neon/30 pl-8">
-          {experience.map(([r, o, d, l], i) => (
-            <Reveal key={r} delay={i * 80} className="relative mb-10">
+          {experience.map((e, i) => (
+            <Reveal key={e.role} delay={i * 60} className="relative mb-10">
               <span className="absolute -left-[37px] top-2 size-3 rounded-full bg-neon glow" />
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-2xl font-bold">{r}</h3><span className="font-mono text-xs text-lime">{d}</span>
+              <div className="flex justify-between gap-6">
+                <div>
+                  <h3 className="text-2xl font-bold">{e.role}</h3>
+                  <p className="text-muted-foreground">{e.org}</p>
+                </div>
+                <div className="shrink-0 text-right font-mono text-xs">
+                  <p className="text-lime">{e.date}</p>
+                  <p className="mt-1 text-muted-foreground">{e.loc}</p>
+                </div>
               </div>
-              <p className="text-muted-foreground">{o} · {l}</p>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10 grid gap-4 md:grid-cols-3">
-          {["Business Club — Co-Founder & Co-President", "Taekwondo UofT — Operations Director & Instructor", "MSE Club · CRA-Certified Tax Preparer"].map((t) => (
-            <Tilt key={t} className="p-5 font-mono text-sm">{t}</Tilt>
-          ))}
-        </Reveal>
       </Section>
 
       <Section id="awards" label="achievements.log" title="Trophies">
         <div className="grid gap-4 md:grid-cols-2">
           {awards.map((a, i) => (
-            <Reveal key={a} delay={(i % 2) * 100}><div className="flex items-center gap-4 rounded-xl border border-border p-4 transition hover:bg-muted"><span className="font-mono text-amber">#{String(i + 1).padStart(2, "0")}</span>{a}</div></Reveal>
+            <Reveal key={a} delay={(i % 2) * 100}><div className="flex items-center gap-4 rounded-xl border border-border p-4 transition hover:bg-muted"><span className="font-mono text-amber">◆</span>{a}</div></Reveal>
           ))}
         </div>
       </Section>
