@@ -173,7 +173,7 @@ function Index() {
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-24 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />ONLINE · TORONTO, CA</p></Reveal>
+            <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />TORONTO, CANADA</p></Reveal>
             <Reveal delay={100}><h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl"><span className="animate-glitch inline-block">Sylvia</span><br /><span className="text-gradient">Wang.</span></h1></Reveal>
             <Reveal delay={200}><p className="mt-6 h-8 text-xl md:text-2xl"><Typer /></p></Reveal>
             <Reveal delay={300}><p className="mt-6 whitespace-nowrap text-[clamp(0.6rem,2.2vw,1.125rem)] text-muted-foreground">Materials Science &amp; Engineering @ University of Toronto<br />Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator</p></Reveal>
@@ -188,7 +188,7 @@ function Index() {
             <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-neon/40" />
             <div className="absolute inset-8 animate-spin-slow rounded-full border border-lime/30 [animation-direction:reverse]" />
             <div className="absolute inset-16 animate-floaty rounded-3xl glass glow flex flex-col items-center justify-center gap-2 rotate-6">
-              <span className="font-mono text-xs text-muted-foreground">UofT · BASc + PEY</span>
+              <span className="font-mono text-xs text-muted-foreground">UofT · BASc</span>
               <span className="text-5xl font-bold text-gradient">MSE</span>
               <span className="font-mono text-xs text-lime">2026 ~ 2031</span>
             </div>
