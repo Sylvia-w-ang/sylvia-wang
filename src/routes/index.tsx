@@ -38,7 +38,14 @@ const awards = [
   "Taekwondo · 2026 Canadian Nationals Bronze", "5× BC Provincial Champion", "Piano · 2nd Place RCM Level 10", "Top Business Student Award", "Gold Cord Recipient",
 ];
 
-const skills = ["Arduino", "Breadboarding", "Soldering", "Tinkercad", "Java", "C++", "GitHub", "Unity", "Photoshop", "Canva", "Flutter", "CAD"];
+const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop"];
+
+const stats = [
+  { prefix: "Top", n: 1, suffix: "%", label: "International Challenge on Informatics & Computational Thinking" },
+  { prefix: "", n: 5, suffix: "×", label: "BC Taekwondo Provincial Champion" },
+  { prefix: "", n: 20, suffix: "K CAD", label: "McGill University Entrance Scholarship" },
+  { prefix: "", n: 10, suffix: "", label: "Illustrated Books Published" },
+];
 
 function Particles() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -97,6 +104,36 @@ function Typer() {
     return () => clearTimeout(id);
   }, [t, del, i]);
   return <span className="font-mono text-neon">{"> "}{t}<span className="animate-blink">▋</span></span>;
+}
+
+function SkillTicker() {
+  return (
+    <div className="ticker-fade relative w-full overflow-hidden border-y border-border bg-surface/80 py-5">
+      <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
+        {[...skills, ...skills, ...skills, ...skills].map((s, i) => (
+          <span key={i} className="flex items-center gap-8">
+            <span className={`font-mono text-xl font-bold tracking-tight md:text-3xl ${i % 3 === 0 ? "text-neon" : i % 3 === 1 ? "text-lime" : "text-amber"}`}>{s}</span>
+            <span className="text-xs text-muted-foreground">◆</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Checker({ prefix = "", n, suffix = "", label, filled, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; filled: boolean; delay?: number }) {
+  return (
+    <Reveal delay={delay} className="h-full">
+      <div className={`group relative flex h-full min-h-[190px] flex-col justify-between p-7 transition-all duration-300 hover:-translate-y-1 hover:glow md:p-8 ${filled ? "bg-neon/10" : "checker-bg"}`}>
+        <span className={`font-mono text-xs tracking-[0.3em] ${filled ? "text-lime" : "text-muted-foreground"}`}>{filled ? "◆◆◆" : "◇◇◇"}</span>
+        <p className={`mt-8 text-5xl font-bold leading-none md:text-6xl ${filled ? "text-neon" : "text-lime"}`}>
+          {prefix && <span className="mr-3 align-middle font-mono text-lg font-semibold text-muted-foreground">{prefix}</span>}
+          <Counter to={n} suffix={suffix} />
+        </p>
+        <p className="mt-4 font-mono text-xs uppercase leading-relaxed tracking-wide text-muted-foreground">{label}</p>
+      </div>
+    </Reveal>
+  );
 }
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -169,9 +206,10 @@ function Index() {
         </div>
       </nav>
 
-      <header id="top" className="relative flex min-h-screen items-center">
+      <header id="top" className="relative flex min-h-screen flex-col">
         <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-24 md:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 pb-8 pt-24">
+          <div className="grid w-full items-center gap-12 md:grid-cols-[1.4fr_1fr]">
           <div>
             <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />TORONTO, CANADA</p></Reveal>
             <Reveal delay={100}><h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl"><span className="animate-glitch inline-block">Sylvia</span><br /><span className="text-gradient">Wang.</span></h1></Reveal>
@@ -196,19 +234,17 @@ function Index() {
               <span key={e} className="absolute animate-floaty text-3xl" style={{ animationDelay: `${i * 0.7}s`, top: `${[4, 18, 76, 84, 30, 62, 88, 8][i]}%`, left: `${[68, 2, 86, 8, 88, 0, 46, 26][i]}%` }}>{e}</span>
             ))}
           </Reveal>
+          </div>
         </div>
+        <SkillTicker />
       </header>
 
-      <div className="border-y border-border bg-surface/80 py-4 font-mono text-sm overflow-hidden">
-        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
-          {[...awards, ...awards].map((a, i) => <span key={i} className="flex items-center gap-3"><span className={i % 3 === 0 ? "text-lime" : i % 3 === 1 ? "text-neon" : "text-amber"}>▲</span>{a}</span>)}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
+          {stats.map((s, i) => (
+            <Checker key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} filled={(Math.floor(i / 2) + (i % 2)) % 2 === 0} delay={i * 100} />
+          ))}
         </div>
-      </div>
-
-      <section className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 py-20 md:grid-cols-4">
-        {[[5, "×", "BC Provincial Champion"], [20, "K", "McGill Scholarship"], [1, "%", "Top Informatics Worldwide"], [5, "+", "Ventures & Teams"]].map(([n, s, l], i) => (
-          <Reveal key={i} delay={i * 100}><Tilt className="p-6"><p className="text-5xl font-bold text-neon"><Counter to={n as number} suffix={s as string} /></p><p className="mt-2 font-mono text-xs text-muted-foreground">{l}</p></Tilt></Reveal>
-        ))}
       </section>
 
       <Section id="projects" label="projects.deploy()" title="Things I build">
@@ -247,13 +283,8 @@ function Index() {
         </Reveal>
       </Section>
 
-      <Section id="awards" label="stack + achievements" title="Toolkit & trophies">
-        <div className="flex flex-wrap gap-3">
-          {skills.map((s, i) => (
-            <Reveal key={s} delay={i * 40}><span className="inline-block cursor-default rounded-xl glass px-5 py-3 font-mono transition hover:-translate-y-1 hover:border-lime hover:text-lime">{s}</span></Reveal>
-          ))}
-        </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
+      <Section id="awards" label="achievements.log" title="Trophies">
+        <div className="grid gap-4 md:grid-cols-2">
           {awards.map((a, i) => (
             <Reveal key={a} delay={(i % 2) * 100}><div className="flex items-center gap-4 rounded-xl border border-border p-4 transition hover:bg-muted"><span className="font-mono text-amber">#{String(i + 1).padStart(2, "0")}</span>{a}</div></Reveal>
           ))}
