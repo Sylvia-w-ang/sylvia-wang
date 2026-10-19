@@ -38,13 +38,13 @@ const awards = [
   "Taekwondo · 2026 Canadian Nationals Bronze", "5× BC Provincial Champion", "Piano · 2nd Place RCM Level 10", "Top Business Student Award", "Gold Cord Recipient",
 ];
 
-const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop"];
+const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop", "Excel", "Canva"];
 
 const stats = [
   { prefix: "Top", n: 1, suffix: "%", label: "International Challenge on Informatics & Computational Thinking" },
   { prefix: "", n: 5, suffix: "×", label: "BC Taekwondo Provincial Champion" },
   { prefix: "", n: 20, suffix: "K CAD", label: "McGill University Entrance Scholarship" },
-  { prefix: "", n: 10, suffix: "", label: "Illustrated Books Published" },
+  { prefix: "", n: 10, suffix: "+", label: "Illustrated Books Published" },
 ];
 
 function Particles() {
@@ -121,12 +121,14 @@ function SkillTicker() {
   );
 }
 
-function Checker({ prefix = "", n, suffix = "", label, filled, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; filled: boolean; delay?: number }) {
+function Stat({ prefix = "", n, suffix = "", label, index, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; index: number; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
-      <div className={`group relative flex h-full min-h-[220px] flex-col justify-between p-7 transition-all duration-300 hover:-translate-y-1 hover:glow sm:aspect-square md:p-8 ${filled ? "bg-neon/10" : "checker-bg"}`}>
-        <span className={`font-mono text-xs tracking-[0.3em] ${filled ? "text-lime" : "text-muted-foreground"}`}>{filled ? "◆◆◆" : "◇◇◇"}</span>
-        <p className={`mt-8 text-5xl font-bold leading-none md:text-6xl ${filled ? "text-neon" : "text-lime"}`}>
+      <div className="group relative flex h-full min-h-[220px] flex-col justify-between border-l border-t bg-transparent p-7 transition-colors duration-300 hover:bg-neon/5 md:p-8">
+        <span className="pointer-events-none absolute right-0 top-0 size-6 border-r-2 border-t-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
+        <span className="pointer-events-none absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
+        <span className="font-mono text-xs tracking-[0.3em] text-muted-foreground transition-colors duration-300 group-hover:text-lime">{String(index + 1).padStart(2, "0")}</span>
+        <p className="mt-8 text-5xl font-bold leading-none text-foreground transition-colors duration-300 group-hover:text-neon md:text-6xl">
           {prefix && <span className="mr-3 align-middle font-mono text-lg font-semibold text-muted-foreground">{prefix}</span>}
           <Counter to={n} suffix={suffix} />
         </p>
@@ -239,10 +241,10 @@ function Index() {
         <SkillTicker />
       </header>
 
-      <section className="mx-auto max-w-3xl px-6 py-20">
-        <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
+      <section className="mx-auto max-w-4xl px-6 py-20">
+        <div className="grid border-b border-r border-border/60 sm:grid-cols-2">
           {stats.map((s, i) => (
-            <Checker key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} filled={(Math.floor(i / 2) + (i % 2)) % 2 === 0} delay={i * 100} />
+            <Stat key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} index={i} delay={i * 100} />
           ))}
         </div>
       </section>
