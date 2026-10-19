@@ -35,7 +35,7 @@ const experience = [
   { role: "CRA-Certified Tax Preparer", org: "Tax Clinic, Burnaby Mountain Secondary School ", date: "2025 — 2026", loc: "Burnaby, BC" },
   { role: "Math & Science Tutor", org: "Self-Employed", date: "2024 — 2026", loc: "Burnaby, BC" },
   { role: "Social Media Marketing Intern", org: "Gogolook", date: "2025", loc: "Taipei, Taiwan" },
-  { role: "Summer Camps Leader", org: "SFU Camps", date: "2025", loc: "Burnaby, BC" },
+  { role: "Summer Camp Leader", org: "SFU Camps", date: "2025", loc: "Burnaby, BC" },
   { role: "Pharmacist Assistant", org: "Shoppers Drug Mart", date: "2024", loc: "Burnaby, BC" },
 ];
 
