@@ -249,7 +249,7 @@ function Index() {
       <section className="mx-auto max-w-4xl px-6 py-20">
         <div className="grid border-b border-r border-border/60 sm:grid-cols-2">
           {stats.map((s, i) => (
-            <Stat key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} index={i} delay={i * 100} />
+            <Stat key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} delay={i * 100} />
           ))}
         </div>
       </section>
