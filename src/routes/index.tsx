@@ -273,21 +273,22 @@ function Index() {
 
       <Section id="experience" label="experience.log" title="Where I've been">
         <div className="relative border-l border-neon/30 pl-8">
-          {experience.map(([r, o, d, l], i) => (
-            <Reveal key={r} delay={i * 80} className="relative mb-10">
+          {experience.map((e, i) => (
+            <Reveal key={e.role} delay={i * 60} className="relative mb-10">
               <span className="absolute -left-[37px] top-2 size-3 rounded-full bg-neon glow" />
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-2xl font-bold">{r}</h3><span className="font-mono text-xs text-lime">{d}</span>
+              <div className="flex justify-between gap-6">
+                <div>
+                  <h3 className="text-2xl font-bold">{e.role}</h3>
+                  <p className="text-muted-foreground">{e.org}</p>
+                </div>
+                <div className="shrink-0 text-right font-mono text-xs">
+                  <p className="text-lime">{e.date}</p>
+                  <p className="mt-1 text-muted-foreground">{e.loc}</p>
+                </div>
               </div>
-              <p className="text-muted-foreground">{o} · {l}</p>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10 grid gap-4 md:grid-cols-3">
-          {["Business Club — Co-Founder & Co-President", "Taekwondo UofT — Operations Director & Instructor", "MSE Club · CRA-Certified Tax Preparer"].map((t) => (
-            <Tilt key={t} className="p-5 font-mono text-sm">{t}</Tilt>
-          ))}
-        </Reveal>
       </Section>
 
       <Section id="awards" label="achievements.log" title="Trophies">
