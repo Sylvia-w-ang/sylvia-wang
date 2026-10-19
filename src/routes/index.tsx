@@ -124,7 +124,7 @@ function SkillTicker() {
 function Checker({ prefix = "", n, suffix = "", label, filled, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; filled: boolean; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
-      <div className={`group relative flex h-full min-h-[190px] flex-col justify-between p-7 transition-all duration-300 hover:-translate-y-1 hover:glow md:p-8 ${filled ? "bg-neon/10" : "checker-bg"}`}>
+      <div className={`group relative flex h-full min-h-[220px] flex-col justify-between p-7 transition-all duration-300 hover:-translate-y-1 hover:glow sm:aspect-square md:p-8 ${filled ? "bg-neon/10" : "checker-bg"}`}>
         <span className={`font-mono text-xs tracking-[0.3em] ${filled ? "text-lime" : "text-muted-foreground"}`}>{filled ? "◆◆◆" : "◇◇◇"}</span>
         <p className={`mt-8 text-5xl font-bold leading-none md:text-6xl ${filled ? "text-neon" : "text-lime"}`}>
           {prefix && <span className="mr-3 align-middle font-mono text-lg font-semibold text-muted-foreground">{prefix}</span>}
@@ -239,7 +239,7 @@ function Index() {
         <SkillTicker />
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section className="mx-auto max-w-3xl px-6 py-20">
         <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
           {stats.map((s, i) => (
             <Checker key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} filled={(Math.floor(i / 2) + (i % 2)) % 2 === 0} delay={i * 100} />
