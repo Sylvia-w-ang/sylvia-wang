@@ -344,7 +344,7 @@ function Index() {
         </div>
       </Section>
 
-      <footer className="border-t border-border py-8 text-center font-mono text-xs text-muted-foreground">© 2026 Sylvia Wang · built with curiosity</footer>
+      <footer className="border-t border-border py-8 text-center font-mono text-xs text-muted-foreground">© 2026 Sylvia Wang</footer>
     </div>
   );
 }
