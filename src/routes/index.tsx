@@ -127,6 +127,40 @@ function SkillTicker() {
   );
 }
 
+const orgs = [
+  { name: "University of Toronto", domain: "utoronto.ca" },
+  { name: "Creative Destruction Lab", domain: "creativedestructionlab.com" },
+  { name: "iPerform Education", domain: "iperformeducation.com" },
+  { name: "YELL Canada", domain: "yellcanada.org" },
+  { name: "Gogolook", domain: "gogolook.com" },
+  { name: "Shoppers Drug Mart", domain: "shoppersdrugmart.ca" },
+  { name: "SFU Camps", domain: "sfu.ca" },
+  { name: "Burnaby Mountain Secondary", domain: "burnabyschools.ca" },
+];
+
+function LogoTicker() {
+  return (
+    <div className="mt-12">
+      <p className="mb-5 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">Organizations I've been part of</p>
+      <div className="ticker-fade relative w-full overflow-hidden border-y border-border/60 py-6">
+        <div className="flex w-max animate-marquee items-center gap-14 whitespace-nowrap">
+          {[...orgs, ...orgs, ...orgs].map((o, i) => (
+            <div key={i} className="group flex items-center gap-3 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0">
+              <img
+                src={`https://www.google.com/s2/favicons?domain=${o.domain}&sz=128`}
+                alt={`${o.name} logo`}
+                loading="lazy"
+                className="h-9 w-9 rounded-sm bg-foreground/95 object-contain p-1"
+              />
+              <span className="font-display text-base font-semibold tracking-tight text-foreground">{o.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Stat({ prefix = "", n, suffix = "", label, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
@@ -249,6 +283,7 @@ function Index() {
             <Stat key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} delay={i * 100} />
           ))}
         </div>
+        <LogoTicker />
       </section>
 
       <Section id="projects" label="projects.deploy()" title="Things I build">
