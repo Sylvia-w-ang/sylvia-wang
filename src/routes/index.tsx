@@ -300,10 +300,10 @@ function Index() {
         <Reveal>
           <div className="text-center">
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Open to internships, research, collaborations, chats... If you're building something at the intersection of materials, design and technology — I'd love to hear about it.
+              Open to internships, research, collaborations, chats...
             </p>
             <a href="mailto:wangsylvia15@gmail.com" className="mt-8 inline-block rounded-full bg-primary px-8 py-3.5 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">
-              Say hello →
+              Shoot me an email →
             </a>
           </div>
         </Reveal>
