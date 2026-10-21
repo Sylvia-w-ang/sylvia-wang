@@ -1,3 +1,4 @@
+import sdmLogo from "@/assets/shoppers-drug-mart.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
@@ -127,13 +128,13 @@ function SkillTicker() {
   );
 }
 
-const orgs = [
+const orgs: { name: string; domain: string; src?: string; wordmark?: boolean }[] = [
   { name: "University of Toronto", domain: "utoronto.ca" },
   { name: "University of British Columbia", domain: "ubc.ca" },
   { name: "Creative Destruction Lab", domain: "creativedestructionlab.com" },
   { name: "YELL Canada", domain: "yellcanada.org" },
   { name: "Gogolook", domain: "gogolook.com" },
-  { name: "Shoppers Drug Mart", domain: "shoppersdrugmart.ca" },
+  { name: "Shoppers Drug Mart", domain: "shoppersdrugmart.ca", src: sdmLogo.url, wordmark: true },
   { name: "SFU Camps", domain: "sfu.ca" },
   { name: "Burnaby Mountain Secondary", domain: "burnabyschools.ca" },
 ];
@@ -147,12 +148,12 @@ function LogoTicker() {
           {[...orgs, ...orgs, ...orgs].map((o, i) => (
             <div key={i} className="group flex items-center gap-4 opacity-60 grayscale transition duration-500 hover:opacity-100 hover:grayscale-0">
               <img
-                src={`https://www.google.com/s2/favicons?domain=${o.domain}&sz=256`}
+                src={o.src ?? `https://www.google.com/s2/favicons?domain=${o.domain}&sz=256`}
                 alt={`${o.name} logo`}
                 loading="lazy"
-                className="h-16 w-16 object-contain md:h-20 md:w-20"
+                className={o.wordmark ? "h-12 w-auto object-contain md:h-14" : "h-16 w-16 object-contain md:h-20 md:w-20"}
               />
-              <span className="font-display text-lg font-semibold tracking-tight text-foreground md:text-xl">{o.name}</span>
+              {!o.wordmark && <span className="font-display text-lg font-semibold tracking-tight text-foreground md:text-xl">{o.name}</span>}
             </div>
           ))}
         </div>
