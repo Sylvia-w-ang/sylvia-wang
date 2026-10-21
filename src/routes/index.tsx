@@ -129,8 +129,8 @@ function SkillTicker() {
 
 const orgs = [
   { name: "University of Toronto", domain: "utoronto.ca" },
+  { name: "University of British Columbia", domain: "ubc.ca" },
   { name: "Creative Destruction Lab", domain: "creativedestructionlab.com" },
-  { name: "iPerform Education", domain: "iperformeducation.com" },
   { name: "YELL Canada", domain: "yellcanada.org" },
   { name: "Gogolook", domain: "gogolook.com" },
   { name: "Shoppers Drug Mart", domain: "shoppersdrugmart.ca" },
@@ -140,19 +140,19 @@ const orgs = [
 
 function LogoTicker() {
   return (
-    <div className="mt-12">
-      <p className="mb-5 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">Organizations I've been part of</p>
-      <div className="ticker-fade relative w-full overflow-hidden border-y border-border/60 py-6">
-        <div className="flex w-max animate-marquee items-center gap-14 whitespace-nowrap">
+    <div className="mt-16">
+      <p className="mb-8 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">Organizations I've been part of</p>
+      <div className="ticker-fade relative w-full overflow-hidden py-4">
+        <div className="flex w-max animate-marquee items-center gap-20 whitespace-nowrap">
           {[...orgs, ...orgs, ...orgs].map((o, i) => (
-            <div key={i} className="group flex items-center gap-3 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0">
+            <div key={i} className="group flex items-center gap-4 opacity-60 grayscale transition duration-500 hover:opacity-100 hover:grayscale-0">
               <img
-                src={`https://www.google.com/s2/favicons?domain=${o.domain}&sz=128`}
+                src={`https://www.google.com/s2/favicons?domain=${o.domain}&sz=256`}
                 alt={`${o.name} logo`}
                 loading="lazy"
-                className="h-9 w-9 rounded-sm bg-foreground/95 object-contain p-1"
+                className="h-16 w-16 object-contain md:h-20 md:w-20"
               />
-              <span className="font-display text-base font-semibold tracking-tight text-foreground">{o.name}</span>
+              <span className="font-display text-lg font-semibold tracking-tight text-foreground md:text-xl">{o.name}</span>
             </div>
           ))}
         </div>
