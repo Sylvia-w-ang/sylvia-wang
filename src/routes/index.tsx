@@ -1,4 +1,10 @@
 import sdmLogo from "@/assets/shoppers-drug-mart.png.asset.json";
+import uoftLogo from "@/assets/uoft.png.asset.json";
+import ubcLogo from "@/assets/ubc.png.asset.json";
+import cdlLogo from "@/assets/cdl.svg.asset.json";
+import yellLogo from "@/assets/yell.png.asset.json";
+import gogoLogo from "@/assets/gogolook.svg.asset.json";
+import sfuLogo from "@/assets/sfu.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
@@ -128,15 +134,14 @@ function SkillTicker() {
   );
 }
 
-const orgs: { name: string; domain: string; src?: string; wordmark?: boolean }[] = [
-  { name: "University of Toronto", domain: "utoronto.ca" },
-  { name: "University of British Columbia", domain: "ubc.ca" },
-  { name: "Creative Destruction Lab", domain: "creativedestructionlab.com" },
-  { name: "YELL Canada", domain: "yellcanada.org" },
-  { name: "Gogolook", domain: "gogolook.com" },
-  { name: "Shoppers Drug Mart", domain: "shoppersdrugmart.ca", src: sdmLogo.url, wordmark: true },
-  { name: "SFU Camps", domain: "sfu.ca" },
-  { name: "Burnaby Mountain Secondary", domain: "burnabyschools.ca" },
+const orgs = [
+  { name: "University of Toronto", src: uoftLogo.url },
+  { name: "University of British Columbia", src: ubcLogo.url },
+  { name: "Creative Destruction Lab", src: cdlLogo.url },
+  { name: "YELL Canada", src: yellLogo.url },
+  { name: "Gogolook", src: gogoLogo.url },
+  { name: "Simon Fraser University", src: sfuLogo.url },
+  { name: "Shoppers Drug Mart", src: sdmLogo.url },
 ];
 
 function LogoTicker() {
@@ -146,14 +151,13 @@ function LogoTicker() {
       <div className="ticker-fade relative w-full overflow-hidden py-4">
         <div className="flex w-max animate-marquee items-center gap-20 whitespace-nowrap">
           {[...orgs, ...orgs, ...orgs].map((o, i) => (
-            <div key={i} className="group flex items-center gap-4 opacity-60 grayscale transition duration-500 hover:opacity-100 hover:grayscale-0">
+            <div key={i} className="flex items-center opacity-60 brightness-0 invert transition duration-500 hover:opacity-100">
               <img
-                src={o.src ?? `https://www.google.com/s2/favicons?domain=${o.domain}&sz=256`}
+                src={o.src}
                 alt={`${o.name} logo`}
                 loading="lazy"
-                className={o.wordmark ? "h-12 w-auto object-contain md:h-14" : "h-16 w-16 object-contain md:h-20 md:w-20"}
+                className="h-12 w-auto max-w-[240px] object-contain md:h-14"
               />
-              {!o.wordmark && <span className="font-display text-lg font-semibold tracking-tight text-foreground md:text-xl">{o.name}</span>}
             </div>
           ))}
         </div>
