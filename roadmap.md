@@ -1,5 +1,5 @@
 - [x] Use complete monochrome SFU and Shoppers logos.
 - [x] Restore original logo colors on hover and apply the suggested prestige order.
 - [x] Verify the moving banner and hover appearance.
-- [ ] Add official Bebras, BC Taekwondo Federation, and McGill logos to their achievement tiles.
-- [ ] Check achievement logo alignment and readability on desktop and mobile.
+- [x] Add official Bebras, BC Taekwondo Federation, and McGill logos to their achievement tiles.
+- [x] Check achievement logo alignment and readability on desktop and mobile.
