@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- The organization ticker layers a complete monochrome asset over the original brand asset and crossfades on hover; keep both aligned to preserve logo details and avoid layout shifts.

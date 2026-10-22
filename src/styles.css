@@ -156,6 +156,15 @@
   --surface: oklch(0.17 0.025 250);
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
+.logo-track { animation-name: logo-marquee; }
+.logo-track:hover { animation-play-state: paused; }
+@keyframes logo-marquee { to { transform: translateX(calc(-100% / 3 - 80px / 3)); } }
+.logo-brand-halo {
+  filter: drop-shadow(0 0 1px var(--foreground)) drop-shadow(0 0 5px color-mix(in oklch, var(--foreground) 65%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-track { animation: none; }
+}
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes floaty { 50% { transform: translateY(-14px) rotate(3deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }

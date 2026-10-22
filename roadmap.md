@@ -1,0 +1,3 @@
+- [ ] Use complete monochrome SFU and Shoppers logos.
+- [ ] Restore original logo colors on hover and apply the suggested prestige order.
+- [ ] Verify the moving banner and hover appearance.

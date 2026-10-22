@@ -5,6 +5,8 @@ import cdlLogo from "@/assets/cdl.svg.asset.json";
 import yellLogo from "@/assets/yell.png.asset.json";
 import gogoLogo from "@/assets/gogolook.svg.asset.json";
 import sfuLogo from "@/assets/sfu.png.asset.json";
+import sfuMonoLogo from "@/assets/sfu-mono.png.asset.json";
+import sdmMonoLogo from "@/assets/sdm-mono.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
@@ -135,13 +137,13 @@ function SkillTicker() {
 }
 
 const orgs = [
-  { name: "University of Toronto", src: uoftLogo.url },
-  { name: "University of British Columbia", src: ubcLogo.url },
+  { name: "University of Toronto", src: uoftLogo.url, darkBrand: true },
+  { name: "University of British Columbia", src: ubcLogo.url, darkBrand: true },
   { name: "Creative Destruction Lab", src: cdlLogo.url },
-  { name: "YELL Canada", src: yellLogo.url },
+  { name: "Simon Fraser University", src: sfuLogo.url, monoSrc: sfuMonoLogo.url },
   { name: "Gogolook", src: gogoLogo.url },
-  { name: "Simon Fraser University", src: sfuLogo.url },
-  { name: "Shoppers Drug Mart", src: sdmLogo.url },
+  { name: "Shoppers Drug Mart", src: sdmLogo.url, monoSrc: sdmMonoLogo.url },
+  { name: "YELL Canada", src: yellLogo.url },
 ];
 
 function LogoTicker() {
@@ -149,14 +151,21 @@ function LogoTicker() {
     <div className="mt-16">
       <p className="mb-8 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">Organizations I've been part of</p>
       <div className="ticker-fade relative w-full overflow-hidden py-4">
-        <div className="flex w-max animate-marquee items-center gap-20 whitespace-nowrap">
+        <div className="logo-track flex w-max animate-marquee items-center gap-20 whitespace-nowrap">
           {[...orgs, ...orgs, ...orgs].map((o, i) => (
-            <div key={i} className="flex items-center opacity-60 brightness-0 invert transition duration-500 hover:opacity-100">
+            <div key={i} className="group grid shrink-0 items-center" aria-hidden={i >= orgs.length ? true : undefined}>
               <img
-                src={o.src}
+                src={o.monoSrc ?? o.src}
                 alt={`${o.name} logo`}
                 loading="lazy"
-                className="h-12 w-auto max-w-[240px] object-contain md:h-14"
+                className={`col-start-1 row-start-1 h-12 w-auto max-w-[240px] object-contain opacity-60 transition-opacity duration-500 group-hover:opacity-0 md:h-14 ${o.monoSrc ? "" : "brightness-0 invert"}`}
+              />
+              <img
+                src={o.src}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className={`col-start-1 row-start-1 h-12 w-auto max-w-[240px] object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:h-14 ${o.darkBrand ? "logo-brand-halo" : ""}`}
               />
             </div>
           ))}
