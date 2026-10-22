@@ -157,7 +157,6 @@
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .logo-track { animation-name: logo-marquee; }
-.logo-track:hover { animation-play-state: paused; }
 @keyframes logo-marquee { to { transform: translateX(calc(-100% / 3 - 80px / 3)); } }
 .logo-brand-halo {
   filter: drop-shadow(0 0 1px var(--foreground)) drop-shadow(0 0 5px color-mix(in oklch, var(--foreground) 65%, transparent));
