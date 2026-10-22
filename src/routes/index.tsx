@@ -7,6 +7,9 @@ import gogoLogo from "@/assets/gogolook.svg.asset.json";
 import sfuLogo from "@/assets/sfu.png.asset.json";
 import sfuMonoLogo from "@/assets/sfu-mono.png.asset.json";
 import sdmMonoLogo from "@/assets/sdm-mono.png.asset.json";
+import bebrasLogo from "@/assets/bebras.png.asset.json";
+import bcTaekwondoLogo from "@/assets/bc-taekwondo.png.asset.json";
+import mcgillLogo from "@/assets/mcgill.svg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
@@ -56,9 +59,9 @@ const awards = [
 const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop", "Excel", "Canva"];
 
 const stats = [
-  { prefix: "Top", n: 1, suffix: "%", label: "International Challenge on Informatics & Computational Thinking" },
-  { prefix: "", n: 5, suffix: "×", label: "BC Taekwondo Provincial Champion" },
-  { prefix: "", n: 20, suffix: "K CAD", label: "McGill University Entrance Scholarship" },
+  { prefix: "Top", n: 1, suffix: "%", label: "International Challenge on Informatics & Computational Thinking", logo: { src: bebrasLogo.url, alt: "Bebras logo" } },
+  { prefix: "", n: 5, suffix: "×", label: "BC Taekwondo Provincial Champion", logo: { src: bcTaekwondoLogo.url, alt: "BC Taekwondo Federation logo" } },
+  { prefix: "", n: 20, suffix: "K CAD", label: "McGill University Entrance Scholarship", logo: { src: mcgillLogo.url, alt: "McGill University logo" } },
   { prefix: "", n: 10, suffix: "+", label: "Illustrated Books Published" },
 ];
 
@@ -175,7 +178,7 @@ function LogoTicker() {
   );
 }
 
-function Stat({ prefix = "", n, suffix = "", label, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; delay?: number }) {
+function Stat({ prefix = "", n, suffix = "", label, logo, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; logo?: { src: string; alt: string }; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
       <div className="group relative flex h-full min-h-[220px] flex-col justify-between border-l border-t bg-transparent p-7 transition-colors duration-300 hover:bg-neon/5 md:p-8">
@@ -185,7 +188,10 @@ function Stat({ prefix = "", n, suffix = "", label, delay = 0 }: { prefix?: stri
           {prefix && <span className="mr-3 align-middle font-mono text-lg font-semibold text-muted-foreground">{prefix}</span>}
           <Counter to={n} suffix={suffix} />
         </p>
-        <p className="mt-4 font-mono text-xs uppercase leading-relaxed tracking-wide text-muted-foreground">{label}</p>
+        <div className="mt-6 flex items-center justify-between gap-5">
+          <p className="min-w-0 font-mono text-xs uppercase leading-relaxed tracking-wide text-muted-foreground">{label}</p>
+          {logo && <img src={logo.src} alt={logo.alt} loading="lazy" className="h-16 w-24 shrink-0 object-contain opacity-80" />}
+        </div>
       </div>
     </Reveal>
   );
@@ -294,7 +300,7 @@ function Index() {
       <section className="mx-auto max-w-4xl px-6 py-20">
         <div className="grid border-b border-r border-border/60 sm:grid-cols-2">
           {stats.map((s, i) => (
-            <Stat key={s.label} prefix={s.prefix} n={s.n} suffix={s.suffix} label={s.label} delay={i * 100} />
+            <Stat key={s.label} {...s} delay={i * 100} />
           ))}
         </div>
         <LogoTicker />
