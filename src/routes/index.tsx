@@ -139,9 +139,9 @@ function SkillTicker() {
 const orgs = [
   { name: "University of Toronto", src: uoftLogo.url, darkBrand: true },
   { name: "University of British Columbia", src: ubcLogo.url, darkBrand: true },
-  { name: "Creative Destruction Lab", src: cdlLogo.url },
-  { name: "Simon Fraser University", src: sfuLogo.url, monoSrc: sfuMonoLogo.url },
-  { name: "Gogolook", src: gogoLogo.url },
+  { name: "Creative Destruction Lab", src: cdlLogo.url, darkBrand: true },
+  { name: "Simon Fraser University", src: sfuLogo.url, monoSrc: sfuMonoLogo.url, darkBrand: true },
+  { name: "Gogolook", src: gogoLogo.url, darkBrand: true },
   { name: "Shoppers Drug Mart", src: sdmLogo.url, monoSrc: sdmMonoLogo.url },
   { name: "YELL Canada", src: yellLogo.url },
 ];
