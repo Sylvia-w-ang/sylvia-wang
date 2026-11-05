@@ -7,8 +7,8 @@ import gogoLogo from "@/assets/gogolook.svg.asset.json";
 import sfuLogo from "@/assets/sfu.png.asset.json";
 import sfuMonoLogo from "@/assets/sfu-mono.png.asset.json";
 import sdmMonoLogo from "@/assets/sdm-mono.png.asset.json";
-import bebrasLogo from "@/assets/bebras-clean.png.asset.json";
-import bcTaekwondoLogo from "@/assets/bc-taekwondo-clean.png.asset.json";
+import bebrasLogo from "@/assets/bebras-taiwan.png.asset.json";
+import bcTaekwondoLogo from "@/assets/bc-taekwondo-crest.png.asset.json";
 import mcgillLogo from "@/assets/mcgill.svg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
@@ -59,7 +59,7 @@ const awards = [
 const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop", "Excel", "Canva"];
 
 const stats = [
-  { prefix: "Top", n: 1, suffix: "%", label: "International Challenge on Informatics & Computational Thinking", logo: { src: bebrasLogo.url, alt: "Bebras logo" } },
+  { prefix: "Top", n: 1, suffix: "%", label: "International Challenge on Informatics & Computational Thinking", logo: { src: bebrasLogo.url, alt: "Bebras Taiwan logo" } },
   { prefix: "", n: 5, suffix: "×", label: "BC Taekwondo Provincial Champion", logo: { src: bcTaekwondoLogo.url, alt: "BC Taekwondo Federation logo" } },
   { prefix: "", n: 20, suffix: "K CAD", label: "McGill University Entrance Scholarship", logo: { src: mcgillLogo.url, alt: "McGill University logo" } },
   { prefix: "", n: 10, suffix: "+", label: "Illustrated Books Published" },
