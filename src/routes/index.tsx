@@ -190,7 +190,7 @@ function Stat({ prefix = "", n, suffix = "", label, logo, delay = 0 }: { prefix?
         </p>
         <div className="mt-6 flex items-center justify-between gap-5">
           <p className="min-w-0 font-mono text-xs uppercase leading-relaxed tracking-wide text-muted-foreground">{label}</p>
-          {logo && <img src={logo.src} alt={logo.alt} loading="lazy" className="h-16 w-24 shrink-0 object-contain opacity-80" />}
+          {logo && <img src={logo.src} alt={logo.alt} loading="lazy" className="h-16 w-24 shrink-0 object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100" />}
         </div>
       </div>
     </Reveal>
