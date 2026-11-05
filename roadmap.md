@@ -2,4 +2,4 @@
 - [x] Restore original logo colors on hover and apply the suggested prestige order.
 - [x] Verify the moving banner and hover appearance.
 - [x] Add official Bebras, BC Taekwondo Federation, and McGill logos to their achievement tiles.
-- [x] Check achievement logo alignment and readability on desktop and mobile.
+- [x] Check achievement logo alignment and readability on desktop and mobile.- [x] Use the official Bebras Taiwan logo and a cleaner official BC Taekwondo Federation crest.
