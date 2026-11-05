@@ -32,7 +32,7 @@ const roles = ["Entrepreneur", "Innovator", "Creator"];
 const projects = [
   { tag: "CEO · 2025—Now", title: "PoomBot", sub: "Martial arts AI startup", body: "AI/ML-powered digital twin platform for real-time motion analysis, technique feedback and expert mentorship — expanding access to skill development and reducing injury risk.", stack: ["AI/ML", "Motion Capture", "Digital Twin"] },
   { tag: "CPO · 2026", title: "DENTSTEIN", sub: "Reducing injuries for dentists", body: "Software interface integrating Fujitsu and Acer Medical's aiGait tech to monitor dentists' posture.", award: "Grand Unicorn Award (1st) + Acer Medical Special Award", stack: ["aiGait", "UX", "Health"] },
-  { tag: "CTO · 2025—26", title: "HandY", sub: "Bottle for Essential Tremors", body: "Prototyped a water bottle with a double rotational axis to accommodate tremors in multiple directions, with symptom-specific accessories.", award: "Top 3 · YELL Venture Challenge", stack: ["CAD", "Prototyping", "Mechanisms"] },
+  { tag: "CTO · 2025—26", title: "HandY", sub: "Bottle for Essential Tremors", body: "Prototyped a water bottle with a double rotational axis to accommodate tremors in multiple directions, with symptom-specific accessories.", award: "Top 3 · YELL Venture Challenge", stack: ["CAD", "Prototyping", "Mechanisms"], link: { href: "https://www.canva.com/design/DAG502QHeBI/Rnbcrn_uBd1v12UD1iWytQ/view", label: "View pitch deck" } },
   { tag: "UT BIOME · 2026—Now", title: "Biosignal Garment", sub: "ECG + GSR emotion sensing", body: "Building a cross-platform Flutter app that receives Bluetooth biosignal data and classifies emotional states in real time.", stack: ["Flutter", "Bluetooth", "Data Pipeline"] },
   { tag: "UTAT · 2026—Now", title: "Composite Aerobody", sub: "Aerospace design team", body: "Redesigning the non-structural composite aerobody — struts, panels, QD/holes, bulkheads and manufacturing techniques.", stack: ["Composites", "Aerospace", "Manufacturing"] },
 ];
@@ -310,6 +310,7 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={(i % 2) * 120} className={i === 0 ? "md:col-span-2" : ""}>
+              {(() => { const card = (
               <Tilt className="h-full p-8">
                 <div className="flex items-center justify-between font-mono text-xs"><span className="text-lime">{p.tag}</span><span className="text-muted-foreground">0{i + 1}</span></div>
                 <h3 className="mt-4 text-3xl font-bold transition-colors group-hover:text-neon">{p.title}</h3>
@@ -317,7 +318,13 @@ function Index() {
                 <p className="mt-4 leading-relaxed">{p.body}</p>
                 {p.award && <p className="mt-4 rounded-lg border border-amber/40 px-3 py-2 font-mono text-xs text-amber">★ {p.award}</p>}
                 <div className="mt-6 flex flex-wrap gap-2">{p.stack.map((s) => <span key={s} className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">{s}</span>)}</div>
-              </Tilt>
+                {"link" in p && p.link && (
+                  <span className="mt-6 inline-flex items-center gap-2 border-b border-neon/40 pb-1 font-mono text-xs uppercase tracking-widest text-neon transition-all group-hover:gap-3 group-hover:border-neon">
+                    {p.link.label} <span aria-hidden>↗</span>
+                  </span>
+                )}
+              </Tilt>);
+              return "link" in p && p.link ? <a href={p.link.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} — ${p.link.label}`} className="block h-full focus-visible:outline-2 focus-visible:outline-neon">{card}</a> : card; })()}
             </Reveal>
           ))}
         </div>
