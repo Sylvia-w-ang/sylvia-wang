@@ -44,7 +44,7 @@ const experience = [
   { role: "Sports and Wellness Director", org: "Materials Science and Engineering Club, University of Toronto ", date: "2026 — Present", loc: "Toronto, ON" },
   { role: "Apprentice", org: "Creative Destruction Lab Vancouver", date: "2026", loc: "Vancouver, BC" },
   { role: "Co-Founder & Co-President", org: "Business Club, Burnaby Mountain Secondary School", date: "2025 — 2026", loc: "Burnaby, BC" },
-  { role: "CRA-Certified Tax Preparer", org: "Tax Clinic, Burnaby Mountain Secondary School ", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "Income Tax Preparer", org: "Tax Clinic, Burnaby Mountain Secondary School ", date: "2025 — 2026", loc: "Burnaby, BC" },
   { role: "Math & Science Tutor", org: "Self-Employed", date: "2024 — 2026", loc: "Burnaby, BC" },
   { role: "Social Media Marketing Intern", org: "Gogolook", date: "2025", loc: "Taipei, Taiwan" },
   { role: "Summer Camp Leader", org: "SFU Camps", date: "2025", loc: "Burnaby, BC" },
@@ -59,8 +59,8 @@ const awards = [
 const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop", "Excel", "Canva"];
 
 const stats = [
-  { prefix: "Top", n: 1, suffix: "%", label: "International Challenge on Informatics & Computational Thinking", logo: { src: bebrasLogo.url, alt: "Bebras Taiwan logo" } },
-  { prefix: "", n: 5, suffix: "×", label: "BC Taekwondo Provincial Champion", logo: { src: bcTaekwondoLogo.url, alt: "BC Taekwondo Federation logo" } },
+  { prefix: "Top", n: 1, suffix: "%", label: "BEBRAS INTERNATIONAL CHALLENGE ON INFORMATICS & COMPUTATIONAL THINKING", logo: { src: bebrasLogo.url, alt: "Bebras Taiwan logo" } },
+  { prefix: "", n: 5, suffix: "×", label: "TAEKWONDO PROVINCIAL CHAMPION", logo: { src: bcTaekwondoLogo.url, alt: "BC Taekwondo Federation logo" } },
   { prefix: "", n: 20, suffix: "K CAD", label: "McGill University Entrance Scholarship", logo: { src: mcgillLogo.url, alt: "McGill University logo" } },
   { prefix: "", n: 10, suffix: "+", label: "Illustrated Books Published" },
 ];
