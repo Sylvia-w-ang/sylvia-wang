@@ -3,3 +3,7 @@
 - [x] Verify the moving banner and hover appearance.
 - [x] Add official Bebras, BC Taekwondo Federation, and McGill logos to their achievement tiles.
 - [x] Check achievement logo alignment and readability on desktop and mobile.- [x] Use the official Bebras Taiwan logo and a cleaner official BC Taekwondo Federation crest.
+- [ ] Split site into three pages: home (/), projects (/projects), resume (/resume).
+- [ ] Home: hero + achievements + logo banner + two category cards.
+- [ ] Resume: tools, experience, awards.
+- [ ] Nav shows home / resume / projects; verify all three routes in the browser.
