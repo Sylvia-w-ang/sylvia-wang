@@ -16,7 +16,7 @@ import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "re
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sylvia Wang — Materials Engineer & Founder" },
+      { title: "Sylvia Wang" },
       { name: "description", content: "Sylvia Wang: UofT Materials Science Engineering student, founder of PoomBot, builder of AI, biomedical and aerospace projects." },
       { property: "og:title", content: "Sylvia Wang — Materials Engineer & Founder" },
       { property: "og:description", content: "Engineering student, founder, and builder of AI, biomedical and aerospace projects." },
