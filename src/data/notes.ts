@@ -120,6 +120,7 @@ const noteEntries: EventNote[] = [
   },
   {
     slug: "public-policy-issues-seminar",
+    cover: noteCovers.fraser,
     date: "OCT 31,2026",
     title: "Explore Public Policy Issues Vancouver Seminar",
     event: "Explore Public Policy Issues Vancouver Seminar",

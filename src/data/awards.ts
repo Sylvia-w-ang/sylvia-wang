@@ -1,5 +1,8 @@
+import poomsaeVideo from "@/assets/poomsae-performance.mp4.asset.json";
+import poomsaePoster from "@/assets/poomsae-poster.jpg.asset.json";
+
 export type Award = { title: string; description?: string };
-export type AwardGroup = { heading?: string; summary?: string; awards: Award[] };
+export type AwardGroup = { heading?: string; summary?: string; awards: Award[]; video?: { src: string; poster: string; caption: string } };
 export type AwardCategory = { id: string; title: string; groups: AwardGroup[] };
 
 export const awardCategories: AwardCategory[] = [
@@ -28,7 +31,7 @@ export const awardCategories: AwardCategory[] = [
   },
   {
     id: "athletics", title: "Athletics", groups: [
-      { heading: "Taekwondo (High-Performance Poomsae)", summary: "National Bronze Medalist; 5× Provincial Champion; 2× Provincial Team; 9× Provincial Medalist", awards: [
+      { heading: "Taekwondo (High-Performance Poomsae)", video: { src: poomsaeVideo.url, poster: poomsaePoster.url, caption: "Taekwondo · Poomsae performance" }, summary: "National Bronze Medalist; 5× Provincial Champion; 2× Provincial Team; 9× Provincial Medalist", awards: [
         { title: "3rd Place │ U30 Team @ 2026 Canadian National Championships" },
         { title: "1st Place │ U30 Pair @ 2026 BC Team Trials" },
         { title: "2nd Place │ U30 Individual @ 2026 BC Team Trials" },

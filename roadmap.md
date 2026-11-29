@@ -32,3 +32,5 @@
 - [x] Use the supplied UTEK website and leave the two CUBE events without event links.
 - [x] Add all four supplied event photos to overview and individual event banners, with the lecture-hall photo assigned to UTEK Networking.
 - [x] Verify photo rendering, filtering, navigation, and desktop/mobile layouts.
+- [x] Add the Fraser seminar photo, Creative Destruction Lab experience photo, and Poomsae video under Athletics achievements (not coaching).
+- [x] Verify the new media, video playback, and desktop/mobile framing.

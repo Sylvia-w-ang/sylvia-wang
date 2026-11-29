@@ -41,6 +41,15 @@ export function AwardCategories() {
                         </li>
                       ))}
                     </ul>
+                    {isOpen && group.video && (
+                      <figure className="mt-6 border-t border-border pt-6">
+                        <video controls playsInline preload="none" poster={group.video.poster} aria-label="Taekwondo Poomsae performance" className="mx-auto aspect-[9/16] max-h-[640px] w-full max-w-[360px] bg-background object-contain">
+                          <source src={group.video.src} type="video/mp4" />
+                          <a href={group.video.src}>View Poomsae performance</a>
+                        </video>
+                        <figcaption className="mt-3 text-center font-mono text-xs text-muted-foreground">{group.video.caption}</figcaption>
+                      </figure>
+                    )}
                   </div>
                 ))}
               </div>

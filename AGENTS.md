@@ -27,3 +27,4 @@
 - Use a keyed section navigator with scroll-tracked active state for note detail pages, sharing selection between the desktop index and mobile selector.
 - Store source images and resource links as ordered note blocks, hosting images through asset pointers with intrinsic dimensions; only show verified external event URLs.
 - Keep optional event covers in shared note data with asset pointers and photo-specific framing so the overview and detail banners show the same confirmed event photo.
+- Attach résumé photos to experience data and performance videos to award-group data; render only when expanded with asset pointers and user-controlled, non-autoplay playback to keep loading lightweight.

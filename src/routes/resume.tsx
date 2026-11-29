@@ -5,6 +5,7 @@ import { Reveal, Section, ContactSection } from "@/components/site";
 import { SkillCategories } from "@/components/skill-categories";
 import { AwardCategories } from "@/components/award-categories";
 import { Button } from "@/components/ui/button";
+import cdlPhoto from "@/assets/cdl-apprentice.jpg.asset.json";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
@@ -30,6 +31,7 @@ type Experience = {
   date: string;
   loc?: string;
   description?: string;
+  photo?: { src: string; alt: string; caption: string };
 };
 
 const experience: Experience[] = [
@@ -74,6 +76,7 @@ const experience: Experience[] = [
   {
     role: "Apprentice",
     org: "Creative Destruction Lab Vancouver",
+    photo: { src: cdlPhoto.url, alt: "Sylvia Wang’s name placard at Creative Destruction Lab Vancouver, UBC Sauder School of Business", caption: "Creative Destruction Lab Vancouver · UBC Sauder" },
     date: "January 2026 — April 2026",
     loc: "Vancouver, BC",
     description:
@@ -206,6 +209,14 @@ export function ExperienceTimeline() {
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {e.photo && (
+                    <figure className="border-t border-border pt-6">
+                      <a href={e.photo.src} target="_blank" rel="noopener noreferrer" aria-label="View Creative Destruction Lab photo full size" className="block focus-visible:outline-2 focus-visible:outline-neon">
+                        <img src={e.photo.src} alt={e.photo.alt} width={2000} height={1500} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                      </a>
+                      <figcaption className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground">{e.photo.caption}</figcaption>
+                    </figure>
                   )}
                 </div>
               )}

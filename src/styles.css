@@ -160,6 +160,7 @@
 .note-cover-changemaker { object-position: center 50%; }
 .note-cover-research { object-position: center 25%; }
 .note-cover-utek { object-position: center 65%; }
+.note-cover-fraser { object-position: center 60%; }
 .logo-track { animation-name: logo-marquee; }
 @keyframes logo-marquee { to { transform: translateX(calc(-100% / 3 - 80px / 3)); } }
 .logo-brand-halo {
