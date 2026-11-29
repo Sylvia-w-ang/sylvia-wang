@@ -96,7 +96,17 @@ export const projects: Project[] = [
     tagline: "How does physiological signals correlate to stress and emotions?",
     sub: "ECG + GSR wearable",
     body: "",
-    details: [{heading: "", body: "", points:["Recruited to design a wearable sensing garment integrating ECG and GSR sensors to analyze correlations between physiological signals, stress, and emotion.","Optimizing sensor integration, electrode placement, and IMU positioning to balance signal quality and user comfort.","Conducted literature review and co-authoring 'How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?'",]}],
+    details: [
+      {
+        heading: "",
+        body: "",
+        points: [
+          "Recruited to design a wearable sensing garment integrating ECG and GSR sensors to analyze correlations between physiological signals, stress, and emotion.",
+          "Optimizing sensor integration, electrode placement, and IMU positioning to balance signal quality and user comfort.",
+          "Conducted literature review and co-authoring 'How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?'",
+        ],
+      },
+    ],
     stack: ["Electrode Placement", "Sensor Integration", "IMU Positioning"],
   },
   {
@@ -106,7 +116,16 @@ export const projects: Project[] = [
     tagline: "Building rockets.",
     sub: "Non-structural composite aerobody",
     body: "",
-    details: [{ heading: "", body: "", points: ["Redesigning the Non-Structural Composite Aerobody for rockets, including struts, panels, quick-disconnect holes, and bulkheads.","Optimizing material selection, component design, design for assembly (DFA) and design for manufacturing (DFM) to improve quality, prevent deformation, and facilitate internal adjustments."] }],
+    details: [
+      {
+        heading: "",
+        body: "",
+        points: [
+          "Redesigning the Non-Structural Composite Aerobody for rockets, including struts, panels, quick-disconnect holes, and bulkheads.",
+          "Optimizing material selection, component design, design for assembly (DFA) and design for manufacturing (DFM) to improve quality, prevent deformation, and facilitate internal adjustments.",
+        ],
+      },
+    ],
     stack: ["CAD", "Component Testing", "Material Selection", "Design for Assembly", "Design for Manufacturing"],
   },
   {
@@ -136,11 +155,12 @@ export const projects: Project[] = [
   },
   {
     slug: "aerospace-investment",
+    tag: "Researcher & Analyst · June 2025",
     title: "Aerospace Stock Analysis & Comparison",
-    tagline: "Examined Covid-19's impact on airlines through finance lenses.",
-    body: "EVA Air vs. China Airlines during Covid-19",
-    
-    stack: ["Stock Analysis", "Stock Comparison", "Finantial Ratios","Investment"],
+    tagline: "How did Covid-19 impact the airline industry?",
+    body: "The impact of Covid-19 Pandemic on EVA Air vs. China Airlines.",
+
+    stack: ["Stock Analysis", "Stock Comparison", "Financial Ratios", "Investment"],
     link: {
       href: "https://docs.google.com/presentation/d/1CRYaVTiX5mRLSAVCvz3yJSRtkO9tBhiGMTHo2UUAy8s/edit?slide=id.g1e122c60b65_0_13",
       label: "View presentation",
@@ -150,7 +170,10 @@ export const projects: Project[] = [
         heading: "",
         body: "",
         points: [
-          "Investigated the impact of the COVID-19 pandemic on the aerospace industry from business and financial perspectives through a comparative study of EVA Air and China Airlines (2019–2023).","Analyzed annual financial reports, including income statements and balance sheets, to calculate profitability, liquidity, and solvency/leverage ratios.","Evaluated the airlines' financial performance by interpreting trends in financial ratios and stock prices."," Examined industry conditions and operational factors to identify drivers of differences in the airlines' performance and develop investment recommendations."
+          "Investigated the impact of the COVID-19 pandemic on the aerospace industry from business and financial perspectives through a comparative study of EVA Air and China Airlines (2019–2023).",
+          "Analyzed annual financial reports, including income statements and balance sheets, to calculate profitability, liquidity, and solvency/leverage ratios.",
+          "Evaluated the airlines' financial performance by interpreting trends in financial ratios and stock prices.",
+          " Examined industry conditions and operational factors to identify drivers of differences in the airlines' performance and develop investment recommendations.",
         ],
       },
     ],
