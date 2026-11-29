@@ -126,7 +126,7 @@ export function ExperienceTimeline() {
               </button>
               {isOpen && (
                 <div id={detailsId} className="border-t border-border/60 px-5 py-4">
-                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "Description coming soon."}</p>
+                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "• Delivered 1:1 in-person and online tutoring for elementary and high school students."}</p>
                 </div>
               )}
             </div>
