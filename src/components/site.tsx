@@ -101,7 +101,7 @@ export function SiteNav() {
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/60 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 font-mono text-xs sm:px-6 sm:text-sm">
         <Link to="/" className="flex shrink-0 items-center gap-2 font-semibold text-foreground">
-          <span className="size-2 animate-pulse rounded-full bg-lime" />SYLVIA.WANG
+          <span className="size-2 animate-pulse rounded-full bg-lime" />SYLVIA_WANG
         </Link>
         <div className="flex items-center gap-2 text-muted-foreground sm:gap-3 md:gap-8">
           <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
