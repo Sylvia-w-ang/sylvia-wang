@@ -37,6 +37,7 @@ const experience: Experience[] = [
     org: "University of British Columbia",
     date: "March 2026 — Present ",
     loc: "Vancouver, BC",
+    description: "Overview: This research investigates the relationship between flow states, optimal psychological experiences characterized by complete absorption, effortless control, and intrinsic motivation, and performance quality in skilled martial artists.\n• Scored narrations from all 50 research participants, coding 750+ narration units across 5 dimensions: perspective, temporal locus, sentiment, immersion, and 6 flow facets (action-awareness merging, concentration on task, loss of self-consciousness, sense of control, intrinsic reward, and transformation of time); also conducted session-level ratings of flow facets.\n• Recruited to be 1/50 research participants based on Taekwondo experience.\n• Engaged in weekly meetings with research groups across industries, building an in-depth understanding of diverse research approaches and methods.",
   },
   { role: "Head of Student Advisory", org: "iPerform Education", date: "March 2026 — Present" },
   { role: "Ambassador", org: "YELL Canada", date: "April 2026 — Present" },
