@@ -4,12 +4,23 @@ export const skillGroups = [
     items: ["C++", "Java", "JavaScript", "HTML/CSS", "GitHub", "Cursor", "Unity", "MIT App Inventor"],
   },
   {
-    name: "Design",
-    items: ["SolidWorks", "Onshape", "Tinkercad", "DFM", "DFA", "Illustrator", "Photoshop", "Framer", "InDesign", "Canva"],
+    name: "CAD & Design",
+    items: ["SolidWorks", "Tinkercad", "Illustrator", "Photoshop", "Framer", "InDesign", "Canva"],
   },
   {
-    name: "Hardware",
-    items: ["3D Printing", "Soldering", "Circuit Design", "Arduino", "Breadboarding", "Material Selection"],
+    name: "Hardware & Manufacturing",
+    items: [
+      "3D Printing",
+      "Soldering",
+      "Circuit Design",
+      "Arduino",
+      "Breadboarding",
+      "Design for Manufacturing",
+      "Design for Assembly",
+      "Component Testing",
+      "Material Selection",
+      "Sensor Integration",
+    ],
   },
   {
     name: "Tools",
