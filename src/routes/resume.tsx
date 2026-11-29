@@ -112,7 +112,7 @@ const experience: Experience[] = [
     date: "July 2025 — August 2025",
     loc: "Burnaby, BC",
     description:
-      "• Led 5 activities for 30+ kids weekly, mentored campers of ages 5-15, part of 4 different weekly camps. \n• Named Volunteer of the Week (3 of 70+ volunteers).,
+      "• Led 5 activities for 30+ kids weekly, mentored campers of ages 5-15, part of 4 different weekly camps. \n• Named Volunteer of the Week (3 of 70+ volunteers).",
   },
   {
     role: "Pharmacist Assistant",
