@@ -38,7 +38,7 @@ function NotesPage() {
           </Reveal>
           <Reveal delay={100}>
             <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">
-              My interdisciplinary exploration notes
+              My <span className="text-gradient">interdisciplinary exploration</span> notes
             </h1>
           </Reveal>
           <Reveal delay={200}>
