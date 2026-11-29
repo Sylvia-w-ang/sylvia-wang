@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { awardCategories } from "@/data/awards";
 import { AthleticsCollage } from "@/components/athletics-collage";
@@ -21,9 +22,9 @@ export function AwardCategories() {
         return (
           <div key={category.id} className="border-b border-border">
             <h3>
-              <Button variant="ghost" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(category.id)} className="group h-auto w-full justify-between gap-6 whitespace-normal rounded-none px-0 py-7 text-left hover:bg-transparent hover:text-neon">
+              <Button variant="disclosure" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(category.id)} className="justify-between gap-6">
                 <span className="min-w-0 text-xl font-semibold leading-snug md:text-2xl">{category.title}</span>
-                <ArrowRight aria-hidden="true" className={`size-5 shrink-0 text-neon transition-transform motion-reduce:transition-none ${isOpen ? "rotate-90" : "group-hover:translate-x-1"}`} />
+                <DirectionalArrow expanded={isOpen} className="text-neon" />
               </Button>
             </h3>
             <div id={panelId} hidden={!isOpen} role="region" aria-label={`${category.title} awards`} className={video ? "grid items-start gap-10 pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-16" : "pb-8 md:pr-16"}>

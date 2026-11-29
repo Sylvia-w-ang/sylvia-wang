@@ -29,3 +29,5 @@
 - Keep optional event covers in shared note data with asset pointers and photo-specific framing so the overview and detail banners show the same confirmed event photo.
 - Attach résumé photos to experience data and performance videos to award-group data; render only when expanded with asset pointers, and place each clip in its own column beside the awards text so the list is never interrupted. Performance clips autoplay muted on a loop with controls so visitors can unmute or pause.
 - Keep experience photos compact and floated beside prose; store athletics photos on the award category and compose them with its video in a separate, fixed-aspect collage using shared photo frames, shadows, and subtle rotations. Start with every media item unobstructed; use bounded pointer dragging, keyboard grips, and a reset control so rearranging never covers award text.
+
+- Use DirectionalArrow for site arrows (right for internal links, diagonal for external links, rotated down for expanded rows), plus shared Button/disclosure variants; one source keeps sizing, strokes, focus, and states consistent.

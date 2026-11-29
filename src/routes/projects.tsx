@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Award } from "lucide-react";
+import { Award } from "lucide-react";
 import { Reveal, ContactSection } from "@/components/site";
 import { projects } from "@/data/projects";
 import { SingleLineText } from "@/components/single-line-text";
@@ -50,7 +51,7 @@ function ProjectsPage() {
                   <p className="text-sm leading-relaxed text-foreground">{p.tag.split(" · ")[0]}</p>
                   <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{p.tag.split(" · ")[1]}</p>
                 </div>
-                <ArrowRight aria-hidden="true" className="col-start-2 row-start-1 size-5 text-neon transition-transform motion-safe:group-hover:translate-x-1 md:col-start-3" />
+                <DirectionalArrow animate className="col-start-2 row-start-1 text-neon md:col-start-3" />
               </Link>
             </Reveal>
           ))}

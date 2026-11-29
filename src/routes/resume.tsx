@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { createFileRoute } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
+
 import { useState } from "react";
 import { Reveal, Section, ContactSection } from "@/components/site";
 import { SkillCategories } from "@/components/skill-categories";
@@ -160,13 +161,13 @@ export function ExperienceTimeline() {
             />
             <div className="min-w-0">
               <Button
-                variant="ghost"
+                variant="disclosure"
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={detailsId}
                 aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role}${e.org ? ` at ${e.org}` : ""}`}
                 onClick={() => setOpenRole(isOpen ? null : e.role)}
-                className="group flex h-auto w-full items-start gap-4 whitespace-normal rounded-none px-0 py-7 text-left hover:bg-transparent hover:text-foreground"
+                className="items-start gap-4"
               >
                 <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
                   <span className="min-w-0">
@@ -186,10 +187,7 @@ export function ExperienceTimeline() {
                     {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
                   </span>
                 </span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`mt-1 size-5 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-neon" : "text-muted-foreground group-hover:text-neon"}`}
-                />
+                <DirectionalArrow expanded={isOpen} className="mt-1 text-neon" />
               </Button>
               {isOpen && (
                 <div
@@ -237,7 +235,7 @@ function ResumePage() {
             <p className="font-mono text-sm text-lime">// resume.log</p>
           </Reveal>
           <Reveal delay={100}>
-            <h1 className="mt-4 text-5xl font-bold leading-[0.95] md:text-8xl">
+            <h1 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">
               The <span className="text-gradient">résumé.</span>
             </h1>
           </Reveal>

@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ListTree } from "lucide-react";
+import { ListTree } from "lucide-react";
 
 import type { NoteSection } from "@/data/notes";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,9 @@ export function NoteSectionNav({ sections }: { sections: NoteSection[] }) {
       for (const section of sections) {
         const element = document.getElementById(section.id);
         if (element && element.getBoundingClientRect().top <= 160) current = section.id;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = sections.at(-1)?.id ?? current;
       }
       setActiveId(current);
     };
@@ -62,10 +66,10 @@ export function NoteSectionNav({ sections }: { sections: NoteSection[] }) {
             <li key={section.id}>
               <a href={`#${section.id}`} aria-current={activeId === section.id ? "location" : undefined}
                 onClick={(event) => { event.preventDefault(); window.history.replaceState(window.history.state, "", `#${section.id}`); navigate(section.id); }}
-                className={cn("group -ml-px grid grid-cols-[22px_minmax(0,1fr)_12px] items-start gap-2 border-l-2 py-3 pl-3 pr-2 text-sm leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-neon", activeId === section.id ? "border-neon bg-neon/5 font-medium text-foreground" : "border-transparent text-muted-foreground hover:border-neon/40 hover:bg-surface/60 hover:text-foreground")}>
+                className={cn("group -ml-px grid grid-cols-[22px_minmax(0,1fr)_20px] items-start gap-2 border-l-2 py-3 pl-3 pr-2 text-sm leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-neon", activeId === section.id ? "border-neon bg-neon/5 font-medium text-foreground" : "border-transparent text-muted-foreground hover:border-neon/40 hover:bg-surface/60 hover:text-foreground")}>
                 <span className={cn("pt-0.5 font-mono text-[10px] tabular-nums", activeId === section.id ? "text-neon" : "text-muted-foreground")}>{String(index + 1).padStart(2, "0")}</span>
                 <span>{section.title}</span>
-                <ArrowUpRight aria-hidden="true" className={cn("mt-1 size-3 text-neon transition-opacity", activeId === section.id ? "opacity-100" : "opacity-0 group-hover:opacity-100")} />
+                <DirectionalArrow className={cn("text-neon transition-opacity", activeId === section.id ? "opacity-100" : "opacity-0 group-hover:opacity-100")} />
               </a>
             </li>
           ))}

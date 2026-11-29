@@ -1,3 +1,5 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
@@ -82,7 +84,7 @@ export function Tilt({ children, className = "" }: { children: ReactNode; classN
 
 export function Section({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-6 py-28">
+    <section id={id} className="mx-auto max-w-6xl px-6 py-20 md:py-24">
       <Reveal>
         <p className="font-mono text-sm text-lime">// {label}</p>
         <h2 className="mt-2 text-4xl font-bold md:text-6xl">{title}</h2>
@@ -114,9 +116,9 @@ export function SiteNav() {
           <Link to="/notes" activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
             notes
           </Link>
-          <a href="#contact" className="hidden rounded-full border border-border px-4 py-1.5 transition-colors hover:border-neon hover:text-neon md:inline-flex">
-            Connect
-          </a>
+          <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
+            <Link to="/" hash="contact">Connect</Link>
+          </Button>
         </div>
       </div>
     </nav>
@@ -137,15 +139,15 @@ export function ContactSection() {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Open to internships, research, collaborations, chats...
           </p>
-          <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="mt-8 inline-block rounded-full bg-primary px-8 py-3.5 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">
-            Shoot me an email →
-          </a>
+          <Button asChild size="lg" className="group mt-8 hover:glow"><a href="mailto:sylviajh.wang@mail.utoronto.ca">
+            Shoot me an email <DirectionalArrow direction="external" animate />
+          </a></Button>
         </div>
       </Reveal>
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         <Reveal delay={100}>
-          <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="group flex h-full items-center gap-4 rounded-xl border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-neon/40 bg-neon/10 text-neon">
+          <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-neon/40 bg-neon/10 text-neon">
               <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
             </span>
             <span className="min-w-0">
@@ -155,8 +157,8 @@ export function ContactSection() {
           </a>
         </Reveal>
         <Reveal delay={200}>
-          <a href="https://www.linkedin.com/in/wang-sylvia" target="_blank" rel="noreferrer" className="group flex h-full items-center gap-4 rounded-xl border border-border bg-muted/40 p-5 transition hover:border-lime hover:glow">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-lime/40 bg-lime/10 text-lime">
+          <a href="https://www.linkedin.com/in/wang-sylvia" target="_blank" rel="noreferrer" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-lime hover:glow">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-lime/40 bg-lime/10 text-lime">
               <svg className="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" /></svg>
             </span>
             <span className="min-w-0">
@@ -166,8 +168,8 @@ export function ContactSection() {
           </a>
         </Reveal>
         <Reveal delay={300}>
-          <a href="tel:6049104935" className="group flex h-full items-center gap-4 rounded-xl border border-border bg-muted/40 p-5 transition hover:border-amber hover:glow">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-amber/40 bg-amber/10 text-amber">
+          <a href="tel:6049104935" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-amber hover:glow">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-amber/40 bg-amber/10 text-amber">
               <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
             </span>
             <span className="min-w-0">

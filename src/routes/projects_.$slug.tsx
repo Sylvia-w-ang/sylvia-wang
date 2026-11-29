@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Award } from "lucide-react";
+import { Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, ContactSection } from "@/components/site";
 import { projects } from "@/data/projects";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/projects_/$slug")({
 function ProjectUnavailable({ title }: { title: string }) {
   return <main className="mx-auto min-h-[65vh] max-w-6xl px-6 pb-20 pt-36">
     <h1 className="text-3xl font-bold">{title}</h1>
-    <Button asChild variant="link" className="mt-6 px-0"><Link to="/projects"><ArrowLeft /> All projects</Link></Button>
+    <Button asChild variant="link" className="mt-6 px-0"><Link to="/projects"><DirectionalArrow direction="left" /> All projects</Link></Button>
   </main>;
 }
 
@@ -41,16 +42,16 @@ function ProjectNavigation({ slug }: { slug: string }) {
 
   return <nav aria-label="Project navigation" className="flex flex-wrap items-center justify-between gap-4">
     <Button asChild variant="link" className="px-0 text-muted-foreground hover:text-neon">
-      <Link to="/projects"><ArrowLeft /> All projects</Link>
+      <Link to="/projects"><DirectionalArrow direction="left" /> All projects</Link>
     </Button>
     <div className="flex items-center gap-3">
       <span className="font-mono text-xs text-muted-foreground">{index + 1} / {projects.length}</span>
       {previous ? <Button asChild variant="outline" size="icon" title={`Previous project: ${previous.title}`}>
-        <Link to="/projects/$slug" params={{ slug: previous.slug }} aria-label={`Previous project: ${previous.title}`}><ArrowLeft /></Link>
-      </Button> : <Button variant="outline" size="icon" disabled aria-label="Previous project" title="Previous project"><ArrowLeft /></Button>}
+        <Link to="/projects/$slug" params={{ slug: previous.slug }} aria-label={`Previous project: ${previous.title}`}><DirectionalArrow direction="left" /></Link>
+      </Button> : <Button variant="outline" size="icon" disabled aria-label="Previous project" title="Previous project"><DirectionalArrow direction="left" /></Button>}
       {next ? <Button asChild variant="outline" size="icon" title={`Next project: ${next.title}`}>
-        <Link to="/projects/$slug" params={{ slug: next.slug }} aria-label={`Next project: ${next.title}`}><ArrowRight /></Link>
-      </Button> : <Button variant="outline" size="icon" disabled aria-label="Next project" title="Next project"><ArrowRight /></Button>}
+        <Link to="/projects/$slug" params={{ slug: next.slug }} aria-label={`Next project: ${next.title}`}><DirectionalArrow /></Link>
+      </Button> : <Button variant="outline" size="icon" disabled aria-label="Next project" title="Next project"><DirectionalArrow /></Button>}
     </div>
   </nav>;
 }
@@ -76,7 +77,7 @@ function ProjectDetailPage() {
               <div><dt className="font-mono text-xs uppercase text-muted-foreground">Timeline</dt><dd className="mt-2 text-sm">{date}</dd></div>
             </dl>
             {project.link && <Button asChild variant="outline" className="border-neon/40 bg-surface text-neon hover:bg-neon/10 hover:text-neon">
-              <a href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label}<ArrowUpRight /></a>
+              <a href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label}<DirectionalArrow direction="external" /></a>
             </Button>}
           </div>
         </div>

@@ -1,3 +1,5 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
+import { Button } from "@/components/ui/button";
 import sdmLogo from "@/assets/shoppers-drug-mart.png.asset.json";
 import uoftLogo from "@/assets/uoft.png.asset.json";
 import ubcLogo from "@/assets/ubc.png.asset.json";
@@ -173,8 +175,8 @@ function Home() {
               <Reveal delay={300}><p className="mt-6 text-lg text-muted-foreground"><SingleLineText text="Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator" /></p></Reveal>
               <Reveal delay={400}>
                 <div className="mt-10 flex flex-wrap gap-4">
-                  <Link to="/projects" className="rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">Explore my work →</Link>
-                  <Link to="/resume" className="rounded-full glass px-7 py-3 font-semibold transition hover:border-neon hover:text-neon">View resume</Link>
+                  <Button asChild size="lg" className="group hover:glow"><Link to="/projects">Explore my work <DirectionalArrow animate /></Link></Button>
+                  <Button asChild variant="outline" size="lg"><Link to="/resume">View resume</Link></Button>
                 </div>
               </Reveal>
             </div>
@@ -214,7 +216,7 @@ function Home() {
             <Reveal key={c.to} delay={i * 120}>
               <Link
                 to={c.to}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl glass p-9 transition-all duration-300 hover:glow md:p-11"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-none glass p-9 transition-all duration-300 hover:glow md:p-11"
               >
                 <span className="pointer-events-none absolute right-0 top-0 size-8 border-r-2 border-t-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
                 <span className="pointer-events-none absolute bottom-0 left-0 size-8 border-b-2 border-l-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
@@ -225,8 +227,8 @@ function Home() {
                 <h3 className="mt-6 text-4xl font-bold transition-colors group-hover:text-neon md:text-5xl">{c.title}</h3>
                 <div className="mt-8 flex items-center justify-between gap-4">
                   <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.meta}</span>
-                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neon transition-all group-hover:gap-4">
-                    Enter <span aria-hidden>→</span>
+                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neon">
+                    Enter <DirectionalArrow animate />
                   </span>
                 </div>
               </Link>

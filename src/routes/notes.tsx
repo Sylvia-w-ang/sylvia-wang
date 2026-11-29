@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+
 import { useState } from "react";
 
 import { ContactSection, Reveal } from "@/components/site";
@@ -31,19 +32,14 @@ function NotesPage() {
     <div className="relative min-h-screen overflow-x-hidden text-foreground">
       <header className="relative">
         <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-6xl px-6 pb-12 pt-28 md:pb-16 md:pt-32">
+        <div className="mx-auto max-w-6xl px-6 pb-12 pt-28 md:pb-14 md:pt-32">
           <Reveal>
             <p className="font-mono text-sm text-lime">// learning.log</p>
           </Reveal>
           <Reveal delay={100}>
-            <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">
+            <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
               My <span className="text-gradient">interdisciplinary exploration</span>
             </h1>
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-              {"\n"}
-            </p>
           </Reveal>
         </div>
       </header>
@@ -76,12 +72,12 @@ function NotesPage() {
                 key={note.slug}
                 to="/notes/$slug"
                 params={{ slug: note.slug }}
-                className="group grid items-center gap-5 border-t border-border py-7 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[minmax(0,1fr)_200px_24px] md:gap-7"
+                className="group grid grid-cols-[minmax(0,1fr)_20px] items-center gap-5 border-t border-border py-7 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[minmax(0,1fr)_200px_20px] md:gap-7"
               >
-                {note.cover && <div className="overflow-hidden border-b-2 border-neon/40 md:col-start-2 md:row-start-1">
+                {note.cover && <div className="col-span-2 row-start-1 overflow-hidden border-b-2 border-neon/40 md:col-span-1 md:col-start-2 md:row-start-1">
                   <img src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} loading="lazy" className={`aspect-video w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 md:aspect-[4/3] ${note.cover.className}`} />
                 </div>}
-                <div className="min-w-0 md:col-start-1 md:row-start-1">
+                <div className={`col-start-1 min-w-0 ${note.cover ? "row-start-2" : "row-start-1"} md:row-start-1`}>
                   <div className="mb-3 font-mono text-xs uppercase tracking-wider text-lime">{note.date}</div>
                   <h2 className="max-w-3xl text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl">{note.event}</h2>
                   <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{note.topics.join(" · ")}</p>
@@ -89,7 +85,7 @@ function NotesPage() {
                     <span>{note.categories.join(" · ")}</span>
                   </div>
                 </div>
-                <ArrowUpRight aria-hidden="true" className="hidden size-6 text-neon transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:col-start-3 md:row-start-1 md:block" />
+                <DirectionalArrow animate className={`col-start-2 text-neon ${note.cover ? "row-start-2" : "row-start-1"} md:col-start-3 md:row-start-1`} />
               </Link>
             ))}
           </div>
@@ -107,9 +103,6 @@ function NotesPage() {
           </div>
         )}
 
-        <p className="mt-8 max-w-3xl text-sm leading-6 text-muted-foreground">
-          
-        </p>
       </main>
 
       <ContactSection />

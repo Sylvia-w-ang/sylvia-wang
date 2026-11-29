@@ -37,3 +37,5 @@
 - [x] Make the CDL photo compact beside its description and add an overlapping athletics photo collage.
 - [x] Verify the updated résumé media on desktop and mobile.
 - [x] Make all athletics media visible initially and verify bounded dragging and reset on desktop and mobile.
+- [x] Standardize arrows, expandable rows, buttons, and page-heading presentation across the website.
+- [x] Verify navigation, expansion, and desktop/mobile consistency.

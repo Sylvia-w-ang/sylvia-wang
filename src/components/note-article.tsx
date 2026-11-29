@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import type { NoteBlock, EventNote } from "@/data/notes";
-import { ArrowUpRight, Maximize2 } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 function Block({ block }: { block: NoteBlock }) {
@@ -17,7 +18,7 @@ function Block({ block }: { block: NoteBlock }) {
   }
 
   if (block.type === "link") {
-    return <Button asChild variant="link" className="h-auto max-w-full justify-start whitespace-normal p-0 text-left text-sm leading-6 text-neon"><a href={block.url} target="_blank" rel="noopener noreferrer">{block.label}<ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /></a></Button>;
+    return <Button asChild variant="link" className="h-auto max-w-full justify-start whitespace-normal p-0 text-left text-sm leading-6 text-neon"><a href={block.url} target="_blank" rel="noopener noreferrer">{block.label}<DirectionalArrow direction="external" /></a></Button>;
   }
 
   if (block.type === "paragraph") {

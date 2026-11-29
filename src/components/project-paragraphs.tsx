@@ -1,5 +1,6 @@
+import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import type { Project } from "@/data/projects";
 
@@ -25,8 +26,8 @@ export function ProjectParagraphs({ sections }: { sections: ProjectSection[] }) 
       {sections.length > 1 && <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5">
         <span className="font-mono text-xs text-muted-foreground">{index + 1} / {sections.length}</span>
         <div className="flex gap-2">
-          <Button variant="outline" size="icon" aria-label="Previous paragraph" title="Previous paragraph" disabled={index === 0} onClick={() => setIndex((current) => Math.max(0, current - 1))}><ArrowLeft /></Button>
-          <Button variant="outline" size="icon" aria-label="Next paragraph" title="Next paragraph" disabled={index === sections.length - 1} onClick={() => setIndex((current) => Math.min(sections.length - 1, current + 1))}><ArrowRight /></Button>
+          <Button variant="outline" size="icon" aria-label="Previous paragraph" title="Previous paragraph" disabled={index === 0} onClick={() => setIndex((current) => Math.max(0, current - 1))}><DirectionalArrow direction="left" /></Button>
+          <Button variant="outline" size="icon" aria-label="Next paragraph" title="Next paragraph" disabled={index === sections.length - 1} onClick={() => setIndex((current) => Math.min(sections.length - 1, current + 1))}><DirectionalArrow /></Button>
         </div>
       </div>}
     </section>
