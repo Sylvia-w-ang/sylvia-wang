@@ -134,4 +134,24 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "aerospace-investment",
+    title: "Aerospace Stock Analysis & Comparison",
+    tagline: "Examined Covid-19's impact on airlines through finance lenses.",
+    body: "EVA Air vs. China Airlines during Covid-19",
+    
+    stack: ["Stock Analysis", "Stock Comparison", "Finantial Ratios","Investment"],
+    link: {
+      href: "https://docs.google.com/presentation/d/1CRYaVTiX5mRLSAVCvz3yJSRtkO9tBhiGMTHo2UUAy8s/edit?slide=id.g1e122c60b65_0_13",
+      label: "View presentation",
+    },
+    details: [
+      {
+
+        points: [
+          "Investigated the impact of the COVID-19 pandemic on the aerospace industry from business and financial perspectives through a comparative study of EVA Air and China Airlines (2019–2023).","Analyzed annual financial reports, including income statements and balance sheets, to calculate profitability, liquidity, and solvency/leverage ratios.","Evaluated the airlines' financial performance by interpreting trends in financial ratios and stock prices."," Examined industry conditions and operational factors to identify drivers of differences in the airlines' performance and develop investment recommendations.""
+        ],
+      },
+    ],
+  },
 ];
