@@ -218,4 +218,39 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "coffee-andradas",
+    tag: "Team Voyager · 2026",
+    title: "The Coffee of Andradas",
+    tagline: "From commercial coffee sales to premium specialty markets.",
+    sub: "Community branding project",
+    body: "A community branding and go-to-market strategy for small family coffee farms in Minas Gerais, Brazil.",
+    award: "Honorable Mention @ APEX Case Competition",
+    stack: ["SWOT Analysis", "Consumer Segmentation", "Brand Positioning", "Unit Economics", "Go-To-Market Strategy", "Risk Mitigation"],
+    links: [{
+      href: "https://www.canva.com/design/DAHDX8Sf9uU/0Q746BSEhb0r_-89XjUscg/view",
+      label: "View pitch slides",
+    }, {
+      href: "https://www.rsm.nl/fileadmin/CDC/SDG_12_Andradas_Case_formatted_final_corrected3.pdf",
+      label: "View case study",
+    }],
+    details: [
+      {
+        heading: "Market analysis & SWOT",
+        body: "Analyzed Andradas’ high-altitude volcanic terrain, 88/100 sensory score, and local heritage alongside limited financial resources, reliance on intermediaries, and competition from large coffee corporations. Assessed growing global demand and consumer price sensitivity as key opportunities and threats.",
+      },
+      {
+        heading: "Consumer segmentation & brand positioning",
+        body: "Segmented consumers into pragmatic drinkers, coffee laypeople, and coffee enthusiasts. Prioritized enthusiasts who value origin, flavor complexity, and sustainability, positioning Andradas around its distinctive terroir, specialty quality, and farming families’ heritage.",
+      },
+      {
+        heading: "Unit economics & experience design",
+        body: "Modeled a $2.00/lb retail price against $0.80/lb production costs, yielding $1.20/lb profit and a 60% profit margin. Proposed coffee-tree planting for honeymooners and volcanic-clay cup molding with tastings for families to create community-based experiences.",
+      },
+      {
+        heading: "Go-to-market roadmap & risk mitigation",
+        body: "Recommended a phased three-year roadmap: rebranding through a website and social media in year one, implementing marketing initiatives in year two, and exporting globally in year three. Proposed sending letters and coffee samples worldwide and hosting peak-season events to build awareness while mitigating capital and foot-traffic risks.",
+      },
+    ],
+  },
 ];

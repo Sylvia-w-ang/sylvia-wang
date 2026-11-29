@@ -25,7 +25,7 @@ describe("Project paragraph navigation", () => {
     expect(previous).toBeDisabled();
   });
 
-  it.each(["aerospace-investment", "sustainable-luxury"])("presents %s as navigable headed sections", (slug) => {
+  it.each(["aerospace-investment", "sustainable-luxury", "coffee-andradas"])("presents %s as navigable headed sections", (slug) => {
     const sections = projects.find((project) => project.slug === slug)?.details;
     if (!sections) throw new Error(`${slug} sections are missing`);
     expect(sections).toHaveLength(4);

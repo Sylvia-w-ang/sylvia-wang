@@ -43,3 +43,5 @@
 - [x] Rename the project sidebar for every case study.
 - [x] Verify section navigation, external links, tests, and desktop/mobile layouts.
 - [x] Add the supplied Sustainable Luxury case PDF alongside its existing pitch slides and verify both resources.
+- [x] Add the APEX case study with its pitch slides, case PDF, Honorable Mention, and professionally structured findings.
+- [x] Verify the new case study's content, resources, navigation, tests, and desktop/mobile layouts.
