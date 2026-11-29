@@ -69,7 +69,7 @@ const experience: Experience[] = [
     date: "Feburary 2025 — April 2026",
     loc: "Burnaby, BC",
   },
-  { role: "Math & Science Tutor", date: "2024 — 2026" },
+  { role: "Math & Science Tutor", date: "November 2024 — August 2026" },
   { role: "Social Media Marketing Intern", org: "Gogolook", date: "August 2025", loc: "Taipei, Taiwan" },
   { role: "Summer Camp Leader", org: "SFU Camps", date: "July 2025 — August 2025", loc: "Burnaby, BC" },
   { role: "Pharmacist Assistant", org: "Shoppers Drug Mart", date: "August 2024", loc: "Burnaby, BC" },
