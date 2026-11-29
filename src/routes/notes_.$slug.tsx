@@ -49,7 +49,7 @@ function EventNotePage() {
             <span className="text-foreground">{note.host}</span>
           </p>
           <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{note.summary}</p>
+          {note.summary && <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{note.summary}</p>}
         </div>
       </header>
 

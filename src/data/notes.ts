@@ -18,8 +18,8 @@ export type EventNote = {
   host: string;
   topics: string[];
   category: NoteCategory;
-  summary: string;
-  takeaway: string;
+  summary?: string;
+  takeaway?: string;
   sections: NoteSection[];
 };
 

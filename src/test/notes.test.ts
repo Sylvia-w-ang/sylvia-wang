@@ -29,6 +29,14 @@ describe("event notes", () => {
     expect(filterEventNotes("quantum snorkeling", "All")).toEqual([]);
   });
 
+  it("searches section content when a note omits its summary and takeaway", () => {
+    const note = eventNotes.find((item) => item.slug === "public-policy-issues-seminar");
+    expect(note).toBeDefined();
+    expect(note?.summary).toBeUndefined();
+    expect(note?.takeaway).toBeUndefined();
+    expect(filterEventNotes("housing crisis", "All").map((item) => item.slug)).toEqual(["public-policy-issues-seminar"]);
+  });
+
   it("keeps section anchors unique within every event", () => {
     for (const note of eventNotes) {
       const ids = note.sections.map((section) => section.id);

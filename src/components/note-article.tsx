@@ -47,10 +47,10 @@ function Block({ block }: { block: NoteBlock }) {
 export function NoteArticle({ note }: { note: EventNote }) {
   return (
     <article className="min-w-0">
-      <div className="border-l-2 border-lime bg-surface/50 px-5 py-5 md:px-7">
+      {note.takeaway && <div className="border-l-2 border-lime bg-surface/50 px-5 py-5 md:px-7">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">Key takeaway</p>
         <p className="mt-3 max-w-3xl text-lg font-medium leading-8 text-foreground">{note.takeaway}</p>
-      </div>
+      </div>}
 
       <div className="mt-14 space-y-16 md:mt-20 md:space-y-20">
         {note.sections.map((section, index) => (
