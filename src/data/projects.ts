@@ -104,7 +104,8 @@ export const projects: Project[] = [
     title: "Aerospace Design Team",
     tagline: "Building rockets.",
     sub: "Non-structural composite aerobody",
-    body: "Redesigning rocket struts, panels, quick-disconnect openings, and bulkheads for assembly and manufacturing.",
+    body: "\n",
+    details: [{ heading: "\n", body: "\n" }],
     stack: ["CAD", "Component Testing", "Material Selection", "Design for Assembly", "Design for Manufacturing"],
   },
   {
