@@ -253,4 +253,41 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "femtech-cpr",
+    title: "FemTech CPR Training",
+    tagline: "Modular manikin attachments that close the CPR gender gap.",
+    sub: "FemTech product concept & prototype",
+    body: "Modular CPR training attachments that let a standard manikin represent female anatomy, from breast and pregnant-belly forms to shoulder and chest pieces.",
+    stack: [
+      "FemTech",
+      "Healthcare Equity",
+      "Market Research",
+      "Product Conceptualization",
+      "Rapid Prototyping",
+      "User-Centered Design",
+    ],
+    links: [{
+      href: "https://www.canva.com/design/DAHaQ4y_oi0/jItNZA-XtDm_kGCB1JJ8bQ/view",
+      label: "View pitch slides",
+    }],
+    details: [
+      {
+        heading: "The gap in emergency response",
+        body: "Identified a gap in FemTech and healthcare: only 39% of women receive bystander CPR in public compared with 45% of men, with survival dropping approximately 10% for every minute without CPR.",
+      },
+      {
+        heading: "Existing manikin research",
+        body: "Researched existing female manikins for CPR training — LifeSaveHer, Womanikin, and PreStan — and found gaps in security, availability, and cost.",
+      },
+      {
+        heading: "Modular attachment concept",
+        body: "Conceptualized modular manikin attachments, including breast, pregnant belly, and shoulder/chest forms, with a zipper closure that adapts a standard training manikin.",
+      },
+      {
+        heading: "Low-fidelity prototype",
+        body: "Built a low-fidelity prototype to demonstrate the concept and the attachment mechanism.",
+      },
+    ],
+  },
 ];

@@ -72,10 +72,10 @@ function ProjectDetailPage() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{project.body}</p>
           </Reveal>
           <div className="mt-10 flex flex-wrap items-start justify-between gap-6 border-t border-border pt-6">
-            <dl className="flex flex-wrap gap-x-12 gap-y-5">
-              <div><dt className="font-mono text-xs uppercase text-muted-foreground">Role</dt><dd className="mt-2 text-sm">{role}</dd></div>
-              <div><dt className="font-mono text-xs uppercase text-muted-foreground">Timeline</dt><dd className="mt-2 text-sm">{date}</dd></div>
-            </dl>
+            {(role || date) && <dl className="flex flex-wrap gap-x-12 gap-y-5">
+              {role && <div><dt className="font-mono text-xs uppercase text-muted-foreground">Role</dt><dd className="mt-2 text-sm">{role}</dd></div>}
+              {date && <div><dt className="font-mono text-xs uppercase text-muted-foreground">Timeline</dt><dd className="mt-2 text-sm">{date}</dd></div>}
+            </dl>}
             <div className="flex flex-wrap gap-3">
               {project.links?.map((link) => <Button asChild key={link.href} variant="outline" className="border-neon/40 bg-surface text-neon hover:bg-neon/10 hover:text-neon">
                 <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<DirectionalArrow direction="external" /></a>

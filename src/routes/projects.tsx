@@ -38,23 +38,26 @@ function ProjectsPage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-28">
         <div className="grid grid-cols-1 gap-3">
-          {projects.map((p, i) => (
+          {projects.map((p, i) => {
+            const [role, date] = (p.tag ?? "").split(" · ");
+            return (
             <Reveal key={p.slug} delay={(i % 2) * 100} className="h-full">
-              <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="group grid h-full grid-cols-[minmax(0,1fr)_20px] items-center gap-x-4 gap-y-3 rounded-lg border border-border bg-surface/80 p-5 transition-colors duration-300 hover:border-neon/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[minmax(0,1fr)_240px_20px] md:gap-x-8 md:px-6">
+              <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className={`group grid h-full grid-cols-[minmax(0,1fr)_20px] items-center gap-x-4 gap-y-3 rounded-lg border border-border bg-surface/80 p-5 transition-colors duration-300 hover:border-neon/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-neon md:gap-x-8 md:px-6 ${p.tag ? "md:grid-cols-[minmax(0,1fr)_240px_20px]" : "md:grid-cols-[minmax(0,1fr)_20px]"}`}>
                 <div className="min-w-0">
                   {p.sub && <p className="font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
                   <h2 className="mt-1 break-words text-xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-2xl">{p.slug === "biomedical-wearable" ? <SingleLineText text={p.title} /> : p.title}</h2>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.slug === "biomedical-wearable" ? <SingleLineText text={p.tagline} /> : p.tagline}</p>
                   {p.award && <p className="mt-2 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
                 </div>
-                <div className="col-start-1 row-start-2 min-w-0 border-t border-border pt-3 md:col-start-2 md:row-start-1 md:border-t-0 md:pt-0">
-                  <p className="text-sm leading-relaxed text-foreground">{(p.tag ?? "").split(" · ")[0]}</p>
-                  <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{(p.tag ?? "").split(" · ")[1]}</p>
-                </div>
-                <DirectionalArrow animate className="col-start-2 row-start-1 text-neon md:col-start-3" />
+                {p.tag && <div className="col-start-1 row-start-2 min-w-0 border-t border-border pt-3 md:col-start-2 md:row-start-1 md:border-t-0 md:pt-0">
+                  <p className="text-sm leading-relaxed text-foreground">{role}</p>
+                  <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{date}</p>
+                </div>}
+                <DirectionalArrow animate className={`col-start-2 row-start-1 text-neon ${p.tag ? "md:col-start-3" : "md:col-start-2"}`} />
               </Link>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </section>
 
