@@ -78,7 +78,13 @@ const experience: Experience[] = [
     loc: "Burnaby, BC",
   },
   { role: "Math & Science Tutor", date: "November 2024 — August 2026" },
-  { role: "Social Media Marketing Intern", org: "Gogolook", date: "August 2025", loc: "Taipei, Taiwan" },
+  {
+    role: "Social Media Marketing Intern",
+    org: "Gogolook",
+    date: "August 2025",
+    loc: "Taipei, Taiwan",
+    description: "• Drafted, revised, and published 30+ social media posts across Threads, Facebook, and Instagram, accumulating 300k+ engagements.\n• Analyzed 10+ market competitors and developed and presented 5+ engagement strategies.\n• Communicated progress through daily written reports and verbal presentations in Mandarin.\n• Contributed to short-form video ideation, script writing, and filming.",
+  },
   { role: "Summer Camp Leader", org: "SFU Camps", date: "July 2025 — August 2025", loc: "Burnaby, BC" },
   { role: "Pharmacist Assistant", org: "Shoppers Drug Mart", date: "August 2024", loc: "Burnaby, BC" },
 ];
