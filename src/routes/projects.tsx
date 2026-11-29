@@ -39,7 +39,7 @@ function ProjectsPage() {
       </header>
 
       <section className="mx-auto max-w-6xl px-6 pb-28">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6">
           {projects.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 100} className="h-full">
               <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="group flex h-full flex-col rounded-lg border border-border bg-surface/80 p-6 transition-colors duration-300 hover:border-neon/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-neon md:p-8">
