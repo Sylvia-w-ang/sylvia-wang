@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Reveal, Tilt, ContactSection } from "@/components/site";
+import { ArrowLeft, ArrowRight, Award } from "lucide-react";
+import { Reveal, ContactSection } from "@/components/site";
+import { Button } from "@/components/ui/button";
 import { projects } from "@/data/projects";
 
 export const Route = createFileRoute("/projects")({
@@ -19,21 +21,19 @@ export const Route = createFileRoute("/projects")({
 function ProjectsPage() {
   return (
     <div className="relative min-h-screen overflow-x-hidden text-foreground">
-      <header className="relative flex min-h-[52vh] items-center">
+      <header className="relative">
         <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-36">
+        <div className="mx-auto w-full max-w-6xl px-6 pb-12 pt-28 md:pb-14 md:pt-32">
           <Reveal>
             <p className="font-mono text-sm text-lime">// projects.deploy()</p>
           </Reveal>
           <Reveal delay={100}>
-            <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tight md:text-8xl">
+            <h1 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">
               Things I <span className="text-gradient">build.</span>
             </h1>
           </Reveal>
           <Reveal delay={300}>
-            <Link to="/" className="mt-8 inline-flex items-center gap-2 rounded-full glass px-6 py-2.5 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:border-neon hover:text-neon">
-              ← Back to home
-            </Link>
+            <Button asChild variant="link" className="mt-6 px-0 text-muted-foreground hover:text-neon"><Link to="/"><ArrowLeft /> Back to home</Link></Button>
           </Reveal>
         </div>
       </header>
@@ -41,34 +41,20 @@ function ProjectsPage() {
       <section className="mx-auto max-w-6xl px-6 pb-28">
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
-            <Reveal key={p.title} delay={(i % 2) * 120} className={i === 0 ? "md:col-span-2" : ""}>
-              {(() => {
-                const card = (
-                  <Tilt className="h-full p-8">
-                    <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="text-lime">{p.tag}</span>
-                      <span className="text-muted-foreground">0{i + 1}</span>
-                    </div>
-                    <h3 className="mt-4 text-3xl font-bold transition-colors group-hover:text-neon">{p.title}</h3>
-                    <p className="text-muted-foreground">{p.sub}</p>
-                    <p className="mt-4 leading-relaxed">{p.body}</p>
-                    {p.award && <p className="mt-4 rounded-lg border border-amber/40 px-3 py-2 font-mono text-xs text-amber">★ {p.award}</p>}
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {p.stack.map((s) => <span key={s} className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">{s}</span>)}
-                    </div>
-                    {p.link && (
-                      <span className="mt-6 inline-flex items-center gap-2 border-b border-neon/40 pb-1 font-mono text-xs uppercase tracking-widest text-neon transition-all group-hover:gap-3 group-hover:border-neon">
-                        {p.link.label} <span aria-hidden>↗</span>
-                      </span>
-                    )}
-                  </Tilt>
-                );
-                return p.link ? (
-                  <a href={p.link.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} — ${p.link.label}`} className="block h-full focus-visible:outline-2 focus-visible:outline-neon">
-                    {card}
-                  </a>
-                ) : card;
-              })()}
+            <Reveal key={p.slug} delay={(i % 2) * 100} className="h-full">
+              <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="group flex h-full flex-col rounded-lg border border-border bg-surface/80 p-6 transition-colors duration-300 hover:border-neon/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-neon md:p-8">
+                <p className="font-mono text-xs leading-relaxed text-lime">{p.sub}</p>
+                <h2 className="mt-3 break-words text-2xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-3xl">{p.title}</h2>
+                <p className="mt-4 text-base leading-7 text-muted-foreground">{p.body}</p>
+                <div className="mt-6 border-t border-border pt-5">
+                  <p className="text-sm leading-relaxed text-foreground">{p.tag.split(" · ")[0]}</p>
+                  <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{p.tag.split(" · ")[1]}</p>
+                </div>
+                {p.award && <p className="mt-4 flex items-start gap-2 text-xs leading-6 text-amber"><Award className="mt-1 size-4 shrink-0" />{p.award}</p>}
+                <div className="mt-auto pt-7">
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-neon">Explore project<ArrowRight className="size-4 transition-transform motion-safe:group-hover:translate-x-1" /></span>
+                </div>
+              </Link>
             </Reveal>
           ))}
         </div>

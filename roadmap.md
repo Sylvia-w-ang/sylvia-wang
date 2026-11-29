@@ -4,3 +4,6 @@
 - [x] Make all 11 resume experiences expandable for future descriptions.
 - [x] Remove the introductory sentences from the Projects and Resume page headers.
 - [x] Verify desktop/mobile layouts, experience interactions, and tests.
+- [x] Refine the project overview for clearer, professional reading.
+- [x] Add individual project pages with supplied descriptions and existing presentation links.
+- [x] Verify navigation, direct project URLs, and desktop/mobile layouts.
