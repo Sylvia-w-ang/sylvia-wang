@@ -38,12 +38,12 @@ function NotesPage() {
           </Reveal>
           <Reveal delay={100}>
             <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">
-              Notes from rooms <span className="text-gradient">worth remembering.</span>
+              My interdisciplinary exploration
             </h1>
           </Reveal>
           <Reveal delay={200}>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-              Ideas I’m collecting at the intersection of engineering, research, policy, and design—organized to be revisited, not forgotten.
+              {"\n"}
             </p>
           </Reveal>
         </div>
