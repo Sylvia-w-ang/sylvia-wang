@@ -16,3 +16,4 @@
 - Render project detail sections through a keyed paragraph navigator with shared grid sizing so changing paragraphs preserves layout and changing projects resets the selection.
 - Project detail pages share previous/next project navigation at the top and bottom, following the overview order with typed links and disabled endpoints so visitors can browse without returning to the list.
 - Use measured single-line text for the intro and biomedical card; fit to container width and reserve the longest rotating role so text stays complete without wrapping or animation-driven resizing.
+- Keep resume awards in grouped data and render them as independently expandable, unboxed rows so each category reveals its complete list without affecting the others.

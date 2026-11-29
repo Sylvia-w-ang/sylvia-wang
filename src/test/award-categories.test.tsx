@@ -1,0 +1,27 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { AwardCategories } from "@/components/award-categories";
+import { awardCategories } from "@/data/awards";
+
+describe("Award category navigation", () => {
+  it.each(awardCategories)("opens and closes the $id award list", category => {
+    render(<AwardCategories />);
+    const trigger = screen.getByRole("button", { name: category.title });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("region", { name: `${category.title} awards` })).toBeVisible();
+    fireEvent.click(trigger);
+    expect(screen.queryByRole("region", { name: `${category.title} awards` })).not.toBeInTheDocument();
+  });
+
+  it("keeps an open category expanded when another category opens", () => {
+    render(<AwardCategories />);
+    const first = screen.getByRole("button", { name: "Academic" });
+    const second = screen.getByRole("button", { name: "Arts" });
+    fireEvent.click(first);
+    fireEvent.click(second);
+    expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(second).toHaveAttribute("aria-expanded", "true");
+  });
+});

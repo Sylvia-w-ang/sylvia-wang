@@ -12,3 +12,5 @@
 - [x] Verify paragraph navigation and compact cards on desktop and mobile.
 - [x] Add and verify direct previous/next project navigation on detail pages.
 - [x] Keep intro lines and biomedical card title/tagline unwrapped and verify desktop/mobile fitting.
+- [x] Replace award cards with divided expandable categories and include all supplied awards.
+- [x] Verify category expansion and complete award lists on desktop and mobile.

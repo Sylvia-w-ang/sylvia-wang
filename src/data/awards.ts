@@ -1,0 +1,77 @@
+export type Award = { title: string; description?: string };
+export type AwardGroup = { heading?: string; summary?: string; awards: Award[] };
+export type AwardCategory = { id: string; title: string; groups: AwardGroup[] };
+
+export const awardCategories: AwardCategory[] = [
+  {
+    id: "academic", title: "Academic", groups: [{ awards: [
+      { title: "Top Business Student", description: "Awarded to the highest-performing graduating business student (1/~350)." },
+      { title: "Academic Achievement Awards", description: "Pre-calculus 12; Computer Programming 11; Science 10" },
+      { title: "Gold Cord Recipient" },
+    ] }],
+  },
+  {
+    id: "arts", title: "Arts", groups: [
+      { heading: "Visual Arts", awards: [
+        { title: "1st Place │ Graphic Design @ 2023 Fuhsing Art Exhibition" },
+        { title: "Honorable Mention │ Comic Art @ 2023 Fuhsing Art Exhibition" },
+        { title: "3rd Place │ Graphic Design @ 2022 Taipei City Student Art Competition", description: "Qualified to represent Taipei Fuhsing Private School" },
+        { title: "3rd Place │ Graphic Design @ 2022 Fuhsing Art Exhibition" },
+        { title: "Honorable Mention │ Comic Art @ 2022 Fuhsing Art Exhibition" },
+      ] },
+      { heading: "Performing Arts", awards: [
+        { title: "2nd Place │ Piano Age 15 @ 2024 Canadian Music Festival" },
+        { title: "2nd Place │ Piano Level 10 Contemporary Class @ 2023 Richmond Music Festival" },
+      ] },
+    ],
+  },
+  {
+    id: "athletics", title: "Athletics", groups: [
+      { heading: "Taekwondo (High-Performance Poomsae)", summary: "National Bronze Medalist; 5× Provincial Champion; 2× Provincial Team; 9× Provincial Medalist", awards: [
+        { title: "3rd Place │ U30 Team @ 2026 Canadian National Championships" },
+        { title: "1st Place │ U30 Pair @ 2026 BC Team Trials" },
+        { title: "2nd Place │ U30 Individual @ 2026 BC Team Trials" },
+        { title: "1st Place │ Junior Individual @ 2025 BC Championships" },
+        { title: "1st Place │ Junior Pair @ 2025 BC Championships" },
+        { title: "1st Place │ Junior Individual @ 2025 BC Team Trials" },
+        { title: "1st Place │ Junior Pair @ 2024 BC Korean Consul Cup" },
+        { title: "3rd Place │ Junior Individual @ 2024 BC Korean Consul Cup" },
+        { title: "3rd Place │ Junior Individual @ 2024 BC Open" },
+        { title: "3rd Place │ Junior Pair @ 2024 BC Open" },
+        { title: "Top 8 Finalist │ Junior Pair @ 2024 Canada Open" },
+      ] },
+      { heading: "Tchoukball", awards: [
+        { title: "10× 1st Place & 3× MVP @ Taipei City Championships" },
+        { title: "1× 5th Place & 3× Qualifier @ Taiwan National Championships" },
+      ] },
+      { heading: "Basketball", awards: [
+        { title: 'Senior Girls “Heart of a Lion” Award (Burnaby Mountain Secondary School)', description: "Selected by the coach to recognize an athlete’s special contribution to the team through leadership, sportsmanship, dedication, and hard work." },
+      ] },
+    ],
+  },
+  {
+    id: "competitions", title: "Case / Design / Entrepreneurship Competitions", groups: [{ awards: [
+      { title: "Top 8 Finalist │ Junior Design @ 2026 UTEK (University of Toronto Engineering Kompetitions)" },
+      { title: "1st Place │ 2026 WCA Dental Entrepreneurship Competition" },
+      { title: "Acer Medical Corporate Special Award │ 2026 WCA Dental Entrepreneurship Competition" },
+      { title: "Honorable Mention │ 2026 APEX Case Competition" },
+      { title: "3rd Place │ 2026 YELL Venture Challenge" },
+    ] }],
+  },
+  {
+    id: "stem", title: "STEM", groups: [{ awards: [
+      { title: "Aspirations in Computing Canadian High School Award" },
+      { title: "Top 1% Scorer @ Bebras International Challenge on Informatics and Computational Thinking" },
+      { title: "Distinction @ 2025 Fermat Contest" },
+      { title: "3rd Place in School @ 2024 AMC 12 (American Mathematics Competitions)" },
+      { title: "Honors @ 2024 COMC (Canadian Open Mathematics Challenge)" },
+    ] }],
+  },
+  {
+    id: "scholarships", title: "Scholarships", groups: [{ awards: [
+      { title: "$20k McGill University Excellence Entrance Scholarship" },
+      { title: "Burnaby Teachers’ Association Scholarship" },
+      { title: "University of Toronto Engineering Dean’s Merit Award" },
+    ] }],
+  },
+];

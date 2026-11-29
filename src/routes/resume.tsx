@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Reveal, Section, ContactSection } from "@/components/site";
 import { skillGroups } from "@/data/skills";
+import { AwardCategories } from "@/components/award-categories";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
@@ -73,17 +74,6 @@ const experience: Experience[] = [
   { role: "Social Media Marketing Intern", org: "Gogolook", date: "August 2025", loc: "Taipei, Taiwan" },
   { role: "Summer Camp Leader", org: "SFU Camps", date: "July 2025 — August 2025", loc: "Burnaby, BC" },
   { role: "Pharmacist Assistant", org: "Shoppers Drug Mart", date: "August 2024", loc: "Burnaby, BC" },
-];
-
-const awards = [
-  "Aspirations in Computing Canadian HS Award",
-  "Top 1% · Intl. Challenge on Informatics",
-  "McGill $20K Major Entrance Scholarship",
-  "Taekwondo · 2026 Canadian Nationals Bronze",
-  "5× BC Provincial Champion",
-  "Piano · 2nd Place RCM Level 10",
-  "Top Business Student Award",
-  "Gold Cord Recipient",
 ];
 
 export function ExperienceTimeline() {
@@ -190,17 +180,8 @@ function ResumePage() {
         <ExperienceTimeline />
       </Section>
 
-      <Section id="awards" label="achievements.log" title="Trophies">
-        <div className="grid gap-4 md:grid-cols-2">
-          {awards.map((a, i) => (
-            <Reveal key={a} delay={(i % 2) * 100}>
-              <div className="flex items-center gap-4 rounded-xl border border-border p-4 transition hover:bg-muted">
-                <span className="font-mono text-amber">◆</span>
-                {a}
-              </div>
-            </Reveal>
-          ))}
-        </div>
+      <Section id="awards" label="achievements.log" title="Achievements">
+        <AwardCategories />
       </Section>
 
       <ContactSection />
