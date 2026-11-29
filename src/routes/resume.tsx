@@ -63,6 +63,7 @@ const experience: Experience[] = [
     org: "Creative Destruction Lab Vancouver",
     date: "January 2026 — April 2026",
     loc: "Vancouver, BC",
+    description: "• Selected as 1 of 5 apprentices for the 2025/2026 cohort, engaging with 14 startup teams and industry experts.\n• Delivered 2 individual presentations to the full assembly of peers, founders, and mentors.\n• Shadowed mentors in small-group meetings and large-room discussions while building knowledge in deep tech and entrepreneurship through workshops, case studies, and research projects.",
   },
   {
     role: "Co-Founder & Co-President",
@@ -126,7 +127,7 @@ export function ExperienceTimeline() {
               </button>
               {isOpen && (
                 <div id={detailsId} className="border-t border-border/60 px-5 py-4">
-                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "• Delivered 1:1 in-person and online tutoring for elementary and high school students."}</p>
+                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "Description coming soon."}</p>
                 </div>
               )}
             </div>
