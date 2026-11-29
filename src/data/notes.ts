@@ -23,22 +23,27 @@ export type EventNote = {
   sections: NoteSection[];
 };
 
-export const noteCategories = ["All", "Research & Academics", "Economics & Policy", "Engineering", "Entrepreneurship", "Networking"] as const;
+export const noteCategories = [
+  "All",
+  "Research & Academics",
+  "Economics & Policy",
+  "Engineering",
+  "Entrepreneurship",
+  "Networking",
+] as const;
 export type NoteCategory = Exclude<(typeof noteCategories)[number], "All">;
 
 export const eventNotes: EventNote[] = [
   {
     slug: "wegrow-economics-conference",
-    date: "Oct 17",
-    title: "Finance, career strategy & the future of work",
+    date: "Oct 17, 2026",
+    title: "WEGrow Economics Conference",
     event: "WEGrow Economics Conference",
     host: "UofT Economics Club x Women in Economics",
     topics: ["Personal finance", "Résumé & LinkedIn", "Career strategy", "Future of work"],
     category: "Economics & Policy",
-    summary:
-      "Practical frameworks for financial decisions, stronger applications, and building a career that can evolve alongside technology.",
-    takeaway:
-      "Build durable expertise, communicate clearly, and treat continuous learning as part of the job—not a separate task.",
+    summary: "Practical frameworks for financial decisions, stronger applications, and building a career.",
+
     sections: [
       {
         id: "finance-workshop",
@@ -77,22 +82,7 @@ export const eventNotes: EventNote[] = [
           },
         ],
       },
-      {
-        id: "resume-review",
-        title: "One-to-one résumé review",
-        blocks: [
-          {
-            type: "bullets",
-            items: [
-              "Relevant courses are still useful for engineering applications, but projects often carry more weight.",
-              "A profile or summary is generally less important for students.",
-              "A résumé does not have to be limited to one page when additional content adds genuine value.",
-              "Place projects before experience when they are more relevant, and give important projects three to five substantive bullets.",
-              "Move technical skills near the top when they are among your strongest role-relevant qualifications.",
-            ],
-          },
-        ],
-      },
+
       {
         id: "career-panel",
         title: "Career panel",
@@ -118,16 +108,13 @@ export const eventNotes: EventNote[] = [
   },
   {
     slug: "public-policy-issues-seminar",
-    date: "Oct 31",
-    title: "Rights, markets & the policies behind prosperity",
-    event: "Explore Public Policy Issues Seminar",
+    date: "Oct 31, 2026",
+    title: "Explore Public Policy Issues Vancouver Seminar",
+    event: "Explore Public Policy Issues Vancouver Seminar",
     host: "Fraser Institute",
-    topics: ["Charter rights", "Markets", "Indigenous finance", "Housing policy"],
+    topics: ["Notwithstanding Clause", "Markets as AI", "Indigenous finance", "Housing policy"],
     category: "Economics & Policy",
-    summary:
-      "Four perspectives on Canadian public policy: constitutional rights, markets as collective intelligence, Indigenous access to finance, and barriers to housing development.",
-    takeaway:
-      "Policy outcomes are shaped by trade-offs, institutions, incentives, and whose perspective is included in the discussion.",
+
     sections: [
       {
         id: "notwithstanding-clause",
@@ -147,31 +134,181 @@ export const eventNotes: EventNote[] = [
             type: "table",
             headers: ["Jurisdiction", "Year", "Law / context", "Status", "Purpose & result"],
             rows: [
-              ["Quebec", "1982–85", "Act respecting the Constitution Act, 1982 (Bill 62)", "Enacted", "Blanket invocation added the override to provincial laws in protest of the 1982 patriation; expired in 1985."],
-              ["Yukon", "1982", "Land Planning and Development Act", "Never in force", "Received Royal Assent but was never proclaimed; historically the first geographic use of the clause text."],
-              ["Yukon", "1982", "Language Ordinance Amendment", "Enacted", "Protected localized legislative language rules from Charter language-rights challenges."],
-              ["Federal", "1983", "Bill C-671 (Clifford Olson Execution Bill)", "Ruled out of order", "A private member’s bill seeking mandatory execution; ruled an illegal bill of attainder."],
-              ["Saskatchewan", "1986", "SGEU Dispute Settlement Act", "Enacted", "Back-to-work legislation; the Supreme Court later ruled the clause was not technically required to protect the strike ban."],
-              ["Quebec", "1986–2005", "Restructuring Acts (approximately 15 education and pension laws)", "Enacted", "Shielded public-sector pension and secular education changes from equality challenges; several expired in early 2025."],
-              ["Quebec", "1988", "Bill 178 (French Language Signs)", "Enacted", "Maintained French-only exterior commercial signage after Ford v. Quebec; dropped in 1993."],
-              ["Alberta", "1998", "Institutional Confinement & Sterilization Compensation Act (Bill 26)", "Dropped", "Abandoned after public backlash over capping compensation for eugenics survivors."],
-              ["Alberta", "2000", "Bill 202 (Marriage Amendment Act)", "Enacted; voided", "Attempted to ban same-sex marriage pre-emptively; marriage definition was ruled a federal jurisdiction."],
-              ["Saskatchewan", "2018", "School Choice Protection Act", "Never in force", "Protected non-Catholic student funding at Catholic separate schools; an appeals decision made the clause redundant."],
-              ["Ontario", "2018", "Bill 31 (Efficient Local Government Act)", "Dropped", "Introduced during a Toronto council reduction; a court stay allowed the change through ordinary legislation instead."],
-              ["Quebec", "2019", "Bill 21 (Act Respecting the Laicity of the State)", "Enacted", "Banned religious symbols for public authority figures; renewed for another five-year block in 2024."],
-              ["New Brunswick", "2019–20", "Bill 11 (Proof of Immunization)", "Defeated", "A pre-emptive clause addressed religious vaccine exemptions; the clause was removed and the bill defeated 22–20."],
-              ["Ontario", "2021", "Bill 307 (Protecting Elections and Defending Democracy Act)", "Enacted", "Shielded a 12-month third-party election advertising spending cap; upheld on appeal."],
-              ["Quebec", "2022", "Bill 96 (French Language Overhaul)", "Enacted", "Used a blanket invocation to insulate a comprehensive provincial language framework."],
-              ["Ontario", "2022", "Bill 28 (Keeping Students in Class Act)", "Repealed", "Imposed education-worker contracts and banned strikes; repealed retroactively within days after widespread pushback."],
-              ["Saskatchewan", "2023", "Bill 137 (Parents’ Bill of Rights)", "Enacted", "Mandated parental consent for students under 16 changing names or pronouns at school; challenged by the CCLA."],
-              ["Alberta", "2025", "Back to School Act (Bill 2)", "Enacted", "Ended a three-week teachers’ strike by imposing a contract and limiting court review; in force October 28, 2025."],
-              ["Quebec", "2025", "Bill 2 (Doctors’ Remuneration)", "Suspended", "Penalized non-compliance with regional family-patient targets; suspended after a labour compromise."],
-              ["Quebec", "2025", "Bill 94 (Laicity in Schools)", "Enacted", "Expanded the religious-symbols ban to non-teaching staff and prohibited prayer spaces on school grounds."],
-              ["Alberta", "2025", "Protecting Alberta’s Children Statutes Amendment Act (Bill 9)", "Enacted", "Applied Section 33 to laws governing trans-youth healthcare, sports, and school pronoun choices."],
-              ["British Columbia", "2025", "Bill M216 (Protecting Minors from Gender Transition Act)", "Defeated", "An opposition private member’s bill seeking to block gender-affirming care; defeated 48–40 at first reading."],
-              ["Quebec", "2026", "Bill 9 (Reinforcing State Laicity)", "Enacted", "Extended religious-symbols and prayer restrictions to the provincial childcare network; adopted April 9, 2026."],
-              ["Quebec", "2026", "Bill 96 early renewal", "Introduced", "Proposed an early renewal of the language law’s five-year override; the session ended before passage."],
-              ["British Columbia", "2026", "Bill M235 (Drug Recovery and Community Safety Act)", "Not enacted", "Sought to defund safe-consumption sites using a built-in override; ruled out of order."],
+              [
+                "Quebec",
+                "1982–85",
+                "Act respecting the Constitution Act, 1982 (Bill 62)",
+                "Enacted",
+                "Blanket invocation added the override to provincial laws in protest of the 1982 patriation; expired in 1985.",
+              ],
+              [
+                "Yukon",
+                "1982",
+                "Land Planning and Development Act",
+                "Never in force",
+                "Received Royal Assent but was never proclaimed; historically the first geographic use of the clause text.",
+              ],
+              [
+                "Yukon",
+                "1982",
+                "Language Ordinance Amendment",
+                "Enacted",
+                "Protected localized legislative language rules from Charter language-rights challenges.",
+              ],
+              [
+                "Federal",
+                "1983",
+                "Bill C-671 (Clifford Olson Execution Bill)",
+                "Ruled out of order",
+                "A private member’s bill seeking mandatory execution; ruled an illegal bill of attainder.",
+              ],
+              [
+                "Saskatchewan",
+                "1986",
+                "SGEU Dispute Settlement Act",
+                "Enacted",
+                "Back-to-work legislation; the Supreme Court later ruled the clause was not technically required to protect the strike ban.",
+              ],
+              [
+                "Quebec",
+                "1986–2005",
+                "Restructuring Acts (approximately 15 education and pension laws)",
+                "Enacted",
+                "Shielded public-sector pension and secular education changes from equality challenges; several expired in early 2025.",
+              ],
+              [
+                "Quebec",
+                "1988",
+                "Bill 178 (French Language Signs)",
+                "Enacted",
+                "Maintained French-only exterior commercial signage after Ford v. Quebec; dropped in 1993.",
+              ],
+              [
+                "Alberta",
+                "1998",
+                "Institutional Confinement & Sterilization Compensation Act (Bill 26)",
+                "Dropped",
+                "Abandoned after public backlash over capping compensation for eugenics survivors.",
+              ],
+              [
+                "Alberta",
+                "2000",
+                "Bill 202 (Marriage Amendment Act)",
+                "Enacted; voided",
+                "Attempted to ban same-sex marriage pre-emptively; marriage definition was ruled a federal jurisdiction.",
+              ],
+              [
+                "Saskatchewan",
+                "2018",
+                "School Choice Protection Act",
+                "Never in force",
+                "Protected non-Catholic student funding at Catholic separate schools; an appeals decision made the clause redundant.",
+              ],
+              [
+                "Ontario",
+                "2018",
+                "Bill 31 (Efficient Local Government Act)",
+                "Dropped",
+                "Introduced during a Toronto council reduction; a court stay allowed the change through ordinary legislation instead.",
+              ],
+              [
+                "Quebec",
+                "2019",
+                "Bill 21 (Act Respecting the Laicity of the State)",
+                "Enacted",
+                "Banned religious symbols for public authority figures; renewed for another five-year block in 2024.",
+              ],
+              [
+                "New Brunswick",
+                "2019–20",
+                "Bill 11 (Proof of Immunization)",
+                "Defeated",
+                "A pre-emptive clause addressed religious vaccine exemptions; the clause was removed and the bill defeated 22–20.",
+              ],
+              [
+                "Ontario",
+                "2021",
+                "Bill 307 (Protecting Elections and Defending Democracy Act)",
+                "Enacted",
+                "Shielded a 12-month third-party election advertising spending cap; upheld on appeal.",
+              ],
+              [
+                "Quebec",
+                "2022",
+                "Bill 96 (French Language Overhaul)",
+                "Enacted",
+                "Used a blanket invocation to insulate a comprehensive provincial language framework.",
+              ],
+              [
+                "Ontario",
+                "2022",
+                "Bill 28 (Keeping Students in Class Act)",
+                "Repealed",
+                "Imposed education-worker contracts and banned strikes; repealed retroactively within days after widespread pushback.",
+              ],
+              [
+                "Saskatchewan",
+                "2023",
+                "Bill 137 (Parents’ Bill of Rights)",
+                "Enacted",
+                "Mandated parental consent for students under 16 changing names or pronouns at school; challenged by the CCLA.",
+              ],
+              [
+                "Alberta",
+                "2025",
+                "Back to School Act (Bill 2)",
+                "Enacted",
+                "Ended a three-week teachers’ strike by imposing a contract and limiting court review; in force October 28, 2025.",
+              ],
+              [
+                "Quebec",
+                "2025",
+                "Bill 2 (Doctors’ Remuneration)",
+                "Suspended",
+                "Penalized non-compliance with regional family-patient targets; suspended after a labour compromise.",
+              ],
+              [
+                "Quebec",
+                "2025",
+                "Bill 94 (Laicity in Schools)",
+                "Enacted",
+                "Expanded the religious-symbols ban to non-teaching staff and prohibited prayer spaces on school grounds.",
+              ],
+              [
+                "Alberta",
+                "2025",
+                "Protecting Alberta’s Children Statutes Amendment Act (Bill 9)",
+                "Enacted",
+                "Applied Section 33 to laws governing trans-youth healthcare, sports, and school pronoun choices.",
+              ],
+              [
+                "British Columbia",
+                "2025",
+                "Bill M216 (Protecting Minors from Gender Transition Act)",
+                "Defeated",
+                "An opposition private member’s bill seeking to block gender-affirming care; defeated 48–40 at first reading.",
+              ],
+              [
+                "Quebec",
+                "2026",
+                "Bill 9 (Reinforcing State Laicity)",
+                "Enacted",
+                "Extended religious-symbols and prayer restrictions to the provincial childcare network; adopted April 9, 2026.",
+              ],
+              [
+                "Quebec",
+                "2026",
+                "Bill 96 early renewal",
+                "Introduced",
+                "Proposed an early renewal of the language law’s five-year override; the session ended before passage.",
+              ],
+              [
+                "British Columbia",
+                "2026",
+                "Bill M235 (Drug Recovery and Community Safety Act)",
+                "Not enacted",
+                "Sought to defund safe-consumption sites using a built-in override; ruled out of order.",
+              ],
             ],
           },
         ],
@@ -191,7 +328,7 @@ export const eventNotes: EventNote[] = [
       },
       {
         id: "markets-as-ai",
-        title: "Markets as collective intelligence",
+        title: "Markets as AI",
         speaker: "Anthony Evans",
         blocks: [
           {
@@ -216,7 +353,7 @@ export const eventNotes: EventNote[] = [
       },
       {
         id: "indigenous-finance",
-        title: "Indigenous access to finance",
+        title: "Indigenous Access to Finances",
         speaker: "Lawrence Schembri",
         blocks: [
           {
@@ -239,7 +376,7 @@ export const eventNotes: EventNote[] = [
       },
       {
         id: "housing-development",
-        title: "Housing costs & barriers to development",
+        title: "Housing Cost Consequences of Barriers to Development",
         speaker: "Austin Thompson",
         blocks: [
           {
@@ -260,16 +397,13 @@ export const eventNotes: EventNote[] = [
   },
   {
     slug: "changemaker-build-lab",
-    date: "Nov 7",
-    title: "Designing with people, not just for them",
+    date: "Nov 7, 2026",
+    title: "ChangeMaker Build Lab",
     event: "ChangeMaker Build Lab",
     host: "Women in Science and Engineering UofT x Up4 The Challenge",
-    topics: ["Inclusive design", "Accessibility", "Trauma-informed design", "Pitch decks"],
+    topics: ["Inclusive design", "Accessibility", "FemTech", "Pitch decks"],
     category: "Entrepreneurship",
-    summary:
-      "Case studies in accessible, trauma-informed design and a practical reminder to involve affected communities throughout the design process.",
-    takeaway:
-      "The strongest design question is not only “What should we build?” but “Who needs to be in the room while we build it?”",
+
     sections: [
       {
         id: "inclusive-design",
@@ -294,30 +428,17 @@ export const eventNotes: EventNote[] = [
           },
         ],
       },
-      {
-        id: "pitch-deck",
-        title: "Pitch slide-deck workshop",
-        blocks: [
-          {
-            type: "paragraph",
-            text: "The Build Lab also included a pitch slide-deck session with Ayda Naserialiabadi and Fatima Nazir.",
-          },
-        ],
-      },
     ],
   },
   {
     slug: "biomedical-graduate-school",
-    date: "Nov 20",
-    title: "Biomedical engineering, graduate school & research pathways",
+    date: "Nov 20, 2026",
+    title: "Biomedical Engineering Grad School & Networking Night",
     event: "Biomedical Engineering Grad School & Networking Night",
     host: "Club for Undergraduate Biomedical Engineering",
     topics: ["Research opportunities", "Graduate admissions", "MEng & MASc", "Biomedical careers"],
     category: "Engineering",
-    summary:
-      "A panel-driven look at graduate-school motivations, research outreach, admissions, degree pathways, and careers in biomedical engineering.",
-    takeaway:
-      "Strong research applications pair genuine lab-specific interest with a clear explanation of how you can contribute to the team.",
+
     sections: [
       {
         id: "why-graduate-school",
@@ -417,16 +538,12 @@ export const eventNotes: EventNote[] = [
   },
   {
     slug: "utek-networking",
-    date: "Nov 22",
-    title: "Biomedical careers & global perspective",
+    date: "Nov 22, 2026",
+    title: "Univesity of Toronto Engineering Kompetitions Networking",
     event: "Univesity of Toronto Engineering Kompetitions Networking",
     host: "University of Toronto Engineering Kompetitions",
     topics: ["Engineering specialization", "Global education", "Research commercialization"],
     category: "Networking",
-    summary:
-      "Informal reflections on specialization, undergraduate experiences, research commercialization, and differences between education systems.",
-    takeaway:
-      "A broad engineering identity becomes more useful when paired with concrete experiences that demonstrate depth, adaptability, and perspective.",
     sections: [
       {
         id: "networking-reflections",
@@ -447,16 +564,13 @@ export const eventNotes: EventNote[] = [
   },
   {
     slug: "reading-research-papers",
-    date: "Nov 25",
-    title: "How to read a research paper—and approach a lab",
+    date: "Nov 25, 2026",
+    title: "How to Read a Research Paper",
     event: "How to Read a Research Paper",
     host: "Club for Undergraduate Biomedical Engineering x Journal Club",
     topics: ["Three-pass reading", "Critical analysis", "Lab outreach", "Research applications"],
     category: "Research & Academics",
-    summary:
-      "A three-pass system for reading papers efficiently, plus a practical workflow for reaching out to professors and tracking research applications.",
-    takeaway:
-      "Read with a goal: first locate the claim, then test the evidence, and only then invest in a full critical reading.",
+
     sections: [
       {
         id: "paper-anatomy",
@@ -464,13 +578,7 @@ export const eventNotes: EventNote[] = [
         blocks: [
           {
             type: "bullets",
-            items: [
-              "Title and abstract",
-              "Introduction",
-              "Methods",
-              "Results and figures",
-              "Discussion",
-            ],
+            items: ["Title and abstract", "Introduction", "Methods", "Results and figures", "Discussion"],
           },
         ],
       },
@@ -577,4 +685,3 @@ export function filterEventNotes(query: string, category: string) {
     return searchable.includes(normalizedQuery);
   });
 }
-
