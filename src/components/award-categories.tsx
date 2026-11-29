@@ -46,7 +46,7 @@ export function AwardCategories() {
                     {isOpen && group.video && (
                       <aside className="md:sticky md:top-24">
                         <figure className="border border-border bg-card/60 p-3">
-                          <video controls playsInline preload="none" poster={group.video.poster} aria-label="Taekwondo Poomsae performance" className="mx-auto aspect-[9/16] max-h-[520px] w-full bg-background object-contain">
+                          <video controls autoPlay muted loop playsInline preload="metadata" poster={group.video.poster} aria-label="Taekwondo Poomsae performance" className="mx-auto aspect-[9/16] max-h-[520px] w-full bg-background object-contain">
                             <source src={group.video.src} type="video/mp4" />
                             <a href={group.video.src}>View Poomsae performance</a>
                           </video>

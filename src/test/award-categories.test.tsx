@@ -25,6 +25,15 @@ describe("Award category navigation", () => {
     expect(second).toHaveAttribute("aria-expanded", "true");
   });
 
+  it("autoplays the performance clip on repeat", () => {
+    render(<AwardCategories />);
+    fireEvent.click(screen.getByRole("button", { name: "Athletics" }));
+    const video = screen.getByLabelText("Taekwondo Poomsae performance");
+    expect(video).toHaveAttribute("autoplay");
+    expect(video).toHaveAttribute("loop");
+    expect((video as HTMLVideoElement).muted).toBe(true);
+  });
+
   it("places the performance clip beside the Taekwondo awards text", () => {
     render(<AwardCategories />);
     fireEvent.click(screen.getByRole("button", { name: "Athletics" }));
