@@ -228,7 +228,7 @@ function Home() {
                 <div className="mt-8 flex items-center justify-between gap-4">
                   <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.meta}</span>
                   <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neon">
-                    Enter <DirectionalArrow animate />
+                    <DirectionalArrow animate />
                   </span>
                 </div>
               </Link>
