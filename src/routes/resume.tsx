@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Reveal, Section, ContactSection } from "@/components/site";
@@ -144,14 +144,6 @@ function ResumePage() {
             <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tight md:text-8xl">
               The <span className="text-gradient">résumé.</span>
             </h1>
-          </Reveal>
-          <Reveal delay={300}>
-            <Link
-              to="/"
-              className="mt-8 inline-flex items-center gap-2 rounded-full glass px-6 py-2.5 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:border-neon hover:text-neon"
-            >
-              ← Back to home
-            </Link>
           </Reveal>
         </div>
       </header>

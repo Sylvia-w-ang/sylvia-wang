@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Award } from "lucide-react";
+import { ArrowRight, Award } from "lucide-react";
 import { Reveal, ContactSection } from "@/components/site";
-import { Button } from "@/components/ui/button";
 import { projects } from "@/data/projects";
 import { SingleLineText } from "@/components/single-line-text";
 
@@ -32,9 +31,6 @@ function ProjectsPage() {
             <h1 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">
               Things I <span className="text-gradient">build.</span>
             </h1>
-          </Reveal>
-          <Reveal delay={300}>
-            <Button asChild variant="link" className="mt-6 px-0 text-muted-foreground hover:text-neon"><Link to="/"><ArrowLeft /> Back to home</Link></Button>
           </Reveal>
         </div>
       </header>
