@@ -19,3 +19,4 @@
 - Keep resume awards in grouped data and render them as independently expandable, unboxed rows so each category reveals its complete list without affecting the others.
 - Render resume skill groups as independently expandable icon-led rows with semantic accents and spacious, unboxed typographic lists; use shared skill data so home and resume stay consistent.
 - Render experience descriptions as separate prose and semantic bullet lists from existing text; preserve supplied wording while making accomplishments scannable.
+- Keep event notes in structured data with an indexed overview and unnested detail routes; preserve the meaning while editing for clarity, and provide topic filtering, full-text search, and section navigation.

@@ -97,11 +97,11 @@ export function Section({ id, label, title, children }: { id: string; label: str
 export function SiteNav() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/60 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 font-mono text-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 font-mono text-xs sm:px-6 sm:text-sm">
         <Link to="/" className="flex shrink-0 items-center gap-2 font-semibold text-foreground">
           <span className="size-2 animate-pulse rounded-full bg-lime" />SYLVIA.WANG
         </Link>
-        <div className="flex items-center gap-3 text-muted-foreground md:gap-8">
+        <div className="flex items-center gap-2 text-muted-foreground sm:gap-3 md:gap-8">
           <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
             home
           </Link>
@@ -110,6 +110,9 @@ export function SiteNav() {
           </Link>
           <Link to="/resume" activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
             resume
+          </Link>
+          <Link to="/notes" activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
+            notes
           </Link>
           <a href="#contact" className="hidden rounded-full border border-border px-4 py-1.5 transition-colors hover:border-neon hover:text-neon md:inline-flex">
             Connect

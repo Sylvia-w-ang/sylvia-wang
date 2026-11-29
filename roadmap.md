@@ -17,3 +17,7 @@
 - [x] Add AP Scholar with Distinction first in Academic and redesign and verify the skills section.
 - [x] Tighten résumé heading spacing and refine experience descriptions and individual skill presentation.
 - [x] Verify résumé expansion and desktop/mobile layouts.
+- [x] Import and professionally structure all six event-note collections.
+- [x] Add a searchable Notes tab and shareable event pages with section navigation.
+- [x] Verify note navigation, search, content, and desktop/mobile layouts.
+- [x] Place Notes after Resume in the navigation.
