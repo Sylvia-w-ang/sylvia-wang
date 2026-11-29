@@ -59,9 +59,9 @@ const experience: Experience[] = [
     role: "Operations Director & Staff Instructor",
     org: "University of Toronto Taekwondo Organization",
     date: "July 2026 — Present",
-    loc: "Toronto, Canada",
+    loc: "Toronto, ON",
     description:
-      "• Coordinating and managing CCR for executive team members. \n• Serves as supporting personnel when a given ask or project requires additional help. \n• Supports and facilitates instruction through techinque demonstrating, target/pad holding, acting as sprring partners, providing tips and instructions for students, etc. ",
+      "• Coordinating and managing CCR for executive team members. \n• Serve as supporting personnel when a given ask or project requires additional help. \n• Support and facilitate instruction through techinque demonstrating, target/pad holding, acting as sprring partners, providing tips and instructions for students, etc. ",
   },
   {
     role: "Sports and Wellness Director",
@@ -90,8 +90,8 @@ const experience: Experience[] = [
   {
     role: "Taekwondo Poomsae Coach",
     org: "East Vancouver Taekwondo",
-    date: "May 2025 — June 2025",
-    loc: "Vancouver, Canada",
+    date: "May 2025 — June 2026",
+    loc: "Vancouver, BC",
     description: "• Coached 30+ athletes (ages 6–20) competing at provincial, national, and international levels.",
   },
 
