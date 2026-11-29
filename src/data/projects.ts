@@ -111,7 +111,7 @@ export const projects: Project[] = [
     slug: "utek-bridge",
     tag: "Competitor · November 2026",
     title: "University of Toronto Engineering Kompetitions",
-    tagline: "Built a movable bridge",
+    tagline: "Built a movable bridge.",
     body: "A hydraulically actuated movable bridge prototype balancing deck transport, vessel clearance, and repeatable operation.",
     award: "Top 8 Finalist @ Junior Design Division",
     stack: ["Material Optimization", "Rapid Prototyping", "Hydraulics"],
