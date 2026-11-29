@@ -128,7 +128,7 @@ export function SiteFooter() {
 
 export function ContactSection() {
   return (
-    <Section id="contact" label="init_connection()" title="Let's build something.">
+    <Section id="contact" label="init_connection()" title="Let's build together.">
       <Reveal>
         <div className="text-center">
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
