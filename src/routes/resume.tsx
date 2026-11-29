@@ -37,19 +37,22 @@ const experience: Experience[] = [
     org: "University of British Columbia",
     date: "March 2026 — Present ",
     loc: "Vancouver, BC",
-    description: "Overview: This research investigates the relationship between flow states, optimal psychological experiences characterized by complete absorption, effortless control, and intrinsic motivation, and performance quality in skilled martial artists.\n• Scored narrations from all 50 research participants, coding 750+ narration units across 5 dimensions: perspective, temporal locus, sentiment, immersion, and 6 flow facets (action-awareness merging, concentration on task, loss of self-consciousness, sense of control, intrinsic reward, and transformation of time); also conducted session-level ratings of flow facets.\n• Recruited to be 1/50 research participants based on Taekwondo experience.\n• Engaged in weekly meetings with research groups across industries, building an in-depth understanding of diverse research approaches and methods.",
+    description:
+      "Overview: This research investigates the relationship between flow states, optimal psychological experiences characterized by complete absorption, effortless control, and intrinsic motivation, and performance quality in skilled martial artists.\n• Scored narrations from all 50 research participants, coding 750+ narration units across 5 dimensions: perspective, temporal locus, sentiment, immersion, and 6 flow facets (action-awareness merging, concentration on task, loss of self-consciousness, sense of control, intrinsic reward, and transformation of time); also conducted session-level ratings of flow facets.\n• Recruited to be 1/50 research participants based on Taekwondo experience.\n• Engaged in weekly meetings with research groups across industries, building an in-depth understanding of diverse research approaches and methods.",
   },
   {
     role: "Head of Student Advisory",
     org: "iPerform Education",
     date: "March 2026 — Present",
-    description: "• Co-founded an educational consulting company supporting families worldwide with academic planning and global education pathways.\n• Lead student advisory operations, mentorship programs, and event planning.",
+    description:
+      "• Co-founded an educational consulting company supporting families worldwide with academic planning and global education pathways.\n• Lead student advisory operations, mentorship programs, and event planning.",
   },
   {
     role: "Ambassador",
     org: "YELL Canada",
     date: "April 2026 — Present",
-    description: "• Write sponsorship and funding letters to support organizational initiatives.\n• Promote entrepreneurship through classroom visits and event facilitation.",
+    description:
+      "• Write sponsorship and funding letters to support organizational initiatives.\n• Promote entrepreneurship through classroom visits and event facilitation.",
   },
   {
     role: "Operations Director & Staff Instructor",
@@ -63,37 +66,60 @@ const experience: Experience[] = [
     org: "Materials Science and Engineering Club, University of Toronto",
     date: "July 2026 — Present",
     loc: "Toronto, ON",
+    description:
+      "Designing MSE’s chariot for the annual Chariot Race; organizing and promoting the Torstein A. Unigard Ping Pong Tournament; coordinating interdisciplinary sports events; proposing and organizing a wellness event through the Skule Wellness Grant Program.",
   },
   {
     role: "Apprentice",
     org: "Creative Destruction Lab Vancouver",
     date: "January 2026 — April 2026",
     loc: "Vancouver, BC",
-    description: "• Selected as 1 of 5 apprentices for the 2025/2026 cohort, engaging with 14 startup teams and industry experts.\n• Delivered 2 individual presentations to the full assembly of peers, founders, and mentors.\n• Shadowed mentors in small-group meetings and large-room discussions while building knowledge in deep tech and entrepreneurship through workshops, case studies, and research projects.",
+    description:
+      "• Selected as 1 of 5 apprentices for the 2025/2026 cohort, engaging with 14 startup teams and industry experts.\n• Delivered 2 individual presentations to the full assembly of peers, founders, and mentors.\n• Shadowed mentors in small-group meetings and large-room discussions while building knowledge in deep tech and entrepreneurship through workshops, case studies, and research projects.",
   },
   {
     role: "Co-Founder & Co-President",
     org: "Business Club, Burnaby Mountain Secondary School",
     date: "September 2025 — June 2026",
     loc: "Burnaby, BC",
-    description: "\n",
   },
   {
     role: "Income Tax Preparer",
     org: "Tax Clinic, Burnaby Mountain Secondary School",
     date: "Feburary 2025 — April 2026",
     loc: "Burnaby, BC",
+    description:
+      "Participated in tax law and tax filing software seminars. Promoted tax clinic, maintained confidentiality, scheduled and mentored volunteers, conducted client interviews, prepared tax returns, and corresponded with CRA and employers on questions.",
   },
-  { role: "Math & Science Tutor", date: "November 2024 — August 2026" },
+  {
+    role: "Math & Science Tutor",
+    date: "November 2024 — August 2026",
+    description: "Delivered 1:1 in-person and online tutoring for elementary and high school students.",
+  },
   {
     role: "Social Media Marketing Intern",
     org: "Gogolook",
     date: "August 2025",
     loc: "Taipei, Taiwan",
-    description: "• Drafted, revised, and published 30+ social media posts across Threads, Facebook, and Instagram, accumulating 300k+ engagements.\n• Analyzed 10+ market competitors and developed and presented 5+ engagement strategies.\n• Communicated progress through daily written reports and verbal presentations in Mandarin.\n• Contributed to short-form video ideation, script writing, and filming.",
+    description:
+      "• Drafted, revised, and published 30+ social media posts across Threads, Facebook, and Instagram, accumulating 300k+ engagements.\n• Analyzed 10+ market competitors and developed and presented 5+ engagement strategies.\n• Communicated progress through daily written reports and verbal presentations in Mandarin.\n• Contributed to short-form video ideation, script writing, and filming.",
   },
-  { role: "Summer Camp Leader", org: "SFU Camps", date: "July 2025 — August 2025", loc: "Burnaby, BC" },
-  { role: "Pharmacist Assistant", org: "Shoppers Drug Mart", date: "August 2024", loc: "Burnaby, BC" },
+  {
+    role: "Summer Camp Leader",
+    org: "SFU Camps",
+    date: "July 2025 — August 2025",
+    loc: "Burnaby, BC",
+    description:
+      "Led 5 activities for 30+ kids weekly; named Volunteer of the Week (3 of 70+ volunteers); mentored campers of ages 5-15; part of 4 different weekly camps.",
+  },
+  {
+    role: "Pharmacist Assistant",
+    org: "Shoppers Drug Mart",
+    date: "August 2024",
+    loc: "Burnaby, BC",
+    description:
+      " Supported pharmacy operations through customer service, inventory management, and medication preparation assistance.",
+  },
 ];
 
 export function ExperienceTimeline() {
