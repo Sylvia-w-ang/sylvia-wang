@@ -1,9 +1,6 @@
-- [x] Use complete monochrome SFU and Shoppers logos.
-- [x] Restore original logo colors on hover and apply the suggested prestige order.
-- [x] Verify the moving banner and hover appearance.
-- [x] Add official Bebras, BC Taekwondo Federation, and McGill logos to their achievement tiles.
-- [x] Check achievement logo alignment and readability on desktop and mobile.- [x] Use the official Bebras Taiwan logo and a cleaner official BC Taekwondo Federation crest.
-- [ ] Split site into three pages: home (/), projects (/projects), resume (/resume).
-- [ ] Home: hero + achievements + logo banner + two category cards.
-- [ ] Resume: tools, experience, awards.
-- [ ] Nav shows home / resume / projects; verify all three routes in the browser.
+- [x] Put Projects before Resume in the navigation and home category cards.
+- [x] Rename the category heading and simplify both cards to their requested keywords.
+- [x] Add the four updated skill groups to the home ticker and resume page.
+- [x] Make all 11 resume experiences expandable for future descriptions.
+- [x] Remove the introductory sentences from the Projects and Resume page headers.
+- [x] Verify desktop/mobile layouts, experience interactions, and tests.

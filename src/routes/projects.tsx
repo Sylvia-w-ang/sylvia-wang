@@ -30,11 +30,6 @@ function ProjectsPage() {
               Things I <span className="text-gradient">build.</span>
             </h1>
           </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Startups, prototypes and competition builds across AI, biomedical, aerospace and hardware.
-            </p>
-          </Reveal>
           <Reveal delay={300}>
             <Link to="/" className="mt-8 inline-flex items-center gap-2 rounded-full glass px-6 py-2.5 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:border-neon hover:text-neon">
               ← Back to home

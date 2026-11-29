@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
 import { Reveal, Section, ContactSection } from "@/components/site";
+import { skillGroups } from "@/data/skills";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
@@ -15,16 +18,22 @@ export const Route = createFileRoute("/resume")({
   component: ResumePage,
 });
 
-const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop", "Excel", "Canva"];
+type Experience = {
+  role: string;
+  org: string;
+  date: string;
+  loc: string;
+  description?: string;
+};
 
-const experience = [
+const experience: Experience[] = [
   { role: "Head of Student Advisory", org: "iPerform Education", date: "2026 — Present", loc: "Vancouver, BC" },
   { role: "Ambassador", org: "YELL Canada", date: "2026 — Present", loc: "Vancouver, BC" },
   { role: "Operations Director & Staff Instructor", org: "University of Toronto Taekwondo Organization", date: "2026 — Present", loc: "Toronto, ON" },
-  { role: "Sports and Wellness Director", org: "Materials Science and Engineering Club, University of Toronto ", date: "2026 — Present", loc: "Toronto, ON" },
+  { role: "Sports and Wellness Director", org: "Materials Science and Engineering Club, University of Toronto", date: "2026 — Present", loc: "Toronto, ON" },
   { role: "Apprentice", org: "Creative Destruction Lab Vancouver", date: "2026", loc: "Vancouver, BC" },
   { role: "Co-Founder & Co-President", org: "Business Club, Burnaby Mountain Secondary School", date: "2025 — 2026", loc: "Burnaby, BC" },
-  { role: "Income Tax Preparer", org: "Tax Clinic, Burnaby Mountain Secondary School ", date: "2025 — 2026", loc: "Burnaby, BC" },
+  { role: "Income Tax Preparer", org: "Tax Clinic, Burnaby Mountain Secondary School", date: "2025 — 2026", loc: "Burnaby, BC" },
   { role: "Math & Science Tutor", org: "Self-Employed", date: "2024 — 2026", loc: "Burnaby, BC" },
   { role: "Social Media Marketing Intern", org: "Gogolook", date: "2025", loc: "Taipei, Taiwan" },
   { role: "Summer Camp Leader", org: "SFU Camps", date: "2025", loc: "Burnaby, BC" },
@@ -35,6 +44,52 @@ const awards = [
   "Aspirations in Computing Canadian HS Award", "Top 1% · Intl. Challenge on Informatics", "McGill $20K Major Entrance Scholarship",
   "Taekwondo · 2026 Canadian Nationals Bronze", "5× BC Provincial Champion", "Piano · 2nd Place RCM Level 10", "Top Business Student Award", "Gold Cord Recipient",
 ];
+
+export function ExperienceTimeline() {
+  const [openRole, setOpenRole] = useState<string | null>(null);
+
+  return (
+    <div className="relative border-l border-neon/30 pl-6 md:pl-8">
+      {experience.map((e, i) => {
+        const isOpen = openRole === e.role;
+        const detailsId = `experience-details-${i}`;
+
+        return (
+          <Reveal key={e.role} delay={i * 60} className="relative mb-4">
+            <span className={`absolute -left-[31px] top-7 size-3 rounded-full transition-all duration-300 md:-left-[39px] ${isOpen ? "bg-lime glow" : "bg-neon"}`} />
+            <div className={`rounded-xl border transition-colors duration-300 ${isOpen ? "border-neon/40 bg-muted/30" : "border-transparent hover:border-neon/25 hover:bg-muted/20"}`}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={detailsId}
+                aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role} at ${e.org}`}
+                onClick={() => setOpenRole(isOpen ? null : e.role)}
+                className="group flex w-full items-start gap-4 rounded-xl p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
+              >
+                <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
+                  <span className="min-w-0">
+                    <span className="block text-xl font-bold leading-snug transition-colors group-hover:text-neon md:text-2xl">{e.role}</span>
+                    <span className="mt-1 block leading-relaxed text-muted-foreground">{e.org}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-xs sm:text-right">
+                    <span className="block text-lime">{e.date}</span>
+                    <span className="mt-1 block text-muted-foreground">{e.loc}</span>
+                  </span>
+                </span>
+                <ChevronDown aria-hidden="true" className={`mt-1 size-5 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-neon" : "text-muted-foreground group-hover:text-neon"}`} />
+              </button>
+              {isOpen && (
+                <div id={detailsId} className="border-t border-border/60 px-5 py-4">
+                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "Description coming soon."}</p>
+                </div>
+              )}
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  );
+}
 
 function ResumePage() {
   return (
@@ -50,11 +105,6 @@ function ResumePage() {
               The <span className="text-gradient">résumé.</span>
             </h1>
           </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Materials Science &amp; Engineering @ University of Toronto. Tools, experience and awards.
-            </p>
-          </Reveal>
           <Reveal delay={300}>
             <Link to="/" className="mt-8 inline-flex items-center gap-2 rounded-full glass px-6 py-2.5 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:border-neon hover:text-neon">
               ← Back to home
@@ -63,34 +113,25 @@ function ResumePage() {
         </div>
       </header>
 
-      <Section id="tools" label="tools.list()" title="Tools">
-        <div className="flex flex-wrap gap-3">
-          {skills.map((s, i) => (
-            <Reveal key={s} delay={(i % 4) * 60}>
-              <span className="inline-block rounded-full border border-border px-5 py-2.5 font-mono text-sm text-muted-foreground transition-colors hover:border-neon hover:text-neon">{s}</span>
+      <Section id="skills" label="skills.list()" title="Skills">
+        <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+          {skillGroups.map((group, groupIndex) => (
+            <Reveal key={group.name} delay={groupIndex * 80}>
+              <h3 className="font-mono text-sm uppercase tracking-[0.22em] text-neon">{group.name}</h3>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {group.items.map((skill) => (
+                  <span key={skill} className="inline-block rounded-full border border-border px-4 py-2 font-mono text-sm text-muted-foreground transition-colors hover:border-neon hover:text-neon">
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </Reveal>
           ))}
         </div>
       </Section>
 
       <Section id="experience" label="experience.log" title="Where I've been">
-        <div className="relative border-l border-neon/30 pl-8">
-          {experience.map((e, i) => (
-            <Reveal key={e.role} delay={i * 60} className="relative mb-10">
-              <span className="absolute -left-[37px] top-2 size-3 rounded-full bg-neon glow" />
-              <div className="flex justify-between gap-6">
-                <div>
-                  <h3 className="text-2xl font-bold">{e.role}</h3>
-                  <p className="text-muted-foreground">{e.org}</p>
-                </div>
-                <div className="shrink-0 text-right font-mono text-xs">
-                  <p className="text-lime">{e.date}</p>
-                  <p className="mt-1 text-muted-foreground">{e.loc}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <ExperienceTimeline />
       </Section>
 
       <Section id="awards" label="achievements.log" title="Trophies">

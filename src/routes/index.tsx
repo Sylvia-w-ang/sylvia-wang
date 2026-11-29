@@ -13,6 +13,7 @@ import mcgillLogo from "@/assets/mcgill.svg.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, ContactSection } from "@/components/site";
+import { flatSkills } from "@/data/skills";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,8 +30,6 @@ export const Route = createFileRoute("/")({
 });
 
 const roles = ["Entrepreneur", "Innovator", "Creator"];
-
-const skills = ["Arduino", "Breadboarding", "Soldering", "CAD", "3D Printing", "Java", "C++", "Cursor", "GitHub", "Unity", "Adobe Photoshop", "Excel", "Canva"];
 
 const stats = [
   { prefix: "Top", n: 1, suffix: "%", label: "BEBRAS INTERNATIONAL CHALLENGE ON INFORMATICS & COMPUTATIONAL THINKING", logo: { src: bebrasLogo.url, alt: "Bebras Taiwan logo" } },
@@ -67,7 +66,7 @@ function SkillTicker() {
   return (
     <div className="ticker-fade relative w-full overflow-hidden border-y border-border bg-surface/80 py-5">
       <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
-        {[...skills, ...skills, ...skills, ...skills].map((s, i) => (
+        {[...flatSkills, ...flatSkills, ...flatSkills, ...flatSkills].map((s, i) => (
           <span key={i} className="flex items-center gap-8">
             <span className={`font-mono text-xl font-bold tracking-tight md:text-3xl ${i % 3 === 0 ? "text-neon" : i % 3 === 1 ? "text-lime" : "text-amber"}`}>{s}</span>
             <span className="text-xs text-muted-foreground">◆</span>
@@ -141,22 +140,20 @@ function LogoTicker() {
 
 const categories = [
   {
-    to: "/resume" as const,
-    index: "01",
-    label: "resume.log",
-    title: "Resume",
-    body: "Tools, experience and awards — the full picture of where I've been and what I work with.",
-    meta: "tools · experience · awards",
-    accent: "text-lime",
-  },
-  {
     to: "/projects" as const,
-    index: "02",
+    index: "01",
     label: "projects.deploy()",
     title: "Projects",
-    body: "Startups, prototypes and competition builds across AI, biomedical, aerospace and hardware.",
-    meta: "5 builds · pitch decks",
+    meta: "engineering · consulting",
     accent: "text-neon",
+  },
+  {
+    to: "/resume" as const,
+    index: "02",
+    label: "resume.log",
+    title: "Resume",
+    meta: "skills · experience · awards",
+    accent: "text-lime",
   },
 ];
 
@@ -208,7 +205,7 @@ function Home() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
           <p className="font-mono text-sm text-lime">// select_category()</p>
-          <h2 className="mt-2 text-4xl font-bold md:text-6xl">Two ways in.</h2>
+          <h2 className="mt-2 text-4xl font-bold md:text-6xl">Explore my work.</h2>
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {categories.map((c, i) => (
@@ -224,8 +221,7 @@ function Home() {
                   <span className="text-muted-foreground">{c.index}</span>
                 </div>
                 <h3 className="mt-6 text-4xl font-bold transition-colors group-hover:text-neon md:text-5xl">{c.title}</h3>
-                <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{c.body}</p>
-                <div className="mt-8 flex items-center justify-between">
+                <div className="mt-8 flex items-center justify-between gap-4">
                   <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.meta}</span>
                   <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neon transition-all group-hover:gap-4">
                     Enter <span aria-hidden>→</span>
