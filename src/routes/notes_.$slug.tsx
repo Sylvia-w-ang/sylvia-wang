@@ -42,13 +42,12 @@ function EventNotePage() {
             <span aria-hidden="true" className="text-border">/</span>
             <span>{note.category}</span>
           </div>
-          <p className="mt-6 font-mono text-sm uppercase tracking-[0.14em] text-amber">{note.event}</p>
-          <p className="mt-3 max-w-3xl font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
+          <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
+          <p className="mt-4 max-w-3xl font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
             <Landmark aria-hidden="true" className="mr-2 -mt-1 inline-block size-3.5 align-middle text-neon" />
             <span>Hosted by </span>
             <span className="text-foreground">{note.host}</span>
           </p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
           {note.summary && <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{note.summary}</p>}
         </div>
       </header>
