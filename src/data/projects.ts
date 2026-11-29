@@ -220,7 +220,7 @@ export const projects: Project[] = [
   },
   {
     slug: "coffee-andradas",
-    tag: "Team Voyager · 2026",
+    tag: "Consultant · March ",
     title: "The Coffee of Andradas",
     tagline: "From commercial coffee sales to premium specialty markets.",
     sub: "Community branding project",
@@ -255,9 +255,10 @@ export const projects: Project[] = [
   },
   {
     slug: "femtech-cpr",
-    title: "FemTech CPR Training",
-    tagline: "Modular manikin attachments that close the CPR gender gap.",
-    sub: "FemTech product concept & prototype",
+    title: "CPR4All",
+    tagline: "Saving lives.",
+    sub: "Modular CPR Manikin Attachments",
+    tag: "Consultant · March 2026",
     body: "Modular CPR training attachments that let a standard manikin represent female anatomy, from breast and pregnant-belly forms to shoulder and chest pieces.",
     stack: [
       "FemTech",
