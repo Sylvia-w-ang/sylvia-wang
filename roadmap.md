@@ -10,3 +10,4 @@
 - [x] Compact project cards while retaining a single-column list and short taglines.
 - [x] Add previous/next paragraph navigation to project detail pages.
 - [x] Verify paragraph navigation and compact cards on desktop and mobile.
+- [x] Add and verify direct previous/next project navigation on detail pages.

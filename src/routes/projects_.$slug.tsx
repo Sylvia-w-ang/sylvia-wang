@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Award } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, ContactSection } from "@/components/site";
 import { projects } from "@/data/projects";
@@ -34,6 +34,27 @@ function ProjectUnavailable({ title }: { title: string }) {
   </main>;
 }
 
+function ProjectNavigation({ slug }: { slug: string }) {
+  const index = projects.findIndex((item) => item.slug === slug);
+  const previous = index > 0 ? projects[index - 1] : undefined;
+  const next = index >= 0 ? projects[index + 1] : undefined;
+
+  return <nav aria-label="Project navigation" className="flex flex-wrap items-center justify-between gap-4">
+    <Button asChild variant="link" className="px-0 text-muted-foreground hover:text-neon">
+      <Link to="/projects"><ArrowLeft /> All projects</Link>
+    </Button>
+    <div className="flex items-center gap-3">
+      <span className="font-mono text-xs text-muted-foreground">{index + 1} / {projects.length}</span>
+      {previous ? <Button asChild variant="outline" size="icon" title={`Previous project: ${previous.title}`}>
+        <Link to="/projects/$slug" params={{ slug: previous.slug }} aria-label={`Previous project: ${previous.title}`}><ArrowLeft /></Link>
+      </Button> : <Button variant="outline" size="icon" disabled aria-label="Previous project" title="Previous project"><ArrowLeft /></Button>}
+      {next ? <Button asChild variant="outline" size="icon" title={`Next project: ${next.title}`}>
+        <Link to="/projects/$slug" params={{ slug: next.slug }} aria-label={`Next project: ${next.title}`}><ArrowRight /></Link>
+      </Button> : <Button variant="outline" size="icon" disabled aria-label="Next project" title="Next project"><ArrowRight /></Button>}
+    </div>
+  </nav>;
+}
+
 function ProjectDetailPage() {
   const project = Route.useLoaderData();
   const [role, date] = project.tag.split(" · ");
@@ -43,9 +64,7 @@ function ProjectDetailPage() {
       <header className="relative border-b border-border">
         <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
         <div className="mx-auto max-w-6xl px-6 pb-14 pt-28 md:pb-16 md:pt-32">
-          <Button asChild variant="link" className="mb-10 px-0 text-muted-foreground hover:text-neon">
-            <Link to="/projects"><ArrowLeft /> All projects</Link>
-          </Button>
+          <div className="mb-10"><ProjectNavigation slug={project.slug} /></div>
           <Reveal>
             <p className="font-mono text-xs uppercase leading-relaxed tracking-wide text-lime">{project.sub}</p>
             <h1 className="mt-4 max-w-4xl break-words text-4xl font-bold leading-tight md:text-6xl">{project.title}</h1>
@@ -76,7 +95,7 @@ function ProjectDetailPage() {
             </section>}
           </aside>
         </div>
-        <Button asChild variant="link" className="mt-12 px-0"><Link to="/projects"><ArrowLeft /> All projects</Link></Button>
+        <div className="mt-12 border-t border-border pt-6"><ProjectNavigation slug={project.slug} /></div>
       </div>
       <ContactSection />
     </main>
