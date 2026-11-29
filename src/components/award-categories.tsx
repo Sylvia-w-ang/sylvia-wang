@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { awardCategories } from "@/data/awards";
+import { AthleticsCollage } from "@/components/athletics-collage";
 
 export function AwardCategories() {
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
@@ -49,20 +50,7 @@ export function AwardCategories() {
               </div>
               {isOpen && video && (
                 <aside aria-label="Athletics photo and performance collage" className="min-w-0 md:sticky md:top-24">
-                  <div className="athletics-collage">
-                    <figure className="athletics-collage-video">
-                      <video controls autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label="Taekwondo Poomsae performance" className="block aspect-[9/16] w-full bg-background object-contain">
-                        <source src={video.src} type="video/mp4" />
-                        <a href={video.src}>View Poomsae performance</a>
-                      </video>
-                      {video.caption && <figcaption className="mt-3 font-mono text-xs text-muted-foreground">{video.caption}</figcaption>}
-                    </figure>
-                    {category.photos?.map(photo => (
-                      <a key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View full-size photo: ${photo.alt}`} className="athletics-collage-photo">
-                        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="block h-auto w-full" />
-                      </a>
-                    ))}
-                  </div>
+                  <AthleticsCollage video={video} photos={category.photos} />
                 </aside>
               )}
             </div>

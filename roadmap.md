@@ -36,3 +36,4 @@
 - [x] Verify the new media, video playback, and desktop/mobile framing.
 - [x] Make the CDL photo compact beside its description and add an overlapping athletics photo collage.
 - [x] Verify the updated résumé media on desktop and mobile.
+- [x] Make all athletics media visible initially and verify bounded dragging and reset on desktop and mobile.
