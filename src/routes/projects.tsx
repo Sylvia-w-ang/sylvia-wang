@@ -29,7 +29,7 @@ function ProjectsPage() {
           </Reveal>
           <Reveal delay={100}>
             <h1 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">
-              Things I <span className="text-gradient">build.</span>
+              Case Studies.
             </h1>
           </Reveal>
         </div>
