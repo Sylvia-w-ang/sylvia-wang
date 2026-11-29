@@ -138,7 +138,7 @@ export function ExperienceTimeline() {
               </button>
               {isOpen && (
                 <div id={detailsId} className="border-t border-border/60 px-5 py-4">
-                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "• Designing MSE’s chariot for the annual Chariot Race. • Organizing and promoting the Torstein A. Unigard Ping Pong Tournament. • Coordinating interdisciplinary sports events. • Proposing and organizing a wellness event through the Skule Wellness Grant Program."}</p>
+                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "• Supported pharmacy operations through customer service, inventory management, and medication preparation assistance."}</p>
                 </div>
               )}
             </div>
