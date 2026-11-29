@@ -95,7 +95,8 @@ export const projects: Project[] = [
     title: "Biomedical Engineering Design Team",
     tagline: "How does physiological signals correlate to stress and emotions?",
     sub: "ECG + GSR wearable",
-    details: [{points:["Recruited to design a wearable sensing garment integrating ECG and GSR sensors to analyze correlations between physiological signals, stress, and emotion.","Optimizing sensor integration, electrode placement, and IMU positioning to balance signal quality and user comfort.","Conducted literature review and co-authoring 'How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?'",]}]
+    body: "",
+    details: [{heading: "", body: "", points:["Recruited to design a wearable sensing garment integrating ECG and GSR sensors to analyze correlations between physiological signals, stress, and emotion.","Optimizing sensor integration, electrode placement, and IMU positioning to balance signal quality and user comfort.","Conducted literature review and co-authoring 'How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?'",]}],
     stack: ["Electrode Placement", "Sensor Integration", "IMU Positioning"],
   },
   {
@@ -104,7 +105,8 @@ export const projects: Project[] = [
     title: "Aerospace Design Team",
     tagline: "Building rockets.",
     sub: "Non-structural composite aerobody",
-    details: [{ points: ["Redesigning the Non-Structural Composite Aerobody for rockets, including struts, panels, quick-disconnect holes, and bulkheads.","Optimizing material selection, component design, design for assembly (DFA) and design for manufacturing (DFM) to improve quality, prevent deformation, and facilitate internal adjustments."] }],
+    body: "",
+    details: [{ heading: "", body: "", points: ["Redesigning the Non-Structural Composite Aerobody for rockets, including struts, panels, quick-disconnect holes, and bulkheads.","Optimizing material selection, component design, design for assembly (DFA) and design for manufacturing (DFM) to improve quality, prevent deformation, and facilitate internal adjustments."] }],
     stack: ["CAD", "Component Testing", "Material Selection", "Design for Assembly", "Design for Manufacturing"],
   },
   {
