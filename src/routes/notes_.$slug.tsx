@@ -40,7 +40,7 @@ function EventNotePage() {
           <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.16em] text-lime">
             <span>{note.date}</span>
             <span aria-hidden="true" className="text-border">/</span>
-            <span>{note.category}</span>
+            <span>{note.categories.join(" · ")}</span>
           </div>
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
           <p className="mt-4 max-w-3xl font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">

@@ -17,7 +17,7 @@ export type EventNote = {
   event: string;
   host: string;
   topics: string[];
-  category: NoteCategory;
+  categories: NoteCategory[];
   summary?: string;
   takeaway?: string;
   sections: NoteSection[];
@@ -25,15 +25,17 @@ export type EventNote = {
 
 export const noteCategories = [
   "All",
-  "Research & Academics",
+  "Research",
+  "Academics",
   "Economics & Policy",
   "Engineering",
   "Entrepreneurship",
   "Networking",
+  "Careers",
 ] as const;
 export type NoteCategory = Exclude<(typeof noteCategories)[number], "All">;
 
-export const eventNotes: EventNote[] = [
+const noteEntries: EventNote[] = [
   {
     slug: "wegrow-economics-conference",
     date: "Oct 17, 2026",
@@ -41,7 +43,7 @@ export const eventNotes: EventNote[] = [
     event: "WEGrow Economics Conference",
     host: "UofT Economics Club x Women in Economics",
     topics: ["Personal finance", "Résumé & LinkedIn", "Career strategy", "Future of work"],
-    category: "Economics & Policy",
+    categories: ["Economics & Policy", "Careers", "Entrepreneurship"],
     summary: "Practical frameworks for financial decisions, stronger applications, and building a career.",
 
     sections: [
@@ -113,7 +115,7 @@ export const eventNotes: EventNote[] = [
     event: "Explore Public Policy Issues Vancouver Seminar",
     host: "Fraser Institute",
     topics: ["Notwithstanding Clause", "Markets as AI", "Indigenous finance", "Housing policy"],
-    category: "Economics & Policy",
+    categories: ["Economics & Policy"],
 
     sections: [
       {
@@ -402,7 +404,7 @@ export const eventNotes: EventNote[] = [
     event: "ChangeMaker Build Lab",
     host: "Women in Science and Engineering UofT x Up4 The Challenge",
     topics: ["Inclusive design", "Accessibility", "FemTech", "Pitch decks"],
-    category: "Entrepreneurship",
+    categories: ["Entrepreneurship", "Engineering"],
 
     sections: [
       {
@@ -437,7 +439,7 @@ export const eventNotes: EventNote[] = [
     event: "Biomedical Engineering Grad School & Networking Night",
     host: "Club for Undergraduate Biomedical Engineering",
     topics: ["Research opportunities", "Graduate admissions", "MEng & MASc", "Biomedical careers"],
-    category: "Engineering",
+    categories: ["Engineering", "Research", "Academics", "Networking", "Careers"],
 
     sections: [
       {
@@ -543,7 +545,7 @@ export const eventNotes: EventNote[] = [
     event: "Univesity of Toronto Engineering Kompetitions Networking",
     host: "University of Toronto Engineering Kompetitions",
     topics: ["Engineering specialization", "Global education", "Research commercialization"],
-    category: "Networking",
+    categories: ["Networking", "Engineering", "Research", "Academics", "Entrepreneurship", "Careers"],
     sections: [
       {
         id: "networking-reflections",
@@ -569,7 +571,7 @@ export const eventNotes: EventNote[] = [
     event: "How to Read a Research Paper",
     host: "Club for Undergraduate Biomedical Engineering x Journal Club",
     topics: ["Three-pass reading", "Critical analysis", "Lab outreach", "Research applications"],
-    category: "Research & Academics",
+    categories: ["Research", "Academics", "Engineering", "Careers"],
 
     sections: [
       {
@@ -651,6 +653,8 @@ export const eventNotes: EventNote[] = [
   },
 ];
 
+export const eventNotes = [...noteEntries].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
 export function getEventNote(slug: string) {
   return eventNotes.find((note) => note.slug === slug);
 }
@@ -668,14 +672,14 @@ function sectionText(section: NoteSection) {
 export function filterEventNotes(query: string, category: string) {
   const normalizedQuery = query.trim().toLowerCase();
   return eventNotes.filter((note) => {
-    if (category !== "All" && note.category !== category) return false;
+    if (category !== "All" && !note.categories.some((item) => item === category)) return false;
     if (!normalizedQuery) return true;
     const searchable = [
       note.title,
       note.event,
       note.host,
       ...note.topics,
-      note.category,
+      ...note.categories,
       note.summary,
       note.takeaway,
       ...note.sections.flatMap((section) => [section.title, section.speaker ?? "", sectionText(section)]),

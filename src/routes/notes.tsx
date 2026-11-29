@@ -107,7 +107,7 @@ function NotesPage() {
                   <h2 className="max-w-3xl text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl">{note.event}</h2>
                   <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{note.topics.join(" · ")}</p>
                   <div className="mt-3 font-mono text-xs text-amber">
-                    <span>{note.category}</span>
+                    <span>{note.categories.join(" · ")}</span>
                   </div>
                 </div>
                 <ArrowUpRight aria-hidden="true" className="hidden size-6 text-neon transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:block" />

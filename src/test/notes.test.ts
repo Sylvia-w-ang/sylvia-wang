@@ -11,16 +11,22 @@ describe("event notes", () => {
     expect(filterEventNotes("WCAG", "All").map((note) => note.slug)).toEqual(["changemaker-build-lab"]);
   });
 
-  it("offers the five requested topics in order", () => {
-    expect(noteCategories).toEqual(["All", "Research & Academics", "Economics & Policy", "Engineering", "Entrepreneurship", "Networking"]);
+  it("offers separate Research and Academics categories and Careers", () => {
+    expect(noteCategories).toEqual(["All", "Research", "Academics", "Economics & Policy", "Engineering", "Entrepreneurship", "Networking", "Careers"]);
+  });
+
+  it("lists notes newest first", () => {
+    expect(eventNotes.map((note) => note.date)).toEqual(["Nov 25, 2026", "Nov 22, 2026", "Nov 20, 2026", "Nov 7, 2026", "Oct 31, 2026", "Oct 17, 2026"]);
   });
 
   it.each([
-    ["Research & Academics", ["reading-research-papers"]],
-    ["Economics & Policy", ["wegrow-economics-conference", "public-policy-issues-seminar"]],
-    ["Engineering", ["biomedical-graduate-school"]],
-    ["Entrepreneurship", ["changemaker-build-lab"]],
-    ["Networking", ["utek-networking"]],
+    ["Research", ["reading-research-papers", "utek-networking", "biomedical-graduate-school"]],
+    ["Academics", ["reading-research-papers", "utek-networking", "biomedical-graduate-school"]],
+    ["Economics & Policy", ["public-policy-issues-seminar", "wegrow-economics-conference"]],
+    ["Engineering", ["reading-research-papers", "utek-networking", "biomedical-graduate-school", "changemaker-build-lab"]],
+    ["Entrepreneurship", ["utek-networking", "changemaker-build-lab", "wegrow-economics-conference"]],
+    ["Networking", ["utek-networking", "biomedical-graduate-school"]],
+    ["Careers", ["reading-research-papers", "utek-networking", "biomedical-graduate-school", "wegrow-economics-conference"]],
   ])("filters %s to the relevant events", (category, slugs) => {
     expect(filterEventNotes("", String(category)).map(note => note.slug)).toEqual(slugs);
   });
@@ -44,14 +50,14 @@ describe("event notes", () => {
     }
   });
 
-  it("lists the hosting organization for every event in date order", () => {
+  it("keeps hosts paired with their events in newest-first order", () => {
     expect(eventNotes.map((note) => note.host)).toEqual([
-      "UofT Economics Club x Women in Economics",
-      "Fraser Institute",
-      "Women in Science and Engineering UofT x Up4 The Challenge",
-      "Club for Undergraduate Biomedical Engineering",
-      "University of Toronto Engineering Kompetitions",
       "Club for Undergraduate Biomedical Engineering x Journal Club",
+      "University of Toronto Engineering Kompetitions",
+      "Club for Undergraduate Biomedical Engineering",
+      "Women in Science and Engineering UofT x Up4 The Challenge",
+      "Fraser Institute",
+      "UofT Economics Club x Women in Economics",
     ]);
   });
 });
