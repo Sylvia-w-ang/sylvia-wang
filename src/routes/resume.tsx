@@ -254,7 +254,7 @@ function ResumePage() {
         </div>
       </section>
 
-      <Section id="experience" label="experience.log" title="Where I've been">
+      <Section id="experience" label="experience.log" title="The Journey">
         <ExperienceTimeline />
       </Section>
 
