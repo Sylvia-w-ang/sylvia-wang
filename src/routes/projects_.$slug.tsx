@@ -89,7 +89,7 @@ function ProjectDetailPage() {
           <ProjectParagraphs key={project.slug} sections={sections} />
           <aside className="space-y-10">
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-wide text-lime">Expertise & focus</h2>
+              <h2 className="font-mono text-xs uppercase tracking-wide text-lime">SKILLS APPLIED</h2>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">{project.stack.map((skill) => <li key={skill}>{skill}</li>)}</ul>
             </section>
             {project.award && <section className="border-t border-border pt-6">

@@ -26,7 +26,6 @@ export const projects: Project[] = [
       "UI/UX Design",
       "Web Development",
       "Artificial Intelligence",
-      "Vibe Coding",
     ],
     details: [
       {
