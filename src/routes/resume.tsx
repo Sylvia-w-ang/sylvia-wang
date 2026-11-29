@@ -60,7 +60,8 @@ const experience: Experience[] = [
     org: "University of Toronto Taekwondo Organization",
     date: "July 2026 — Present",
     loc: "Toronto, Canada",
-    description: "\n",
+    description:
+      "• Coordinating and managing CCR for executive team members. \n• Serves as supporting personnel when a given ask or project requires additional help. \n• Supports and facilitates instruction through techinque demonstrating, target/pad holding, acting as sprring partners, providing tips and instructions for students, etc. ",
   },
   {
     role: "Sports and Wellness Director",
@@ -68,7 +69,7 @@ const experience: Experience[] = [
     date: "July 2026 — Present",
     loc: "Toronto, ON",
     description:
-      "• Designing MSE’s chariot for the annual Chariot Race \n• Organizing and promoting the Torstein A. Unigard Ping Pong Tournament \n• Coordinating interdisciplinary sports events \n• Proposing and organizing a wellness event through the Skule Wellness Grant Program.",
+      "• Designing MSE’s chariot for the annual Chariot Race. \n• Organizing and promoting the Torstein A. Unigard Ping Pong Tournament. \n• Coordinating interdisciplinary sports events. \n• Proposing and organizing a wellness event through the Skule Wellness Grant Program.",
   },
   {
     role: "Apprentice",
@@ -83,8 +84,17 @@ const experience: Experience[] = [
     org: "Business Club, Burnaby Mountain Secondary School",
     date: "September 2025 — June 2026",
     loc: "Burnaby, BC",
-    description: "• Recruited 30+ members and led weekly meetings. \n• Co-hosted the school's first entrepreneurship fair: created banners/posters, promoted the event, managed 15 booths, and ran a club booth.",
+    description:
+      "• Recruited 30+ members and led weekly meetings. \n• Co-hosted the school's first entrepreneurship fair: created banners/posters, promoted the event, managed 15 booths, and ran a club booth.",
   },
+  {
+    role: "Taekwondo Poomsae Coach",
+    org: "East Vancouver Taekwondo",
+    date: "May 2025 — June 2025",
+    loc: "Vancouver, Canada",
+    description: "• Coached 30+ athletes (ages 6–20) competing at provincial, national, and international levels.",
+  },
+
   {
     role: "Income Tax Preparer",
     org: "Tax Clinic, Burnaby Mountain Secondary School",
@@ -132,9 +142,12 @@ export function ExperienceTimeline() {
       {experience.map((e, i) => {
         const isOpen = openRole === e.role;
         const detailsId = `experience-details-${i}`;
-        const parts = (e.description ?? "Description coming soon.").split(/\n+/).map(part => part.trim()).filter(Boolean);
-        const paragraphs = parts.filter(part => !part.startsWith("•"));
-        const bullets = parts.filter(part => part.startsWith("•")).map(part => part.replace(/^•\s*/, ""));
+        const parts = (e.description ?? "Description coming soon.")
+          .split(/\n+/)
+          .map((part) => part.trim())
+          .filter(Boolean);
+        const paragraphs = parts.filter((part) => !part.startsWith("•"));
+        const bullets = parts.filter((part) => part.startsWith("•")).map((part) => part.replace(/^•\s*/, ""));
 
         return (
           <Reveal key={e.role} delay={i * 60} className="relative border-b border-border">
@@ -142,9 +155,7 @@ export function ExperienceTimeline() {
               aria-hidden="true"
               className={`absolute -left-[29px] top-9 size-2 rounded-full transition-colors duration-300 md:-left-[45px] ${isOpen ? "bg-lime" : "bg-neon/60"}`}
             />
-            <div
-              className="min-w-0"
-            >
+            <div className="min-w-0">
               <Button
                 variant="ghost"
                 type="button"
@@ -156,10 +167,16 @@ export function ExperienceTimeline() {
               >
                 <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
                   <span className="min-w-0">
-                    <span className={`block text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl ${isOpen ? "text-neon" : "text-foreground"}`}>
+                    <span
+                      className={`block text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl ${isOpen ? "text-neon" : "text-foreground"}`}
+                    >
                       {e.role}
                     </span>
-                    {e.org && <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground md:text-base">{e.org}</span>}
+                    {e.org && (
+                      <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground md:text-base">
+                        {e.org}
+                      </span>
+                    )}
                   </span>
                   <span className="shrink-0 font-mono text-xs sm:text-right">
                     <span className="block text-lime">{e.date}</span>
@@ -172,9 +189,24 @@ export function ExperienceTimeline() {
                 />
               </Button>
               {isOpen && (
-                <div id={detailsId} role="region" aria-label={`${e.role} details`} className="max-w-3xl space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8">
-                  {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-                  {bullets.length > 0 && <ul className="list-disc space-y-4 pl-5 marker:text-neon/70">{bullets.map((bullet, index) => <li key={index} className="pl-2">{bullet}</li>)}</ul>}
+                <div
+                  id={detailsId}
+                  role="region"
+                  aria-label={`${e.role} details`}
+                  className="max-w-3xl space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8"
+                >
+                  {paragraphs.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                  {bullets.length > 0 && (
+                    <ul className="list-disc space-y-4 pl-5 marker:text-neon/70">
+                      {bullets.map((bullet, index) => (
+                        <li key={index} className="pl-2">
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               )}
             </div>
@@ -207,7 +239,9 @@ function ResumePage() {
           <p className="font-mono text-sm text-lime">// skills.list()</p>
           <h2 className="mt-2 text-4xl font-bold md:text-6xl">Skills</h2>
         </Reveal>
-        <div className="mt-8"><SkillCategories /></div>
+        <div className="mt-8">
+          <SkillCategories />
+        </div>
       </section>
 
       <Section id="experience" label="experience.log" title="Where I've been">
