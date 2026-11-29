@@ -134,20 +134,20 @@ export function ContactSection() {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Open to internships, research, collaborations, chats...
           </p>
-          <a href="mailto:wangsylvia15@gmail.com" className="mt-8 inline-block rounded-full bg-primary px-8 py-3.5 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">
+          <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="mt-8 inline-block rounded-full bg-primary px-8 py-3.5 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">
             Shoot me an email →
           </a>
         </div>
       </Reveal>
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         <Reveal delay={100}>
-          <a href="mailto:wangsylvia15@gmail.com" className="group flex h-full items-center gap-4 rounded-xl border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
+          <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="group flex h-full items-center gap-4 rounded-xl border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-neon/40 bg-neon/10 text-neon">
               <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
             </span>
             <span className="min-w-0">
               <span className="block font-mono text-xs uppercase tracking-widest text-muted-foreground">Email</span>
-              <span className="block truncate font-medium transition-colors group-hover:text-neon">wangsylvia15@gmail.com</span>
+              <span className="block truncate font-medium transition-colors group-hover:text-neon">sylviajh.wang@mail.utoronto.ca</span>
             </span>
           </a>
         </Reveal>
