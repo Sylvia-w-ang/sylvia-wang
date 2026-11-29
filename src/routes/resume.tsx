@@ -56,6 +56,7 @@ const experience: Experience[] = [
     org: "University of Toronto Taekwondo Organization",
     date: "July 2026 — Present",
     loc: "Toronto, Canada",
+    description: "\n",
   },
   {
     role: "Sports and Wellness Director",
@@ -138,7 +139,7 @@ export function ExperienceTimeline() {
               </button>
               {isOpen && (
                 <div id={detailsId} className="border-t border-border/60 px-5 py-4">
-                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "• Supported pharmacy operations through customer service, inventory management, and medication preparation assistance."}</p>
+                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "Description coming soon."}</p>
                 </div>
               )}
             </div>
