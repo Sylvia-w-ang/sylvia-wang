@@ -231,7 +231,7 @@ export const projects: Project[] = [
     tagline: "From commercial coffee sales to premium specialty markets.",
     sub: "Community branding project",
     body: "A community branding and go-to-market strategy for small family coffee farms in Minas Gerais, Brazil.",
-    award: "Honorable Mention @ APEX Case Competition",
+    award: "Honorable Mention @ APEX Business Case Competition",
     stack: [
       "SWOT Analysis",
       "Consumer Segmentation",
