@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Reveal, Section, ContactSection } from "@/components/site";
 import { SkillCategories } from "@/components/skill-categories";
 import { AwardCategories } from "@/components/award-categories";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
@@ -126,33 +127,38 @@ export function ExperienceTimeline() {
   const [openRole, setOpenRole] = useState<string | null>(null);
 
   return (
-    <div className="relative border-l border-neon/30 pl-6 md:pl-8">
+    <div className="relative border-l border-border pl-6 md:pl-10">
       {experience.map((e, i) => {
         const isOpen = openRole === e.role;
         const detailsId = `experience-details-${i}`;
+        const parts = (e.description ?? "Description coming soon.").split(/\n+/).map(part => part.trim()).filter(Boolean);
+        const paragraphs = parts.filter(part => !part.startsWith("•"));
+        const bullets = parts.filter(part => part.startsWith("•")).map(part => part.replace(/^•\s*/, ""));
 
         return (
-          <Reveal key={e.role} delay={i * 60} className="relative mb-4">
+          <Reveal key={e.role} delay={i * 60} className="relative border-b border-border">
             <span
-              className={`absolute -left-[31px] top-7 size-3 rounded-full transition-all duration-300 md:-left-[39px] ${isOpen ? "bg-lime glow" : "bg-neon"}`}
+              aria-hidden="true"
+              className={`absolute -left-[29px] top-9 size-2 rounded-full transition-colors duration-300 md:-left-[45px] ${isOpen ? "bg-lime" : "bg-neon/60"}`}
             />
             <div
-              className={`rounded-xl border transition-colors duration-300 ${isOpen ? "border-neon/40 bg-muted/30" : "border-transparent hover:border-neon/25 hover:bg-muted/20"}`}
+              className="min-w-0"
             >
-              <button
+              <Button
+                variant="ghost"
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={detailsId}
                 aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role}${e.org ? ` at ${e.org}` : ""}`}
                 onClick={() => setOpenRole(isOpen ? null : e.role)}
-                className="group flex w-full items-start gap-4 rounded-xl p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
+                className="group flex h-auto w-full items-start gap-4 whitespace-normal rounded-none px-0 py-7 text-left hover:bg-transparent hover:text-foreground"
               >
                 <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
                   <span className="min-w-0">
-                    <span className="block text-xl font-bold leading-snug transition-colors group-hover:text-neon md:text-2xl">
+                    <span className={`block text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl ${isOpen ? "text-neon" : "text-foreground"}`}>
                       {e.role}
                     </span>
-                    {e.org && <span className="mt-1 block leading-relaxed text-muted-foreground">{e.org}</span>}
+                    {e.org && <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground md:text-base">{e.org}</span>}
                   </span>
                   <span className="shrink-0 font-mono text-xs sm:text-right">
                     <span className="block text-lime">{e.date}</span>
@@ -163,10 +169,11 @@ export function ExperienceTimeline() {
                   aria-hidden="true"
                   className={`mt-1 size-5 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-neon" : "text-muted-foreground group-hover:text-neon"}`}
                 />
-              </button>
+              </Button>
               {isOpen && (
-                <div id={detailsId} className="border-t border-border/60 px-5 py-4">
-                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "Description coming soon."}</p>
+                <div id={detailsId} role="region" aria-label={`${e.role} details`} className="max-w-3xl space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8">
+                  {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  {bullets.length > 0 && <ul className="list-disc space-y-4 pl-5 marker:text-neon/70">{bullets.map((bullet, index) => <li key={index} className="pl-2">{bullet}</li>)}</ul>}
                 </div>
               )}
             </div>
@@ -180,23 +187,27 @@ export function ExperienceTimeline() {
 function ResumePage() {
   return (
     <div className="relative min-h-screen overflow-x-hidden text-foreground">
-      <header className="relative flex min-h-[52vh] items-center">
+      <header className="relative">
         <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-36">
+        <div className="mx-auto w-full max-w-6xl px-6 pb-8 pt-28 md:pt-32">
           <Reveal>
             <p className="font-mono text-sm text-lime">// resume.log</p>
           </Reveal>
           <Reveal delay={100}>
-            <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tight md:text-8xl">
+            <h1 className="mt-4 text-5xl font-bold leading-[0.95] md:text-8xl">
               The <span className="text-gradient">résumé.</span>
             </h1>
           </Reveal>
         </div>
       </header>
 
-      <Section id="skills" label="skills.list()" title="Skills">
-        <SkillCategories />
-      </Section>
+      <section id="skills" className="mx-auto max-w-6xl px-6 pb-8 pt-8">
+        <Reveal>
+          <p className="font-mono text-sm text-lime">// skills.list()</p>
+          <h2 className="mt-2 text-4xl font-bold md:text-6xl">Skills</h2>
+        </Reveal>
+        <div className="mt-8"><SkillCategories /></div>
+      </section>
 
       <Section id="experience" label="experience.log" title="Where I've been">
         <ExperienceTimeline />

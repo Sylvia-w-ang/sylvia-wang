@@ -19,11 +19,11 @@ describe("Resume experience timeline", () => {
     expect(screen.queryByText("Description coming soon.")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Show details for Head of Student Advisory/ }));
-    expect(screen.getByText("Description coming soon.")).toBeVisible();
+    expect(screen.getByRole("region", { name: "Head of Student Advisory details" })).toBeVisible();
     expect(screen.getByRole("button", { name: /Hide details for Head of Student Advisory/ })).toHaveAttribute("aria-expanded", "true");
 
     fireEvent.click(screen.getByRole("button", { name: /Hide details for Head of Student Advisory/ }));
-    expect(screen.queryByText("Description coming soon.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Head of Student Advisory details" })).not.toBeInTheDocument();
   });
 
   it("allows an experience without a company or location to expand", () => {
@@ -31,6 +31,6 @@ describe("Resume experience timeline", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Show details for Math & Science Tutor" }));
     expect(screen.getByRole("button", { name: "Hide details for Math & Science Tutor" })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText("Description coming soon.")).toBeVisible();
+    expect(screen.getByRole("region", { name: "Math & Science Tutor details" })).toBeVisible();
   });
 });

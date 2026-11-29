@@ -17,4 +17,5 @@
 - Project detail pages share previous/next project navigation at the top and bottom, following the overview order with typed links and disabled endpoints so visitors can browse without returning to the list.
 - Use measured single-line text for the intro and biomedical card; fit to container width and reserve the longest rotating role so text stays complete without wrapping or animation-driven resizing.
 - Keep resume awards in grouped data and render them as independently expandable, unboxed rows so each category reveals its complete list without affecting the others.
-- Render resume skill groups as independently expandable instrument-style rows with semantic accents and a ruled skill grid; use the shared skill data so home and resume stay consistent.
+- Render resume skill groups as independently expandable icon-led rows with semantic accents and spacious, unboxed typographic lists; use shared skill data so home and resume stay consistent.
+- Render experience descriptions as separate prose and semantic bullet lists from existing text; preserve supplied wording while making accomplishments scannable.

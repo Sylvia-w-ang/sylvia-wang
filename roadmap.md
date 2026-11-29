@@ -15,3 +15,5 @@
 - [x] Replace award cards with divided expandable categories and include all supplied awards.
 - [x] Verify category expansion and complete award lists on desktop and mobile.
 - [x] Add AP Scholar with Distinction first in Academic and redesign and verify the skills section.
+- [x] Tighten résumé heading spacing and refine experience descriptions and individual skill presentation.
+- [x] Verify résumé expansion and desktop/mobile layouts.
