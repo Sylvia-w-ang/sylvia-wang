@@ -105,7 +105,7 @@ export const projects: Project[] = [
     tagline: "Building rockets.",
     sub: "Non-structural composite aerobody",
     body: "\n",
-    details: [{ points: ["Redesigning the Non-Structural Composite Aerobody, including struts, panels, quick-disconnect holes, and bulkheads.","Optimizing material selection, component design, design for assembly (DFA) and design for manufacturing (DFM) to improve quality, prevent deformation, and facilitate internal adjustments." }],
+    details: [{ heading: "", body: "", points: ["Redesigning the Non-Structural Composite Aerobody, including struts, panels, quick-disconnect holes, and bulkheads.","Optimizing material selection, component design, design for assembly (DFA) and design for manufacturing (DFM) to improve quality, prevent deformation, and facilitate internal adjustments."] }],
     stack: ["CAD", "Component Testing", "Material Selection", "Design for Assembly", "Design for Manufacturing"],
   },
   {
