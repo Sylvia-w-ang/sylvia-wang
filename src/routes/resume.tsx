@@ -196,8 +196,15 @@ export function ExperienceTimeline() {
                   id={detailsId}
                   role="region"
                   aria-label={`${e.role} details`}
-                  className="max-w-3xl space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8"
+                  className="flow-root space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8"
                 >
+                  {e.photo && (
+                    <figure className="float-right mb-3 ml-5 w-[28%] max-w-[180px]">
+                      <a href={e.photo.src} target="_blank" rel="noopener noreferrer" aria-label="View Creative Destruction Lab photo full size" className="block border border-border p-1 focus-visible:outline-2 focus-visible:outline-neon">
+                        <img src={e.photo.src} alt={e.photo.alt} width={2000} height={1500} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                      </a>
+                    </figure>
+                  )}
                   {paragraphs.map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
@@ -209,14 +216,6 @@ export function ExperienceTimeline() {
                         </li>
                       ))}
                     </ul>
-                  )}
-                  {e.photo && (
-                    <figure className="border-t border-border pt-6">
-                      <a href={e.photo.src} target="_blank" rel="noopener noreferrer" aria-label="View Creative Destruction Lab photo full size" className="block focus-visible:outline-2 focus-visible:outline-neon">
-                        <img src={e.photo.src} alt={e.photo.alt} width={2000} height={1500} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                      </a>
-                      <figcaption className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground">{e.photo.caption}</figcaption>
-                    </figure>
                   )}
                 </div>
               )}

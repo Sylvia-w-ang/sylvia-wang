@@ -28,3 +28,4 @@
 - Store source images and resource links as ordered note blocks, hosting images through asset pointers with intrinsic dimensions; only show verified external event URLs.
 - Keep optional event covers in shared note data with asset pointers and photo-specific framing so the overview and detail banners show the same confirmed event photo.
 - Attach résumé photos to experience data and performance videos to award-group data; render only when expanded with asset pointers, and place each clip in its own column beside the awards text so the list is never interrupted. Performance clips autoplay muted on a loop with controls so visitors can unmute or pause.
+- Keep experience photos compact and floated beside prose; store athletics photos on the award category and compose them with its video in a separate, fixed-aspect collage so overlaps never cover award text or playback controls.

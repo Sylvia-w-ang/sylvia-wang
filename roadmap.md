@@ -34,3 +34,5 @@
 - [x] Verify photo rendering, filtering, navigation, and desktop/mobile layouts.
 - [x] Add the Fraser seminar photo, Creative Destruction Lab experience photo, and Poomsae video under Athletics achievements (not coaching).
 - [x] Verify the new media, video playback, and desktop/mobile framing.
+- [x] Make the CDL photo compact beside its description and add an overlapping athletics photo collage.
+- [x] Verify the updated résumé media on desktop and mobile.
