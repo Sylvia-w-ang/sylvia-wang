@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 
 import { ContactSection, Reveal } from "@/components/site";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { filterEventNotes, noteCategories } from "@/data/notes";
 
@@ -25,9 +24,8 @@ export const Route = createFileRoute("/notes")({
 });
 
 function NotesPage() {
-  const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const filteredNotes = filterEventNotes(query, category);
+  const filteredNotes = filterEventNotes("", category);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden text-foreground">
@@ -52,29 +50,7 @@ function NotesPage() {
 
       <main className="mx-auto max-w-6xl px-6 pb-28">
         <section aria-label="Find notes" className="mb-12">
-          <div className="relative max-w-2xl">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-neon" />
-            <label htmlFor="notes-search" className="sr-only">Search all event notes</label>
-            <Input
-              id="notes-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by speaker, topic, or idea…"
-              className="h-13 rounded-none border-y-0 border-l-2 border-l-neon border-r-0 bg-surface/70 py-4 pl-11 pr-11 font-mono text-sm focus-visible:ring-neon"
-            />
-            {query && (
-              <Button variant="ghost" size="icon"
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear note search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-muted-foreground transition-colors hover:text-neon focus-visible:outline-2 focus-visible:outline-neon"
-              >
-                <X className="size-4" />
-              </Button>
-            )}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter notes by topic">
+          <div className="flex flex-wrap gap-2" aria-label="Filter notes by topic">
             {noteCategories.map((item) => (
               <Button variant="topic"
                 key={item}
@@ -117,10 +93,10 @@ function NotesPage() {
         ) : (
           <div className="border-y border-border py-16 text-center">
             <p className="text-xl font-semibold">No notes found.</p>
-            <p className="mt-2 text-muted-foreground">Try a broader idea or choose a different topic.</p>
+            <p className="mt-2 text-muted-foreground">Choose a different topic.</p>
              <Button variant="outline"
               type="button"
-              onClick={() => { setQuery(""); setCategory("All"); }}
+              onClick={() => setCategory("All")}
               className="mt-6 border border-neon px-4 py-2 font-mono text-sm text-neon transition-colors hover:bg-neon/10 focus-visible:outline-2 focus-visible:outline-neon"
             >
               Reset filters

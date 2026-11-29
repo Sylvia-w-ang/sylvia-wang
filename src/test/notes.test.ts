@@ -11,8 +11,8 @@ describe("event notes", () => {
     expect(filterEventNotes("WCAG", "All").map((note) => note.slug)).toEqual(["changemaker-build-lab"]);
   });
 
-  it("offers separate Research and Academics categories and Careers", () => {
-    expect(noteCategories).toEqual(["All", "Research", "Academics", "Economics & Policy", "Engineering", "Entrepreneurship", "Networking", "Careers"]);
+  it("keeps All first and lists the seven categories alphabetically", () => {
+    expect(noteCategories).toEqual(["All", "Academics", "Careers", "Economics & Policy", "Engineering", "Entrepreneurship", "Networking", "Research"]);
   });
 
   it("lists notes newest first", () => {

@@ -24,3 +24,4 @@
 - Show each event's hosting organization on its Notes detail page from the note's host field and keep hosts searchable; the overview stays limited to the event name and topic phrases.
 - Treat note summaries and takeaways as optional and render them only when supplied, so editing them out preserves valid notes and search.
 - Store note categories as an array and export notes sorted by descending event date so filtering and detail navigation share the same order.
+- Use a keyed section navigator with scroll-tracked active state for note detail pages, sharing selection between the desktop index and mobile selector.

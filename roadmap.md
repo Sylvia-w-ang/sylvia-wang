@@ -25,3 +25,4 @@
 - [x] Fix Notes category hover and simplify overview entries to event titles and key phrases; verify hover, search, and navigation.
 - [x] Show the hosting organization on every event note page; verify desktop and mobile.
 - [x] Sort notes newest first, expand category assignments, and verify the new Research, Academics, and Careers filters.
+- [x] Remove Notes search, alphabetize filters, simplify host names, and verify the redesigned section navigation.

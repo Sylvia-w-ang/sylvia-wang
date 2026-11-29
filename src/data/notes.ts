@@ -25,13 +25,13 @@ export type EventNote = {
 
 export const noteCategories = [
   "All",
-  "Research",
   "Academics",
+  "Careers",
   "Economics & Policy",
   "Engineering",
   "Entrepreneurship",
   "Networking",
-  "Careers",
+  "Research",
 ] as const;
 export type NoteCategory = Exclude<(typeof noteCategories)[number], "All">;
 

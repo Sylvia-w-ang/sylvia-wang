@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Landmark } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { NoteArticle } from "@/components/note-article";
+import { NoteSectionNav } from "@/components/note-section-nav";
 import { eventNotes, getEventNote } from "@/data/notes";
 
 export const Route = createFileRoute("/notes_/$slug")({
@@ -30,7 +31,7 @@ function EventNotePage() {
   const next = eventNotes[index + 1];
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden text-foreground">
+    <div className="relative min-h-screen overflow-x-clip text-foreground">
       <header className="relative border-b border-border">
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto max-w-6xl px-6 pb-14 pt-28 md:pb-20 md:pt-32">
@@ -44,8 +45,6 @@ function EventNotePage() {
           </div>
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
           <p className="mt-4 max-w-3xl font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
-            <Landmark aria-hidden="true" className="mr-2 -mt-1 inline-block size-3.5 align-middle text-neon" />
-            <span>Hosted by </span>
             <span className="text-foreground">{note.host}</span>
           </p>
           {note.summary && <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{note.summary}</p>}
@@ -53,35 +52,8 @@ function EventNotePage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        <div className="mb-12 md:hidden">
-          <label htmlFor="note-section" className="mb-2 block font-mono text-xs uppercase tracking-wider text-lime">Jump to a section</label>
-          <select
-            id="note-section"
-            value=""
-            onChange={(event) => document.getElementById(event.target.value)?.scrollIntoView({ behavior: "smooth" })}
-            className="h-11 w-full border border-border bg-surface px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-neon"
-          >
-            <option value="" disabled>Select a section</option>
-            {note.sections.map((section) => <option key={section.id} value={section.id}>{section.title}</option>)}
-          </select>
-        </div>
-
-        <div className="grid gap-14 md:grid-cols-[210px_minmax(0,1fr)] md:gap-16">
-          <aside className="hidden md:block">
-            <nav aria-label="On this page" className="sticky top-28 border-t border-border pt-5">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">On this page</p>
-              <ol className="mt-5 space-y-1">
-                {note.sections.map((section, sectionIndex) => (
-                  <li key={section.id}>
-                    <a href={`#${section.id}`} className="group grid grid-cols-[24px_minmax(0,1fr)] gap-2 py-2 text-sm leading-5 text-muted-foreground transition-colors hover:text-neon focus-visible:outline-2 focus-visible:outline-neon">
-                      <span className="font-mono text-[10px] text-neon/70">{String(sectionIndex + 1).padStart(2, "0")}</span>
-                      <span>{section.title}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </aside>
+        <div className="grid gap-12 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 lg:gap-16">
+          <NoteSectionNav key={note.slug} sections={note.sections} />
 
           <NoteArticle note={note} />
         </div>
