@@ -205,7 +205,7 @@ function Home() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
           <p className="font-mono text-sm text-lime">// select_category()</p>
-          <h2 className="mt-2 text-4xl font-bold md:text-6xl">Explore my work.</h2>
+          <h2 className="mt-2 text-4xl font-bold md:text-6xl">Dive in.</h2>
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {categories.map((c, i) => (
