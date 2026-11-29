@@ -1,10 +1,6 @@
-import { noteImages } from "@/data/note-images";
-
 export type NoteBlock =
   | { type: "paragraph"; text: string }
   | { type: "bullets"; items: string[] }
-  | { type: "image"; src: string; alt: string; width: number; height: number }
-  | { type: "link"; label: string; url: string }
   | { type: "table"; headers: string[]; rows: string[][] };
 
 export type NoteSection = {
@@ -20,7 +16,6 @@ export type EventNote = {
   title: string;
   event: string;
   host: string;
-  eventUrl?: string;
   topics: string[];
   categories: NoteCategory[];
   summary?: string;
@@ -47,10 +42,8 @@ const noteEntries: EventNote[] = [
     title: "WEGrow Economics Conference",
     event: "WEGrow Economics Conference",
     host: "UofT Economics Club x Women in Economics",
-    eventUrl: "https://www.linkedin.com/posts/womeconomics-organization_womeconomics-wegrow-careerconference2026-activity-7516534981331062784-R4Uq",
     topics: ["Personal finance", "Résumé & LinkedIn", "Career strategy", "Future of work"],
     categories: ["Economics & Policy", "Careers", "Entrepreneurship"],
-    summary: "Practical frameworks for financial decisions, stronger applications, and building a career.",
 
     sections: [
       {
@@ -88,8 +81,6 @@ const noteEntries: EventNote[] = [
             type: "paragraph",
             text: "Instead of “Responsible for research and preparing presentations,” a stronger STAR-style bullet is: “Analyzed 12 economic indicators and synthesized 15 research sources into a presentation evaluating three policy options for a five-person project team.”",
           },
-          noteImages["linkedin-profile-overview"],
-          noteImages["linkedin-profile-details"],
         ],
       },
 
@@ -122,7 +113,6 @@ const noteEntries: EventNote[] = [
     title: "Explore Public Policy Issues Vancouver Seminar",
     event: "Explore Public Policy Issues Vancouver Seminar",
     host: "Fraser Institute",
-    eventUrl: "https://www.fraserinstitute.org/events/post-secondary-seminars/explore-public-policy-issues-vancouver-seminar-oct-2026",
     topics: ["Notwithstanding Clause", "Markets as AI", "Indigenous finance", "Housing policy"],
     categories: ["Economics & Policy"],
 
@@ -132,7 +122,6 @@ const noteEntries: EventNote[] = [
         title: "Canada’s Notwithstanding Clause",
         speaker: "Lydia Miljan",
         blocks: [
-          { type: "link", label: "Section 33 of the Canadian Charter of Rights and Freedoms", url: "https://www.justice.gc.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art33.html" },
           {
             type: "bullets",
             items: [
@@ -327,16 +316,9 @@ const noteEntries: EventNote[] = [
             type: "bullets",
             items: [
               "Use of the clause has become more normalized in Canada. Quebec’s invocations appear to receive less scrutiny than those by premiers outside Quebec.",
-            ],
-          },
-          noteImages["notwithstanding-media-coverage"],
-          {
-            type: "bullets",
-            items: [
               "Elections matter, but campaigns can matter even more when assessing political consequences.",
             ],
           },
-          noteImages["notwithstanding-electoral-coverage"],
         ],
       },
       {
@@ -353,12 +335,6 @@ const noteEntries: EventNote[] = [
             items: [
               "Ask which institutions enable social cooperation and improve living standards for typical people.",
               "We do not always need to know what caused a signal; we need institutions that help people respond to it.",
-            ],
-          },
-          noteImages["price-system"],
-          {
-            type: "bullets",
-            items: [
               "Technological feasibility does not guarantee economic feasibility, especially when materials and resources are constrained.",
               "Markets offer a useful lens for anticipating our relationship with AI and the digital future.",
               "The poetry of economics is to marvel at the mundane; its science is to make the mundane intelligible.",
@@ -375,34 +351,14 @@ const noteEntries: EventNote[] = [
         title: "Indigenous Access to Finances",
         speaker: "Lawrence Schembri",
         blocks: [
-          noteImages["indigenous-economy-facts"],
           {
             type: "bullets",
             items: [
               "Natural-resource, electricity, and transportation projects contribute to Canadian prosperity and reflect comparative advantage.",
               "Indigenous communities have embraced economic development to restore prosperity, creating opportunities for partnerships based on faster approvals, fairer returns, better information sharing, and environmental protection.",
-            ],
-          },
-          noteImages["indigenous-finance-barriers"],
-          {
-            type: "bullets",
-            items: [
               "Limited access to market finance can create a vicious circle. Information gaps and perceptions contribute to the market failure.",
-            ],
-          },
-          noteImages["indigenous-finance-vicious-circle"],
-          {
-            type: "bullets",
-            items: [
               "Progress includes stronger property rights, greater jurisdiction over land, increased own-source revenue, improved access through conventional lenders, and Indigenous-led financial institutions.",
               "Remaining gaps include larger economic-development loans, housing finance, and Indigenous intermediation. Greater scale and coverage could lower costs and expand access.",
-            ],
-          },
-          noteImages["indigenous-intermediation-gap"],
-          noteImages["indigenous-financial-institutions"],
-          {
-            type: "bullets",
-            items: [
               "Next-generation institutions should be scalable, technologically current, nationally accessible across heritage groups, Indigenous-led and operated, and eventually self-sustaining.",
               "Partnerships with other financial institutions can help finance Indigenous capital investment.",
             ],
@@ -422,10 +378,6 @@ const noteEntries: EventNote[] = [
             type: "paragraph",
             text: "Questions framing the discussion: What do we mean by a housing crisis? Is it a crisis for everyone? What do prices reveal about trade-offs, and which housing costs are avoidable?",
           },
-          noteImages["housing-affordability-history"],
-          noteImages["housing-cost-comparison"],
-          noteImages["housing-equity-chart"],
-          noteImages["housing-tradeoffs"],
           {
             type: "bullets",
             items: [
@@ -444,7 +396,6 @@ const noteEntries: EventNote[] = [
     title: "ChangeMaker Build Lab",
     event: "ChangeMaker Build Lab",
     host: "Women in Science and Engineering UofT x Up4 The Challenge",
-    eventUrl: "https://luma.com/jxevksf1",
     topics: ["Inclusive design", "Accessibility", "FemTech", "Pitch decks"],
     categories: ["Entrepreneurship", "Engineering"],
 
@@ -467,16 +418,9 @@ const noteEntries: EventNote[] = [
               "Trauma-informed design: help people feel safe and establish trust. Features such as Get Help and Quick Exit belong on the first screen.",
               "Founder’s voice: explain the mission directly and make the organization’s purpose clear.",
               "Hospital Discharge Home: close the communication gap among patients, families, and hospital staff.",
-            ],
-          },
-          noteImages["patient-journey"],
-          {
-            type: "bullets",
-            items: [
               "Advocate for accessibility and inclusion, and involve affected people throughout the process rather than only at the end.",
             ],
           },
-          { type: "link", label: "Pitch slide deck", url: "https://www.canva.com/design/DAHaQ4y_oi0/tz4Y-xw95EK1MXAJ8mrU1Q/edit?ui=eyJBIjp7fX0" },
         ],
       },
     ],
@@ -593,7 +537,6 @@ const noteEntries: EventNote[] = [
     title: "Univesity of Toronto Engineering Kompetitions Networking",
     event: "Univesity of Toronto Engineering Kompetitions Networking",
     host: "University of Toronto Engineering Kompetitions",
-    eventUrl: "https://utek.skule.ca/index.html",
     topics: ["Engineering specialization", "Global education", "Research commercialization"],
     categories: ["Networking", "Engineering", "Research", "Academics", "Entrepreneurship", "Careers"],
     sections: [
@@ -714,8 +657,6 @@ function sectionText(section: NoteSection) {
     .map((block) => {
       if (block.type === "paragraph") return block.text;
       if (block.type === "bullets") return block.items.join(" ");
-      if (block.type === "image") return block.alt;
-      if (block.type === "link") return block.label;
       return [block.headers.join(" "), ...block.rows.map((row) => row.join(" "))].join(" ");
     })
     .join(" ");
