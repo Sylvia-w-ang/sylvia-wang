@@ -1,6 +1,6 @@
 export type Project = {
   slug: string;
-  tag: string;
+  tag?: string;
   title: string;
   sub?: string;
   tagline: string;
@@ -147,9 +147,10 @@ export const projects: Project[] = [
     },
     details: [
       {
-
+        heading: "",
+        body: "",
         points: [
-          "Investigated the impact of the COVID-19 pandemic on the aerospace industry from business and financial perspectives through a comparative study of EVA Air and China Airlines (2019–2023).","Analyzed annual financial reports, including income statements and balance sheets, to calculate profitability, liquidity, and solvency/leverage ratios.","Evaluated the airlines' financial performance by interpreting trends in financial ratios and stock prices."," Examined industry conditions and operational factors to identify drivers of differences in the airlines' performance and develop investment recommendations.""
+          "Investigated the impact of the COVID-19 pandemic on the aerospace industry from business and financial perspectives through a comparative study of EVA Air and China Airlines (2019–2023).","Analyzed annual financial reports, including income statements and balance sheets, to calculate profitability, liquidity, and solvency/leverage ratios.","Evaluated the airlines' financial performance by interpreting trends in financial ratios and stock prices."," Examined industry conditions and operational factors to identify drivers of differences in the airlines' performance and develop investment recommendations."
         ],
       },
     ],

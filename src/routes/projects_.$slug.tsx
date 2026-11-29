@@ -58,7 +58,7 @@ function ProjectNavigation({ slug }: { slug: string }) {
 
 function ProjectDetailPage() {
   const project = Route.useLoaderData();
-  const [role, date] = project.tag.split(" · ");
+  const [role, date] = (project.tag ?? "").split(" · ");
   const sections = project.details ?? (project.body ? [{ heading: "Project overview", body: project.body }] : []);
   return (
     <main className="min-h-screen text-foreground">

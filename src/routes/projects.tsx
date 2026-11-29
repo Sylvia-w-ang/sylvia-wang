@@ -48,8 +48,8 @@ function ProjectsPage() {
                   {p.award && <p className="mt-2 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
                 </div>
                 <div className="col-start-1 row-start-2 min-w-0 border-t border-border pt-3 md:col-start-2 md:row-start-1 md:border-t-0 md:pt-0">
-                  <p className="text-sm leading-relaxed text-foreground">{p.tag.split(" · ")[0]}</p>
-                  <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{p.tag.split(" · ")[1]}</p>
+                  <p className="text-sm leading-relaxed text-foreground">{(p.tag ?? "").split(" · ")[0]}</p>
+                  <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{(p.tag ?? "").split(" · ")[1]}</p>
                 </div>
                 <DirectionalArrow animate className="col-start-2 row-start-1 text-neon md:col-start-3" />
               </Link>
