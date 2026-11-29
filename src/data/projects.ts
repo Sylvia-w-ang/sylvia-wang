@@ -227,7 +227,7 @@ export const projects: Project[] = [
   },
   {
     slug: "coffee-andradas",
-    tag: "Consultant · March ",
+    tag: "Consultant · March 2026",
     title: "The Coffee of Andradas",
     tagline: "From commercial coffee sales to premium specialty markets.",
     sub: "Community branding project",
