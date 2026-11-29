@@ -15,6 +15,7 @@ export type EventNote = {
   date: string;
   title: string;
   event: string;
+  topics: string[];
   category: NoteCategory;
   summary: string;
   takeaway: string;
@@ -30,6 +31,7 @@ export const eventNotes: EventNote[] = [
     date: "Oct 17",
     title: "Finance, career strategy & the future of work",
     event: "WEGrow Economics Conference",
+    topics: ["Personal finance", "Résumé & LinkedIn", "Career strategy", "Future of work"],
     category: "Economics & Policy",
     summary:
       "Practical frameworks for financial decisions, stronger applications, and building a career that can evolve alongside technology.",
@@ -117,6 +119,7 @@ export const eventNotes: EventNote[] = [
     date: "Oct 31",
     title: "Rights, markets & the policies behind prosperity",
     event: "Explore Public Policy Issues Seminar",
+    topics: ["Charter rights", "Markets", "Indigenous finance", "Housing policy"],
     category: "Economics & Policy",
     summary:
       "Four perspectives on Canadian public policy: constitutional rights, markets as collective intelligence, Indigenous access to finance, and barriers to housing development.",
@@ -257,6 +260,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 7",
     title: "Designing with people, not just for them",
     event: "ChangeMaker Build Lab",
+    topics: ["Inclusive design", "Accessibility", "Trauma-informed design", "Pitch decks"],
     category: "Entrepreneurship",
     summary:
       "Case studies in accessible, trauma-informed design and a practical reminder to involve affected communities throughout the design process.",
@@ -303,6 +307,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 20",
     title: "Biomedical engineering, graduate school & research pathways",
     event: "CUBE Biomedical Engineering Grad School",
+    topics: ["Research opportunities", "Graduate admissions", "MEng & MASc", "Biomedical careers"],
     category: "Engineering",
     summary:
       "A panel-driven look at graduate-school motivations, research outreach, admissions, degree pathways, and careers in biomedical engineering.",
@@ -410,6 +415,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 22",
     title: "Biomedical careers & global perspective",
     event: "UTEK Networking",
+    topics: ["Engineering specialization", "Global education", "Research commercialization"],
     category: "Networking",
     summary:
       "Informal reflections on specialization, undergraduate experiences, research commercialization, and differences between education systems.",
@@ -438,6 +444,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 25",
     title: "How to read a research paper—and approach a lab",
     event: "CUBE Research Paper",
+    topics: ["Three-pass reading", "Critical analysis", "Lab outreach", "Research applications"],
     category: "Research & Academics",
     summary:
       "A three-pass system for reading papers efficiently, plus a practical workflow for reaching out to professors and tracking research applications.",
@@ -551,6 +558,7 @@ export function filterEventNotes(query: string, category: string) {
     const searchable = [
       note.title,
       note.event,
+      ...note.topics,
       note.category,
       note.summary,
       note.takeaway,

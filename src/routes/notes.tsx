@@ -76,16 +76,11 @@ function NotesPage() {
           </div>
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter notes by topic">
             {noteCategories.map((item) => (
-              <Button variant="ghost"
+              <Button variant="topic"
                 key={item}
                 type="button"
                 aria-pressed={category === item}
                 onClick={() => setCategory(item)}
-                className={`topic-tag h-auto whitespace-normal rounded-none font-normal transition-colors focus-visible:ring-neon ${
-                  category === item
-                    ? "border-neon bg-neon/10 text-neon"
-                    : "border-border text-muted-foreground hover:border-neon/50 hover:text-foreground"
-                }`}
               >
                 {item}
               </Button>
@@ -105,16 +100,14 @@ function NotesPage() {
                 key={note.slug}
                 to="/notes/$slug"
                 params={{ slug: note.slug }}
-                className="group grid gap-4 border-t border-border py-7 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[92px_minmax(0,1fr)_32px] md:gap-7 md:py-8"
+                className="group grid gap-3 border-t border-border py-6 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[92px_minmax(0,1fr)_32px] md:gap-7"
               >
                 <div className="font-mono text-xs uppercase tracking-wider text-lime md:pt-1">{note.date}</div>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{note.event}</p>
-                  <h2 className="mt-2 max-w-3xl text-2xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-3xl">{note.title}</h2>
-                  <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">{note.summary}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-amber">
+                  <h2 className="max-w-3xl text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl">{note.event}</h2>
+                  <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{note.topics.join(" · ")}</p>
+                  <div className="mt-3 font-mono text-xs text-amber">
                     <span>{note.category}</span>
-                    <span className="text-muted-foreground">{note.sections.length} {note.sections.length === 1 ? "section" : "sections"}</span>
                   </div>
                 </div>
                 <ArrowUpRight aria-hidden="true" className="hidden size-6 text-neon transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:block" />

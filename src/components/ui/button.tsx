@@ -15,6 +15,7 @@ const buttonVariants = cva(
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
+        topic: "topic-tag h-auto rounded-none whitespace-normal font-normal bg-transparent hover:border-neon/50 hover:bg-neon/5 hover:text-neon focus-visible:ring-neon aria-pressed:border-neon aria-pressed:bg-neon/10 aria-pressed:text-neon aria-pressed:hover:border-neon aria-pressed:hover:bg-neon/15 aria-pressed:hover:text-neon",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
