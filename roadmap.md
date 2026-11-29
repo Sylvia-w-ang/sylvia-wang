@@ -30,3 +30,5 @@
 - [x] Add original event links and all Google Doc images in their matching note sections.
 - [x] Verify image rendering, event links, and section navigation on desktop and mobile.
 - [x] Use the supplied UTEK website and leave the two CUBE events without event links.
+- [x] Add all four supplied event photos to overview and individual event banners, with the lecture-hall photo assigned to UTEK Networking.
+- [x] Verify photo rendering, filtering, navigation, and desktop/mobile layouts.

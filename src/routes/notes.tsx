@@ -76,17 +76,20 @@ function NotesPage() {
                 key={note.slug}
                 to="/notes/$slug"
                 params={{ slug: note.slug }}
-                className="group grid gap-3 border-t border-border py-6 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[92px_minmax(0,1fr)_32px] md:gap-7"
+                className="group grid items-center gap-5 border-t border-border py-7 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[minmax(0,1fr)_200px_24px] md:gap-7"
               >
-                <div className="font-mono text-xs uppercase tracking-wider text-lime md:pt-1">{note.date}</div>
-                <div>
+                {note.cover && <div className="overflow-hidden border-b-2 border-neon/40 md:col-start-2 md:row-start-1">
+                  <img src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} loading="lazy" className={`aspect-video w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 md:aspect-[4/3] ${note.cover.className}`} />
+                </div>}
+                <div className="min-w-0 md:col-start-1 md:row-start-1">
+                  <div className="mb-3 font-mono text-xs uppercase tracking-wider text-lime">{note.date}</div>
                   <h2 className="max-w-3xl text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl">{note.event}</h2>
                   <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{note.topics.join(" · ")}</p>
                   <div className="mt-3 font-mono text-xs text-amber">
                     <span>{note.categories.join(" · ")}</span>
                   </div>
                 </div>
-                <ArrowUpRight aria-hidden="true" className="hidden size-6 text-neon transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:block" />
+                <ArrowUpRight aria-hidden="true" className="hidden size-6 text-neon transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:col-start-3 md:row-start-1 md:block" />
               </Link>
             ))}
           </div>

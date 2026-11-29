@@ -1,4 +1,5 @@
 import { noteImages } from "@/data/note-images";
+import { noteCovers, type NoteCover } from "@/data/note-covers";
 
 export type NoteBlock =
   | { type: "paragraph"; text: string }
@@ -21,6 +22,7 @@ export type EventNote = {
   event: string;
   host: string;
   eventUrl?: string;
+  cover?: NoteCover;
   topics: string[];
   categories: NoteCategory[];
   summary?: string;
@@ -43,6 +45,7 @@ export type NoteCategory = Exclude<(typeof noteCategories)[number], "All">;
 const noteEntries: EventNote[] = [
   {
     slug: "wegrow-economics-conference",
+    cover: noteCovers.wegrow,
     date: "OCT 17,2026",
     title: "WEGrow Economics Conference",
     event: "WEGrow Economics Conference",
@@ -439,6 +442,7 @@ const noteEntries: EventNote[] = [
   },
   {
     slug: "changemaker-build-lab",
+    cover: noteCovers.changemaker,
     date: "Nov 7, 2026",
     title: "ChangeMaker Build Lab",
     event: "ChangeMaker Build Lab",
@@ -588,6 +592,7 @@ const noteEntries: EventNote[] = [
   },
   {
     slug: "utek-networking",
+    cover: noteCovers.utek,
     date: "NOV 22,2026",
     title: "Univesity of Toronto Engineering Kompetitions Networking",
     event: "Univesity of Toronto Engineering Kompetitions Networking",
@@ -615,6 +620,7 @@ const noteEntries: EventNote[] = [
   },
   {
     slug: "reading-research-papers",
+    cover: noteCovers.researchPaper,
     date: "NOV 25,2026",
     title: "How to Read a Research Paper",
     event: "How to Read a Research Paper",

@@ -50,6 +50,9 @@ function EventNotePage() {
           </p>
           {note.summary && <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{note.summary}</p>}
           {note.eventUrl && <Button asChild variant="link" className="mt-5 h-auto p-0 font-mono text-xs text-neon"><a href={note.eventUrl} target="_blank" rel="noopener noreferrer">Event page<ArrowUpRight aria-hidden="true" className="size-4" /></a></Button>}
+          {note.cover && <figure className="mt-10 overflow-hidden border-b-2 border-neon/50">
+            <img src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} fetchPriority="high" className={`aspect-[4/3] w-full object-cover md:aspect-[16/7] ${note.cover.className}`} />
+          </figure>}
         </div>
       </header>
 

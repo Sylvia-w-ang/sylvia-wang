@@ -156,6 +156,10 @@
   --surface: oklch(0.17 0.025 250);
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
+.note-cover-wegrow { object-position: center 35%; }
+.note-cover-changemaker { object-position: center 50%; }
+.note-cover-research { object-position: center 25%; }
+.note-cover-utek { object-position: center 65%; }
 .logo-track { animation-name: logo-marquee; }
 @keyframes logo-marquee { to { transform: translateX(calc(-100% / 3 - 80px / 3)); } }
 .logo-brand-halo {

@@ -41,7 +41,7 @@ describe("event notes", () => {
   });
 
   it("lists notes newest first", () => {
-    expect(eventNotes.map((note) => note.date)).toEqual(["Nov 25, 2026", "Nov 22, 2026", "Nov 20, 2026", "Nov 7, 2026", "Oct 31, 2026", "Oct 17, 2026"]);
+    expect(eventNotes.map((note) => new Date(note.date).toISOString().slice(0, 10))).toEqual(["2026-11-25", "2026-11-22", "2026-11-20", "2026-11-07", "2026-10-31", "2026-10-17"]);
   });
 
   it.each([
