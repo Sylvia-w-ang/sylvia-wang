@@ -22,9 +22,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Sylvia Wang" },
-      { name: "description", content: "Sylvia Wang: UofT Materials Science Engineering student, founder of PoomBot, builder of AI, biomedical and aerospace projects." },
-      { property: "og:title", content: "Sylvia Wang — Materials Engineer & Founder" },
-      { property: "og:description", content: "Engineering student, founder, and builder of AI, biomedical and aerospace projects." },
+      { property: "og:title", content: "Sylvia Wang" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
