@@ -52,7 +52,7 @@ export const awardCategories: AwardCategory[] = [
   },
   {
     id: "competitions", title: "Case / Design / Entrepreneurship Competitions", groups: [{ awards: [
-      { title: "Top 8 Finalist │ Junior Design @ 2026 UTEK (University of Toronto Engineering Kompetitions)" },
+      { title: "Top 8 Finalist │ 2026 UTEK (University of Toronto Engineering Kompetitions) Junior Design Division" },
       { title: "1st Place │ 2026 WCA Dental Entrepreneurship Competition" },
       { title: "Acer Medical Corporate Special Award │ 2026 WCA Dental Entrepreneurship Competition" },
       { title: "Honorable Mention │ 2026 APEX Case Competition" },
