@@ -45,7 +45,12 @@ const experience: Experience[] = [
     date: "March 2026 — Present",
     description: "• Co-founded an educational consulting company supporting families worldwide with academic planning and global education pathways.\n• Lead student advisory operations, mentorship programs, and event planning.",
   },
-  { role: "Ambassador", org: "YELL Canada", date: "April 2026 — Present" },
+  {
+    role: "Ambassador",
+    org: "YELL Canada",
+    date: "April 2026 — Present",
+    description: "• Write sponsorship and funding letters to support organizational initiatives.\n• Promote entrepreneurship through classroom visits and event facilitation.",
+  },
   {
     role: "Operations Director & Staff Instructor",
     org: "University of Toronto Taekwondo Organization",
@@ -133,7 +138,7 @@ export function ExperienceTimeline() {
               </button>
               {isOpen && (
                 <div id={detailsId} className="border-t border-border/60 px-5 py-4">
-                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "• Led 5 activities for 30+ kids weekly; named Volunteer of the Week (3 of 70+ volunteers); mentored campers of ages 5-15; part of 4 different weekly camps."}</p>
+                  <p className="leading-relaxed text-muted-foreground">{e.description ?? "Description coming soon."}</p>
                 </div>
               )}
             </div>
