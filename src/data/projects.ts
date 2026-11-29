@@ -178,4 +178,29 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "sustainable-luxury",
+    tag: "Consultant · April 2025",
+    title: "Sustainable Luxury",
+    tagline: "Making a luxury hotel more green.",
+    body: "Making a luxury hotel more green.",
+
+    stack: ["Idea Generation", "Idea Selection", "Solution Analysis", "Solution Proposal"],
+    link: {
+      href: "https://docs.google.com/presentation/d/1KleAwx853CbIWEIJ5UPwphA_6z-4awxPkwzlzoeRiY4/edit?slide=id.g3493f84bc9f_0_0#slide=id.g3493f84bc9f_0_0",
+      label: "View presentation",
+    },
+    details: [
+      {
+        heading: "",
+        body: "",
+        points: [
+          "Evaluated sustainability initiatives for a luxury hotel through environmental, social, and financial perspectives, balancing sustainability goals with operational feasibility and guest experience.",
+          "Assessed performing energy audits and enhancing building automation systems as potential initiatives, evaluating implementation costs, operational considerations, and long-term energy savings.",
+          "Developed a biophilic design proposal incorporating indoor green spaces and natural elements to enhance environmental sustainability, guest well-being, and the hotel's luxury brand identity.",
+          " Explored funding opportunities through government grants and energy efficiency incentives, and established performance metrics to measure guest satisfaction, employee well-being, and business performance.",
+        ],
+      },
+    ],
+  },
 ];
