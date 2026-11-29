@@ -45,7 +45,7 @@ function ProjectsPage() {
               <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="group flex h-full flex-col rounded-lg border border-border bg-surface/80 p-6 transition-colors duration-300 hover:border-neon/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-neon md:p-8">
                 <p className="font-mono text-xs leading-relaxed text-lime">{p.sub}</p>
                 <h2 className="mt-3 break-words text-2xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-3xl">{p.title}</h2>
-                <p className="mt-4 text-base leading-7 text-muted-foreground">{p.body}</p>
+                <p className="mt-4 text-base leading-7 text-muted-foreground">{p.tagline}</p>
                 <div className="mt-6 border-t border-border pt-5">
                   <p className="text-sm leading-relaxed text-foreground">{p.tag.split(" · ")[0]}</p>
                   <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{p.tag.split(" · ")[1]}</p>

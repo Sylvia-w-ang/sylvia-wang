@@ -12,3 +12,4 @@
 - The organization ticker layers a complete monochrome asset over the original brand asset and crossfades on hover; keep both aligned to preserve logo details and avoid layout shifts.
 - Achievement logos belong in the stat data and render in a fixed-size, unboxed area beside the description to keep tiles aligned without competing with their numbers.
 - Store project summaries and detail sections together with stable slugs; use an unnested dynamic detail route so project pages work independently of the overview without duplicating content.
+- Use the separate project tagline field on overview cards and the formal body and detail sections only on individual project pages, keeping short and long copy independent.

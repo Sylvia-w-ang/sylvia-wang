@@ -3,6 +3,7 @@ export type Project = {
   tag: string;
   title: string;
   sub?: string;
+  tagline: string;
   body: string;
   award?: string;
   stack: string[];
@@ -15,6 +16,7 @@ export const projects: Project[] = [
     slug: "poombot",
     tag: "Founder & Chief Executive Officer · May 2025 — Now",
     title: "PoomBot",
+    tagline: "Building the Khan Academy for form martial arts",
     sub: "Martial arts sports technology",
     body: "Computer vision and machine learning for personalized martial arts feedback and movement analysis.",
     stack: ["MediaPipe", "Machine Learning", "Digital Twin", "UI/UX Design"],
@@ -28,6 +30,7 @@ export const projects: Project[] = [
     slug: "handy",
     tag: "Chief Technology Officer · September 2025 — January 2026",
     title: "HandY",
+    tagline: "Helping more people drink water independently",
     sub: "Assistive water bottle for essential tremors",
     body: "An adaptable water bottle designed to accommodate multidirectional tremors and support independent drinking.",
     award: "3rd Place @ YELL Venture Challenge",
@@ -43,6 +46,7 @@ export const projects: Project[] = [
     slug: "dentstein",
     tag: "Chief Product Officer · August 2026",
     title: "DENTSTEIN",
+    tagline: "Solving dentists' biggest day-to-day pain",
     sub: "Dental ergonomics technology",
     body: "A software prototype for dentists’ posture assessment and musculoskeletal injury prevention.",
     award: "Grand Unicorn Award (1st Place) + Acer Medical Corporate Special Award @ WCA Entrepreneurship Competition",
@@ -57,6 +61,7 @@ export const projects: Project[] = [
     slug: "biomedical-wearable",
     tag: "Design Team Member · September 2026 — Now",
     title: "Biomedical Engineering Design Team, University of Toronto",
+    tagline: "How does physiological signals correlate to stress and emotions?",
     sub: "ECG + GSR wearable",
     body: "Investigating how physiological signals correlate with stress and emotions through wearable sensing.",
     stack: ["Electrode Placement", "Sensor Integration", "IMU Positioning"],
@@ -65,6 +70,7 @@ export const projects: Project[] = [
     slug: "aerospace-aerobody",
     tag: "Design Team Member · September 2026 — Now",
     title: "Aerospace Design Team",
+    tagline: "Redesigning struts, panels, QD/holes, bulkheads for rockets.",
     sub: "Non-structural composite aerobody",
     body: "Redesigning rocket struts, panels, quick-disconnect openings, and bulkheads for assembly and manufacturing.",
     stack: ["Component Testing", "Design for Assembly", "Design for Manufacturing"],
@@ -73,6 +79,7 @@ export const projects: Project[] = [
     slug: "utek-bridge",
     tag: "Competitor · November 2026",
     title: "UTEK Bridge",
+    tagline: "Built a movable bridge",
     sub: "University of Toronto Engineering Kompetitions",
     body: "A hydraulically actuated movable bridge balancing deck transport, vessel clearance, and repeatable operation.",
     award: "Top 8 Finalist @ Junior Design Division",
