@@ -46,7 +46,7 @@ function ProjectsPage() {
                 <div className="min-w-0">
                   {p.sub && <p className="font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
                   <h2 className="mt-1 break-words text-xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-2xl">{p.slug === "biomedical-wearable" ? <SingleLineText text={p.title} /> : p.title}</h2>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.slug === "biomedical-wearable" ? <SingleLineText text={p.tagline} /> : p.tagline}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.tagline}</p>
                   {p.award && <p className="mt-2 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
                 </div>
                 {p.tag && <div className="col-start-1 row-start-2 min-w-0 border-t border-border pt-3 md:col-start-2 md:row-start-1 md:border-t-0 md:pt-0">
