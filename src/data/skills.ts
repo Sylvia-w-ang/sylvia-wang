@@ -1,6 +1,6 @@
 export const skillGroups = [
   {
-    name: "Software",
+    name: "Programming & Software",
     items: ["C++", "Java", "JavaScript", "HTML/CSS", "GitHub", "Cursor", "Unity", "MIT App Inventor"],
   },
   {
