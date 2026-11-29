@@ -39,3 +39,7 @@
 - [x] Make all athletics media visible initially and verify bounded dragging and reset on desktop and mobile.
 - [x] Standardize arrows, expandable rows, buttons, and page-heading presentation across the website.
 - [x] Verify navigation, expansion, and desktop/mobile consistency.
+- [x] Restructure the final two case studies into headed sections while preserving their wording and Sustainable Luxury link.
+- [x] Rename the project sidebar for every case study.
+- [x] Verify section navigation, external links, tests, and desktop/mobile layouts.
+- [x] Add the supplied Sustainable Luxury case PDF alongside its existing pitch slides and verify both resources.

@@ -25,6 +25,18 @@ describe("Project paragraph navigation", () => {
     expect(previous).toBeDisabled();
   });
 
+  it.each(["aerospace-investment", "sustainable-luxury"])("presents %s as navigable headed sections", (slug) => {
+    const sections = projects.find((project) => project.slug === slug)?.details;
+    if (!sections) throw new Error(`${slug} sections are missing`);
+    expect(sections).toHaveLength(4);
+    expect(sections.every((section) => section.heading && section.body && !section.points)).toBe(true);
+    render(<ProjectParagraphs sections={sections} />);
+    expect(screen.getByRole("button", { name: "Previous paragraph" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Next paragraph" }));
+    expect(screen.getByRole("button", { name: "Previous paragraph" })).toBeEnabled();
+    expect(screen.getByText("2 / 4")).toBeInTheDocument();
+  });
+
   it("does not offer paragraph navigation for a single section or absent details", () => {
     const { rerender } = render(<ProjectParagraphs sections={[{ heading: "Overview", body: "Single section" }]} />);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();

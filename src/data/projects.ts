@@ -7,7 +7,7 @@ export type Project = {
   body: string;
   award?: string;
   stack: string[];
-  link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
   details?: { heading: string; body: string; points?: string[] }[];
 };
 
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     body: "An assistive water bottle designed to adapt to people with Essential Tremors.",
     award: "3rd Place @ YELL Venture Challenge",
     stack: ["CAD", "Prototyping", "User-Centered Design", "Design for Manufacturing", "Design for Assembly"],
-    link: { href: "https://www.canva.com/design/DAG502QHeBI/Rnbcrn_uBd1v12UD1iWytQ/view", label: "View pitch deck" },
+    links: [{ href: "https://www.canva.com/design/DAG502QHeBI/Rnbcrn_uBd1v12UD1iWytQ/view", label: "View pitch deck" }],
     details: [
       {
         heading: "Core mechanism",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     body: "Software for dentists’ posture assessment and musculoskeletal injury prevention.",
     award: "Grand Unicorn Award (1st Place) + Acer Medical Corporate Special Award @ WCA Entrepreneurship Competition",
     stack: ["Hardware-Software Integration", "UI/UX Design", "Go-To-Market Strategy"],
-    link: { href: "https://www.canva.com/design/DAHSUtnQrFA/u1bsSXEW3_bCK60u9q2INA/view", label: "View pitch deck" },
+    links: [{ href: "https://www.canva.com/design/DAHSUtnQrFA/u1bsSXEW3_bCK60u9q2INA/view", label: "View pitch deck" }],
     details: [
       {
         heading: "Software prototype",
@@ -136,10 +136,10 @@ export const projects: Project[] = [
     body: "A hydraulically actuated movable bridge prototype balancing deck transport, vessel clearance, and repeatable operation.",
     award: "Top 8 Finalist @ Junior Design Division",
     stack: ["Material Optimization", "Rapid Prototyping", "Hydraulics"],
-    link: {
+    links: [{
       href: "https://docs.google.com/presentation/d/1ZLId96ooJWw09JCEaGRMS_RWm5SoxXD8AsdU0A9U9b8/edit?slide=id.p#slide=id.p",
       label: "View presentation",
-    },
+    }],
     details: [
       {
         heading: "Bridge design & requirements",
@@ -161,20 +161,26 @@ export const projects: Project[] = [
     body: "The impact of Covid-19 Pandemic on EVA Air vs. China Airlines.",
 
     stack: ["Stock Analysis", "Stock Comparison", "Financial Ratios", "Investment"],
-    link: {
+    links: [{
       href: "https://docs.google.com/presentation/d/1CRYaVTiX5mRLSAVCvz3yJSRtkO9tBhiGMTHo2UUAy8s/edit?slide=id.g1e122c60b65_0_13",
       label: "View presentation",
-    },
+    }],
     details: [
       {
-        heading: "",
-        body: "",
-        points: [
-          "Investigated the impact of the COVID-19 pandemic on the aerospace industry from business and financial perspectives through a comparative study of EVA Air and China Airlines (2019–2023).",
-          "Analyzed annual financial reports, including income statements and balance sheets, to calculate profitability, liquidity, and solvency/leverage ratios.",
-          "Evaluated the airlines' financial performance by interpreting trends in financial ratios and stock prices.",
-          " Examined industry conditions and operational factors to identify drivers of differences in the airlines' performance and develop investment recommendations.",
-        ],
+        heading: "Research scope & comparative framework",
+        body: "Investigated the impact of the COVID-19 pandemic on the aerospace industry from business and financial perspectives through a comparative study of EVA Air and China Airlines (2019–2023).",
+      },
+      {
+        heading: "Financial statement analysis",
+        body: "Analyzed annual financial reports, including income statements and balance sheets, to calculate profitability, liquidity, and solvency/leverage ratios.",
+      },
+      {
+        heading: "Performance evaluation",
+        body: "Evaluated the airlines' financial performance by interpreting trends in financial ratios and stock prices.",
+      },
+      {
+        heading: "Industry context & investment recommendations",
+        body: "Examined industry conditions and operational factors to identify drivers of differences in the airlines' performance and develop investment recommendations.",
       },
     ],
   },
@@ -186,20 +192,29 @@ export const projects: Project[] = [
     body: "Making a luxury hotel more green.",
 
     stack: ["Idea Generation", "Idea Selection", "Solution Analysis", "Solution Proposal"],
-    link: {
+    links: [{
       href: "https://docs.google.com/presentation/d/1KleAwx853CbIWEIJ5UPwphA_6z-4awxPkwzlzoeRiY4/edit?slide=id.g3493f84bc9f_0_0#slide=id.g3493f84bc9f_0_0",
-      label: "View presentation",
-    },
+      label: "View pitch slides",
+    }, {
+      href: "https://www.thiswaytocpa.com/collectedmedia/files/473-sustainability-accounting-competition.pdf",
+      label: "View case study",
+    }],
     details: [
       {
-        heading: "",
-        body: "",
-        points: [
-          "Evaluated sustainability initiatives for a luxury hotel through environmental, social, and financial perspectives, balancing sustainability goals with operational feasibility and guest experience.",
-          "Assessed performing energy audits and enhancing building automation systems as potential initiatives, evaluating implementation costs, operational considerations, and long-term energy savings.",
-          "Developed a biophilic design proposal incorporating indoor green spaces and natural elements to enhance environmental sustainability, guest well-being, and the hotel's luxury brand identity.",
-          " Explored funding opportunities through government grants and energy efficiency incentives, and established performance metrics to measure guest satisfaction, employee well-being, and business performance.",
-        ],
+        heading: "Sustainability evaluation",
+        body: "Evaluated sustainability initiatives for a luxury hotel through environmental, social, and financial perspectives, balancing sustainability goals with operational feasibility and guest experience.",
+      },
+      {
+        heading: "Energy audits & building automation",
+        body: "Assessed performing energy audits and enhancing building automation systems as potential initiatives, evaluating implementation costs, operational considerations, and long-term energy savings.",
+      },
+      {
+        heading: "Biophilic design proposal",
+        body: "Developed a biophilic design proposal incorporating indoor green spaces and natural elements to enhance environmental sustainability, guest well-being, and the hotel's luxury brand identity.",
+      },
+      {
+        heading: "Funding & impact measurement",
+        body: "Explored funding opportunities through government grants and energy efficiency incentives, and established performance metrics to measure guest satisfaction, employee well-being, and business performance.",
       },
     ],
   },

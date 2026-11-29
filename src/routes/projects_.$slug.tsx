@@ -76,9 +76,11 @@ function ProjectDetailPage() {
               <div><dt className="font-mono text-xs uppercase text-muted-foreground">Role</dt><dd className="mt-2 text-sm">{role}</dd></div>
               <div><dt className="font-mono text-xs uppercase text-muted-foreground">Timeline</dt><dd className="mt-2 text-sm">{date}</dd></div>
             </dl>
-            {project.link && <Button asChild variant="outline" className="border-neon/40 bg-surface text-neon hover:bg-neon/10 hover:text-neon">
-              <a href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label}<DirectionalArrow direction="external" /></a>
-            </Button>}
+            <div className="flex flex-wrap gap-3">
+              {project.links?.map((link) => <Button asChild key={link.href} variant="outline" className="border-neon/40 bg-surface text-neon hover:bg-neon/10 hover:text-neon">
+                <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<DirectionalArrow direction="external" /></a>
+              </Button>)}
+            </div>
           </div>
         </div>
       </header>
@@ -87,7 +89,7 @@ function ProjectDetailPage() {
           <ProjectParagraphs key={project.slug} sections={sections} />
           <aside className="space-y-10">
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-wide text-lime">Methods & tools</h2>
+              <h2 className="font-mono text-xs uppercase tracking-wide text-lime">Expertise & focus</h2>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">{project.stack.map((skill) => <li key={skill}>{skill}</li>)}</ul>
             </section>
             {project.award && <section className="border-t border-border pt-6">
