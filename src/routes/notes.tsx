@@ -65,7 +65,7 @@ function NotesPage() {
         </section>
 
         <div className="mb-5 flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          <span>Event index</span>
+          <span></span>
           <span aria-live="polite">{filteredNotes.length} {filteredNotes.length === 1 ? "entry" : "entries"}</span>
         </div>
 
@@ -105,7 +105,7 @@ function NotesPage() {
         )}
 
         <p className="mt-8 max-w-3xl text-sm leading-6 text-muted-foreground">
-          These are personal learning notes, edited for clarity. They summarize session ideas and speakers’ perspectives rather than serving as professional, legal, or financial advice.
+          
         </p>
       </main>
 
