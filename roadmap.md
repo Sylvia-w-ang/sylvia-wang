@@ -11,3 +11,4 @@
 - [x] Add previous/next paragraph navigation to project detail pages.
 - [x] Verify paragraph navigation and compact cards on desktop and mobile.
 - [x] Add and verify direct previous/next project navigation on detail pages.
+- [x] Keep intro lines and biomedical card title/tagline unwrapped and verify desktop/mobile fitting.

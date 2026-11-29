@@ -15,3 +15,4 @@
 - Use the separate project tagline field on overview cards and the formal body and detail sections only on individual project pages, keeping short and long copy independent.
 - Render project detail sections through a keyed paragraph navigator with shared grid sizing so changing paragraphs preserves layout and changing projects resets the selection.
 - Project detail pages share previous/next project navigation at the top and bottom, following the overview order with typed links and disabled endpoints so visitors can browse without returning to the list.
+- Use measured single-line text for the intro and biomedical card; fit to container width and reserve the longest rotating role so text stays complete without wrapping or animation-driven resizing.

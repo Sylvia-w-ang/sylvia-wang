@@ -14,6 +14,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, ContactSection } from "@/components/site";
 import { flatSkills } from "@/data/skills";
+import { SingleLineText } from "@/components/single-line-text";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const roles = ["Materials Engineering @ University of Toronto\n", "Research @ University of British Columbia"];
+const roles = ["Materials Engineering @ University of Toronto", "Research @ University of British Columbia"];
 
 const stats = [
   { prefix: "Top", n: 1, suffix: "%", label: "BEBRAS INTERNATIONAL CHALLENGE ON INFORMATICS & COMPUTATIONAL THINKING", logo: { src: bebrasLogo.url, alt: "Bebras Taiwan logo" } },
@@ -51,7 +52,8 @@ const orgs = [
 function Typer() {
   const [i, setI] = useState(0); const [t, setT] = useState(""); const [del, setDel] = useState(false);
   useEffect(() => {
-    const full = roles[i % roles.length]!;
+    const full = roles[i % roles.length];
+    if (full === undefined) return;
     const id = setTimeout(() => {
       if (!del && t === full) return setDel(true);
       if (del && t === "") { setDel(false); return setI(i + 1); }
@@ -59,7 +61,7 @@ function Typer() {
     }, !del && t === full ? 1600 : del ? 35 : 70);
     return () => clearTimeout(id);
   }, [t, del, i]);
-  return <span className="font-mono text-neon">{"> "}{t}<span className="animate-blink">▋</span></span>;
+  return <span className="block font-mono text-neon"><SingleLineText text={`> ${roles.reduce((longest, role) => role.length > longest.length ? role : longest, "")}▋`}>{"> "}{t}<span className="animate-blink">▋</span></SingleLineText></span>;
 }
 
 function SkillTicker() {
@@ -164,11 +166,11 @@ function Home() {
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 pb-8 pt-24">
           <div className="grid w-full items-center gap-12 md:grid-cols-[1.4fr_1fr]">
-            <div>
+            <div className="min-w-0">
               <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />TORONTO, CANADA</p></Reveal>
               <Reveal delay={100}><h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl"><span className="animate-glitch inline-block">Sylvia</span><br /><span className="text-gradient">Wang.</span></h1></Reveal>
               <Reveal delay={200}><p className="mt-6 h-8 text-xl md:text-2xl"><Typer /></p></Reveal>
-              <Reveal delay={300}><p className="mt-6 whitespace-nowrap text-[clamp(0.6rem,2.2vw,1.125rem)] text-muted-foreground">Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator</p></Reveal>
+              <Reveal delay={300}><p className="mt-6 text-lg text-muted-foreground"><SingleLineText text="Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator" /></p></Reveal>
               <Reveal delay={400}>
                 <div className="mt-10 flex flex-wrap gap-4">
                   <Link to="/projects" className="rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground transition hover:scale-105 hover:glow">Explore my work →</Link>
