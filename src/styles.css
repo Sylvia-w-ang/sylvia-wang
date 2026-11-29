@@ -185,6 +185,14 @@
   background: var(--card); backdrop-filter: blur(14px);
   border: 1px solid var(--border);
 }
+@utility topic-tag {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted-foreground);
+}
 @utility glow { box-shadow: 0 0 40px -10px var(--neon); }
 @utility grid-bg {
   background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);

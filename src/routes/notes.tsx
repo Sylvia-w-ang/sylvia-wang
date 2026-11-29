@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { ContactSection, Reveal } from "@/components/site";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { filterEventNotes, noteCategories } from "@/data/notes";
 
 export const Route = createFileRoute("/notes")({
@@ -63,31 +64,31 @@ function NotesPage() {
               className="h-13 rounded-none border-y-0 border-l-2 border-l-neon border-r-0 bg-surface/70 py-4 pl-11 pr-11 font-mono text-sm focus-visible:ring-neon"
             />
             {query && (
-              <button
+              <Button variant="ghost" size="icon"
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear note search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-muted-foreground transition-colors hover:text-neon focus-visible:outline-2 focus-visible:outline-neon"
               >
                 <X className="size-4" />
-              </button>
+              </Button>
             )}
           </div>
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter notes by topic">
             {noteCategories.map((item) => (
-              <button
+              <Button variant="ghost"
                 key={item}
                 type="button"
                 aria-pressed={category === item}
                 onClick={() => setCategory(item)}
-                className={`border px-3 py-2 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-neon ${
+                className={`topic-tag h-auto whitespace-normal rounded-none font-normal transition-colors focus-visible:ring-neon ${
                   category === item
                     ? "border-neon bg-neon/10 text-neon"
                     : "border-border text-muted-foreground hover:border-neon/50 hover:text-foreground"
                 }`}
               >
                 {item}
-              </button>
+              </Button>
             ))}
           </div>
         </section>
@@ -124,13 +125,13 @@ function NotesPage() {
           <div className="border-y border-border py-16 text-center">
             <p className="text-xl font-semibold">No notes found.</p>
             <p className="mt-2 text-muted-foreground">Try a broader idea or choose a different topic.</p>
-            <button
+             <Button variant="outline"
               type="button"
               onClick={() => { setQuery(""); setCategory("All"); }}
               className="mt-6 border border-neon px-4 py-2 font-mono text-sm text-neon transition-colors hover:bg-neon/10 focus-visible:outline-2 focus-visible:outline-neon"
             >
               Reset filters
-            </button>
+             </Button>
           </div>
         )}
 

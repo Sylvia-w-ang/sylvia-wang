@@ -11,7 +11,7 @@ const treatments = [
 ] as const;
 
 export function SkillCategories() {
-  const [open, setOpen] = useState<Set<string>>(new Set(["Software"]));
+  const [open, setOpen] = useState<Set<string>>(new Set(["Programming & Software"]));
   return (
     <div className="border-t border-border">
       {skillGroups.map((group, index) => {
@@ -35,9 +35,9 @@ export function SkillCategories() {
               </Button>
             </h3>
             <div id={panelId} role="region" aria-label={`${group.name} skills`} hidden={!isOpen} className="pb-8 pl-10 md:pl-12 md:pb-10">
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3 lg:grid-cols-4 md:gap-x-10">
+              <ul className="flex flex-wrap gap-2">
                 {group.items.map(skill => (
-                  <li key={skill} className="min-w-0 text-base font-medium leading-relaxed text-foreground/85 [overflow-wrap:anywhere] md:text-lg">
+                  <li key={skill} className="topic-tag max-w-full [overflow-wrap:anywhere]">
                     {skill}
                   </li>
                 ))}

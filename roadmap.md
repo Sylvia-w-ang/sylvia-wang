@@ -21,3 +21,4 @@
 - [x] Add a searchable Notes tab and shareable event pages with section navigation.
 - [x] Verify note navigation, search, content, and desktop/mobile layouts.
 - [x] Place Notes after Resume in the navigation.
+- [x] Update the five Notes topics and match individual skill boxes to Notes filters; verify filtering and desktop/mobile layouts.

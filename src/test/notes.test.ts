@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { eventNotes, filterEventNotes } from "@/data/notes";
+import { eventNotes, filterEventNotes, noteCategories } from "@/data/notes";
 
 describe("event notes", () => {
   it("finds the WEGrow notes through the SMART framework", () => {
@@ -11,8 +11,18 @@ describe("event notes", () => {
     expect(filterEventNotes("WCAG", "All").map((note) => note.slug)).toEqual(["changemaker-build-lab"]);
   });
 
-  it("returns both biomedical events for their topic filter", () => {
-    expect(filterEventNotes("", "Biomedical Engineering")).toHaveLength(2);
+  it("offers the five requested topics in order", () => {
+    expect(noteCategories).toEqual(["All", "Research & Academics", "Economics & Policy", "Engineering", "Entrepreneurship", "Networking"]);
+  });
+
+  it.each([
+    ["Research & Academics", ["reading-research-papers"]],
+    ["Economics & Policy", ["wegrow-economics-conference", "public-policy-issues-seminar"]],
+    ["Engineering", ["biomedical-graduate-school"]],
+    ["Entrepreneurship", ["changemaker-build-lab"]],
+    ["Networking", ["utek-networking"]],
+  ])("filters %s to the relevant events", (category, slugs) => {
+    expect(filterEventNotes("", String(category)).map(note => note.slug)).toEqual(slugs);
   });
 
   it("returns no events when no content matches", () => {
