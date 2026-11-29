@@ -27,28 +27,32 @@ export function AwardCategories() {
             <div id={panelId} hidden={!isOpen} role="region" aria-label={`${category.title} awards`} className="pb-8 md:pr-16">
               <div className="space-y-8">
                 {category.groups.map((group, index) => (
-                  <div key={group.heading ?? index}>
-                    {group.heading && <h4 className="mb-4 font-mono text-sm font-medium text-lime">{group.heading}</h4>}
-                    {group.summary && <p className="mb-5 text-sm leading-6 text-amber">{group.summary}</p>}
-                    <ul className="space-y-4">
-                      {group.awards.map(award => (
-                        <li key={award.title} className="flex items-start gap-3">
-                          <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 bg-neon" />
-                          <div className="min-w-0">
-                            <p className="text-sm leading-6 text-foreground md:text-base">{award.title}</p>
-                            {award.description && <p className="mt-1 text-sm leading-6 text-muted-foreground">{award.description}</p>}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
+                  <div key={group.heading ?? index} className={group.video ? "grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_200px] md:gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12" : undefined}>
+                    <div className="min-w-0">
+                      {group.heading && <h4 className="mb-4 font-mono text-sm font-medium text-lime">{group.heading}</h4>}
+                      {group.summary && <p className="mb-5 text-sm leading-6 text-amber">{group.summary}</p>}
+                      <ul className="space-y-4">
+                        {group.awards.map(award => (
+                          <li key={award.title} className="flex items-start gap-3">
+                            <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 bg-neon" />
+                            <div className="min-w-0">
+                              <p className="text-sm leading-6 text-foreground md:text-base">{award.title}</p>
+                              {award.description && <p className="mt-1 text-sm leading-6 text-muted-foreground">{award.description}</p>}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                     {isOpen && group.video && (
-                      <figure className="mt-6 border-t border-border pt-6">
-                        <video controls playsInline preload="none" poster={group.video.poster} aria-label="Taekwondo Poomsae performance" className="mx-auto aspect-[9/16] max-h-[640px] w-full max-w-[360px] bg-background object-contain">
-                          <source src={group.video.src} type="video/mp4" />
-                          <a href={group.video.src}>View Poomsae performance</a>
-                        </video>
-                        <figcaption className="mt-3 text-center font-mono text-xs text-muted-foreground">{group.video.caption}</figcaption>
-                      </figure>
+                      <aside className="md:sticky md:top-24">
+                        <figure className="border border-border bg-card/60 p-3">
+                          <video controls playsInline preload="none" poster={group.video.poster} aria-label="Taekwondo Poomsae performance" className="mx-auto aspect-[9/16] max-h-[520px] w-full bg-background object-contain">
+                            <source src={group.video.src} type="video/mp4" />
+                            <a href={group.video.src}>View Poomsae performance</a>
+                          </video>
+                          <figcaption className="mt-3 font-mono text-xs text-muted-foreground">{group.video.caption}</figcaption>
+                        </figure>
+                      </aside>
                     )}
                   </div>
                 ))}

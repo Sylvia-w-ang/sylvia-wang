@@ -34,7 +34,7 @@ type Experience = {
   photo?: { src: string; alt: string; caption: string };
 };
 
-const experience: Experience[] = [
+export const experience: Experience[] = [
   {
     role: "Undergraduate Research Assistant",
     org: "University of British Columbia",

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { ExperienceTimeline } from "@/routes/resume";
+import { ExperienceTimeline, experience } from "@/routes/resume";
 
 beforeAll(() => {
   vi.stubGlobal("IntersectionObserver", class {
@@ -12,10 +12,10 @@ beforeAll(() => {
 });
 
 describe("Resume experience timeline", () => {
-  it("makes all 12 roles expandable and collapsible for their descriptions", () => {
+  it("makes every role expandable and collapsible for its description", () => {
     render(<ExperienceTimeline />);
 
-    expect(screen.getAllByRole("button")).toHaveLength(12);
+    expect(screen.getAllByRole("button")).toHaveLength(experience.length);
     expect(screen.queryByText("Description coming soon.")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Show details for Head of Student Advisory/ }));

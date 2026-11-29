@@ -24,4 +24,14 @@ describe("Award category navigation", () => {
     expect(first).toHaveAttribute("aria-expanded", "true");
     expect(second).toHaveAttribute("aria-expanded", "true");
   });
+
+  it("places the performance clip beside the Taekwondo awards text", () => {
+    render(<AwardCategories />);
+    fireEvent.click(screen.getByRole("button", { name: "Athletics" }));
+    const clip = screen.getByLabelText("Taekwondo Poomsae performance").closest("aside");
+    const awardsText = clip?.previousElementSibling;
+    expect(awardsText).toHaveTextContent("3rd Place │ U30 Team @ 2026 Canadian National Championships");
+    expect(awardsText?.querySelector("ul")).toBeTruthy();
+    expect(awardsText?.parentElement).toBe(clip?.parentElement);
+  });
 });
