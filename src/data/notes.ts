@@ -15,6 +15,7 @@ export type EventNote = {
   date: string;
   title: string;
   event: string;
+  host: string;
   topics: string[];
   category: NoteCategory;
   summary: string;
@@ -31,6 +32,7 @@ export const eventNotes: EventNote[] = [
     date: "Oct 17",
     title: "Finance, career strategy & the future of work",
     event: "WEGrow Economics Conference",
+    host: "UofT Economics Club x Women in Economics",
     topics: ["Personal finance", "Résumé & LinkedIn", "Career strategy", "Future of work"],
     category: "Economics & Policy",
     summary:
@@ -119,6 +121,7 @@ export const eventNotes: EventNote[] = [
     date: "Oct 31",
     title: "Rights, markets & the policies behind prosperity",
     event: "Explore Public Policy Issues Seminar",
+    host: "Fraser Institute",
     topics: ["Charter rights", "Markets", "Indigenous finance", "Housing policy"],
     category: "Economics & Policy",
     summary:
@@ -260,6 +263,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 7",
     title: "Designing with people, not just for them",
     event: "ChangeMaker Build Lab",
+    host: "Women in Science and Engineering UofT x Up4 The Challenge",
     topics: ["Inclusive design", "Accessibility", "Trauma-informed design", "Pitch decks"],
     category: "Entrepreneurship",
     summary:
@@ -307,6 +311,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 20",
     title: "Biomedical engineering, graduate school & research pathways",
     event: "Biomedical Engineering Grad School & Networking Night",
+    host: "Club for Undergraduate Biomedical Engineering",
     topics: ["Research opportunities", "Graduate admissions", "MEng & MASc", "Biomedical careers"],
     category: "Engineering",
     summary:
@@ -415,6 +420,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 22",
     title: "Biomedical careers & global perspective",
     event: "Univesity of Toronto Engineering Kompetitions Networking",
+    host: "University of Toronto Engineering Kompetitions",
     topics: ["Engineering specialization", "Global education", "Research commercialization"],
     category: "Networking",
     summary:
@@ -444,6 +450,7 @@ export const eventNotes: EventNote[] = [
     date: "Nov 25",
     title: "How to read a research paper—and approach a lab",
     event: "How to Read a Research Paper",
+    host: "Club for Undergraduate Biomedical Engineering x Journal Club",
     topics: ["Three-pass reading", "Critical analysis", "Lab outreach", "Research applications"],
     category: "Research & Academics",
     summary:
@@ -558,6 +565,7 @@ export function filterEventNotes(query: string, category: string) {
     const searchable = [
       note.title,
       note.event,
+      note.host,
       ...note.topics,
       note.category,
       note.summary,

@@ -35,4 +35,15 @@ describe("event notes", () => {
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
+
+  it("lists the hosting organization for every event in date order", () => {
+    expect(eventNotes.map((note) => note.host)).toEqual([
+      "UofT Economics Club x Women in Economics",
+      "Fraser Institute",
+      "Women in Science and Engineering UofT x Up4 The Challenge",
+      "Club for Undergraduate Biomedical Engineering",
+      "University of Toronto Engineering Kompetitions",
+      "Club for Undergraduate Biomedical Engineering x Journal Club",
+    ]);
+  });
 });

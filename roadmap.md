@@ -23,3 +23,4 @@
 - [x] Place Notes after Resume in the navigation.
 - [x] Update the five Notes topics and match individual skill boxes to Notes filters; verify filtering and desktop/mobile layouts.
 - [x] Fix Notes category hover and simplify overview entries to event titles and key phrases; verify hover, search, and navigation.
+- [x] Show the hosting organization on every event note page; verify desktop and mobile.

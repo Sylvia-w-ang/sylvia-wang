@@ -21,3 +21,4 @@
 - Render experience descriptions as separate prose and semantic bullet lists from existing text; preserve supplied wording while making accomplishments scannable.
 - Keep event notes in structured data with an indexed overview and unnested detail routes; preserve the meaning while editing for clarity, and provide topic filtering, full-text search, and section navigation.
 - Use event names and dedicated topic phrases on the Notes overview while retaining full titles and summaries on detail pages; topic filter buttons use the topic variant so hover preserves selected states without inheriting ghost colors.
+- Show each event's hosting organization on its Notes detail page from the note's host field and keep hosts searchable; the overview stays limited to the event name and topic phrases.
