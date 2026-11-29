@@ -155,6 +155,27 @@
   --amber: oklch(0.82 0.17 70);
   --surface: oklch(0.17 0.025 250);
   --collage-shadow: 0 12px 24px color-mix(in oklch, var(--background) 55%, transparent);
+  --gradient-timeline: linear-gradient(to bottom, var(--neon) 0%, var(--lime) 55%, var(--amber) 100%);
+  --shadow-timeline: 0 0 12px color-mix(in oklch, var(--neon) 45%, transparent);
+}
+.experience-timeline { --timeline-progress: 0%; }
+.experience-timeline-track {
+  position: absolute;
+  inset-block: 0;
+  left: -2px;
+  width: 3px;
+  pointer-events: none;
+}
+.experience-timeline-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-timeline);
+  box-shadow: var(--shadow-timeline);
+  clip-path: inset(0 0 calc(100% - var(--timeline-progress)) 0);
+  transition: clip-path 120ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-timeline-fill { transition: none; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .note-cover-wegrow { object-position: center 35%; }

@@ -19,6 +19,7 @@
 - Keep resume awards in grouped data and render them as independently expandable, unboxed rows so each category reveals its complete list without affecting the others.
 - Render resume skill groups as independently expandable icon-led rows with semantic accents and wrapping skill tags; share the topic-tag utility with Notes filters to keep their outlined treatment consistent, and use shared skill data so home and resume stay consistent.
 - Render experience descriptions as separate prose and semantic bullet lists from existing text; preserve supplied wording while making accomplishments scannable.
+- Reveal the experience timeline's token-based gradient using frame-throttled scroll measurements and resize observation, so expanded descriptions keep progress aligned; disable smoothing for reduced motion.
 - Keep event notes in structured data with an indexed overview and unnested detail routes; preserve the meaning while editing for clarity, and provide topic filtering, full-text search, and section navigation.
 - Use event names and dedicated topic phrases on the Notes overview while retaining full titles and summaries on detail pages; topic filter buttons use the topic variant so hover preserves selected states without inheriting ghost colors.
 - Show each event's hosting organization on its Notes detail page from the note's host field and keep hosts searchable; the overview stays limited to the event name and topic phrases.

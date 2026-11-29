@@ -1,7 +1,7 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal, Section, ContactSection } from "@/components/site";
 import { SkillCategories } from "@/components/skill-categories";
 import { AwardCategories } from "@/components/award-categories";
@@ -140,9 +140,41 @@ export const experience: Experience[] = [
 
 export function ExperienceTimeline() {
   const [openRole, setOpenRole] = useState<string | null>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const { top, height } = timeline.getBoundingClientRect();
+      // The reveal follows the reader, not the overall document scroll position.
+      const progress = height > 0 ? Math.min(1, Math.max(0, (window.innerHeight * 0.65 - top) / height)) : 0;
+      timeline.style.setProperty("--timeline-progress", `${progress * 100}%`);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    observer?.observe(timeline);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
 
   return (
-    <div className="relative border-l border-border pl-6 md:pl-10">
+    <div ref={timelineRef} className="experience-timeline relative border-l border-border pl-6 md:pl-10">
+      <span aria-hidden="true" className="experience-timeline-track">
+        <span className="experience-timeline-fill" />
+      </span>
       {experience.map((e, i) => {
         const isOpen = openRole === e.role;
         const detailsId = `experience-details-${i}`;
