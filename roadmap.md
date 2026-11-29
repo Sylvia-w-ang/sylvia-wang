@@ -7,3 +7,6 @@
 - [x] Refine the project overview for clearer, professional reading.
 - [x] Add individual project pages with supplied descriptions and existing presentation links.
 - [x] Verify navigation, direct project URLs, and desktop/mobile layouts.
+- [x] Compact project cards while retaining a single-column list and short taglines.
+- [x] Add previous/next paragraph navigation to project detail pages.
+- [x] Verify paragraph navigation and compact cards on desktop and mobile.

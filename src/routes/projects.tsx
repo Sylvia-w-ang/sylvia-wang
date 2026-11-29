@@ -39,21 +39,21 @@ function ProjectsPage() {
       </header>
 
       <section className="mx-auto max-w-6xl px-6 pb-28">
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 gap-3">
           {projects.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 100} className="h-full">
-              <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="group flex h-full flex-col rounded-lg border border-border bg-surface/80 p-6 transition-colors duration-300 hover:border-neon/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-neon md:p-8">
-                <p className="font-mono text-xs leading-relaxed text-lime">{p.sub}</p>
-                <h2 className="mt-3 break-words text-2xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-3xl">{p.title}</h2>
-                <p className="mt-4 text-base leading-7 text-muted-foreground">{p.tagline}</p>
-                <div className="mt-6 border-t border-border pt-5">
+              <Link to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="group grid h-full grid-cols-[minmax(0,1fr)_20px] items-center gap-x-4 gap-y-3 rounded-lg border border-border bg-surface/80 p-5 transition-colors duration-300 hover:border-neon/60 hover:bg-surface focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[minmax(0,1fr)_240px_20px] md:gap-x-8 md:px-6">
+                <div className="min-w-0">
+                  {p.sub && <p className="font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
+                  <h2 className="mt-1 break-words text-xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-2xl">{p.title}</h2>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.tagline}</p>
+                  {p.award && <p className="mt-2 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
+                </div>
+                <div className="col-start-1 row-start-2 min-w-0 border-t border-border pt-3 md:col-start-2 md:row-start-1 md:border-t-0 md:pt-0">
                   <p className="text-sm leading-relaxed text-foreground">{p.tag.split(" · ")[0]}</p>
                   <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">{p.tag.split(" · ")[1]}</p>
                 </div>
-                {p.award && <p className="mt-4 flex items-start gap-2 text-xs leading-6 text-amber"><Award className="mt-1 size-4 shrink-0" />{p.award}</p>}
-                <div className="mt-auto pt-7">
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-neon">Explore project<ArrowRight className="size-4 transition-transform motion-safe:group-hover:translate-x-1" /></span>
-                </div>
+                <ArrowRight aria-hidden="true" className="col-start-2 row-start-1 size-5 text-neon transition-transform motion-safe:group-hover:translate-x-1 md:col-start-3" />
               </Link>
             </Reveal>
           ))}

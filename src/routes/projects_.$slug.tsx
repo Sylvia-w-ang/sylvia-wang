@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, ContactSection } from "@/components/site";
 import { projects } from "@/data/projects";
+import { ProjectParagraphs } from "@/components/project-paragraphs";
 
 export const Route = createFileRoute("/projects_/$slug")({
   loader: ({ params }) => {
@@ -36,7 +37,7 @@ function ProjectUnavailable({ title }: { title: string }) {
 function ProjectDetailPage() {
   const project = Route.useLoaderData();
   const [role, date] = project.tag.split(" · ");
-  const sections = project.details ?? [{ heading: "Project overview", body: project.body }];
+  const sections = project.details ?? (project.body ? [{ heading: "Project overview", body: project.body }] : []);
   return (
     <main className="min-h-screen text-foreground">
       <header className="relative border-b border-border">
@@ -63,17 +64,7 @@ function ProjectDetailPage() {
       </header>
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-20">
-          <div className="min-w-0 space-y-10">
-            {sections.map((section) => <Reveal key={section.heading}>
-              <section className="border-b border-border pb-10">
-                <h2 className="text-xl font-semibold md:text-2xl">{section.heading}</h2>
-                <p className="mt-4 max-w-prose text-base leading-8 text-muted-foreground">{section.body}</p>
-                {section.points && <ul className="mt-4 max-w-prose list-disc space-y-3 pl-5 text-base leading-8 text-muted-foreground marker:text-neon">
-                  {section.points.map((point) => <li key={point} className="pl-2">{point}</li>)}
-                </ul>}
-              </section>
-            </Reveal>)}
-          </div>
+          <ProjectParagraphs key={project.slug} sections={sections} />
           <aside className="space-y-10">
             <section>
               <h2 className="font-mono text-xs uppercase tracking-wide text-lime">Methods & tools</h2>
