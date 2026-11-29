@@ -114,7 +114,7 @@ function Stat({ prefix = "", n, suffix = "", label, logo, delay = 0 }: { prefix?
 function LogoTicker() {
   return (
     <div className="mt-16">
-      <p className="mb-8 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">Organizations I've been part of</p>
+      <p className="mb-8 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">{"\n"}</p>
       <div className="ticker-fade relative w-full overflow-hidden py-4">
         <div className="logo-track flex w-max animate-marquee items-center gap-20 whitespace-nowrap">
           {[...orgs, ...orgs, ...orgs].map((o, i) => (
