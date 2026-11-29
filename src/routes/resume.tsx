@@ -68,7 +68,7 @@ const experience: Experience[] = [
     date: "July 2026 — Present",
     loc: "Toronto, ON",
     description:
-      "Designing MSE’s chariot for the annual Chariot Race; organizing and promoting the Torstein A. Unigard Ping Pong Tournament; coordinating interdisciplinary sports events; proposing and organizing a wellness event through the Skule Wellness Grant Program.",
+      "• Designing MSE’s chariot for the annual Chariot Race \n• Organizing and promoting the Torstein A. Unigard Ping Pong Tournament \n• Coordinating interdisciplinary sports events \n• Proposing and organizing a wellness event through the Skule Wellness Grant Program.",
   },
   {
     role: "Apprentice",
@@ -83,6 +83,7 @@ const experience: Experience[] = [
     org: "Business Club, Burnaby Mountain Secondary School",
     date: "September 2025 — June 2026",
     loc: "Burnaby, BC",
+    description: "• Recruited 30+ members and led weekly meetings. \n• Co-hosted the school's first entrepreneurship fair: created banners/posters, promoted the event, managed 15 booths, and ran a club booth.",
   },
   {
     role: "Income Tax Preparer",
@@ -90,12 +91,12 @@ const experience: Experience[] = [
     date: "Feburary 2025 — April 2026",
     loc: "Burnaby, BC",
     description:
-      "Participated in tax law and tax filing software seminars. Promoted tax clinic, maintained confidentiality, scheduled and mentored volunteers, conducted client interviews, prepared tax returns, and corresponded with CRA and employers on questions.",
+      "• Participated in tax law and tax filing software seminars, promoted tax clinic, maintained confidentiality, scheduled and mentored volunteers, conducted client interviews, prepared tax returns, and corresponded with CRA and employers on questions.",
   },
   {
     role: "Math & Science Tutor",
     date: "November 2024 — August 2026",
-    description: "Delivered 1:1 in-person and online tutoring for elementary and high school students.",
+    description: "• Delivered 1:1 in-person and online tutoring for elementary and high school students.",
   },
   {
     role: "Social Media Marketing Intern",
@@ -111,7 +112,7 @@ const experience: Experience[] = [
     date: "July 2025 — August 2025",
     loc: "Burnaby, BC",
     description:
-      "Led 5 activities for 30+ kids weekly; named Volunteer of the Week (3 of 70+ volunteers); mentored campers of ages 5-15; part of 4 different weekly camps.",
+      "• Led 5 activities for 30+ kids weekly, mentored campers of ages 5-15, part of 4 different weekly camps. \n• Named Volunteer of the Week (3 of 70+ volunteers).,
   },
   {
     role: "Pharmacist Assistant",
@@ -119,7 +120,7 @@ const experience: Experience[] = [
     date: "August 2024",
     loc: "Burnaby, BC",
     description:
-      " Supported pharmacy operations through customer service, inventory management, and medication preparation assistance.",
+      " • Supported pharmacy operations through customer service, inventory management, and medication preparation assistance.",
   },
 ];
 
