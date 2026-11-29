@@ -136,10 +136,12 @@ export const projects: Project[] = [
     body: "A hydraulically actuated movable bridge prototype balancing deck transport, vessel clearance, and repeatable operation.",
     award: "Top 8 Finalist @ Junior Design Division",
     stack: ["Material Optimization", "Rapid Prototyping", "Hydraulics"],
-    links: [{
-      href: "https://docs.google.com/presentation/d/1ZLId96ooJWw09JCEaGRMS_RWm5SoxXD8AsdU0A9U9b8/edit?slide=id.p#slide=id.p",
-      label: "View presentation",
-    }],
+    links: [
+      {
+        href: "https://docs.google.com/presentation/d/1ZLId96ooJWw09JCEaGRMS_RWm5SoxXD8AsdU0A9U9b8/edit?slide=id.p#slide=id.p",
+        label: "View presentation",
+      },
+    ],
     details: [
       {
         heading: "Bridge design & requirements",
@@ -161,10 +163,12 @@ export const projects: Project[] = [
     body: "The impact of Covid-19 Pandemic on EVA Air vs. China Airlines.",
 
     stack: ["Stock Analysis", "Stock Comparison", "Financial Ratios", "Investment"],
-    links: [{
-      href: "https://docs.google.com/presentation/d/1CRYaVTiX5mRLSAVCvz3yJSRtkO9tBhiGMTHo2UUAy8s/edit?slide=id.g1e122c60b65_0_13",
-      label: "View presentation",
-    }],
+    links: [
+      {
+        href: "https://docs.google.com/presentation/d/1CRYaVTiX5mRLSAVCvz3yJSRtkO9tBhiGMTHo2UUAy8s/edit?slide=id.g1e122c60b65_0_13",
+        label: "View presentation",
+      },
+    ],
     details: [
       {
         heading: "Research scope & comparative framework",
@@ -192,13 +196,16 @@ export const projects: Project[] = [
     body: "Making a luxury hotel more green.",
 
     stack: ["Idea Generation", "Idea Selection", "Solution Analysis", "Solution Proposal"],
-    links: [{
-      href: "https://docs.google.com/presentation/d/1KleAwx853CbIWEIJ5UPwphA_6z-4awxPkwzlzoeRiY4/edit?slide=id.g3493f84bc9f_0_0#slide=id.g3493f84bc9f_0_0",
-      label: "View pitch slides",
-    }, {
-      href: "https://www.thiswaytocpa.com/collectedmedia/files/473-sustainability-accounting-competition.pdf",
-      label: "View case study",
-    }],
+    links: [
+      {
+        href: "https://docs.google.com/presentation/d/1KleAwx853CbIWEIJ5UPwphA_6z-4awxPkwzlzoeRiY4/edit?slide=id.g3493f84bc9f_0_0#slide=id.g3493f84bc9f_0_0",
+        label: "View pitch slides",
+      },
+      {
+        href: "https://www.thiswaytocpa.com/collectedmedia/files/473-sustainability-accounting-competition.pdf",
+        label: "View case study",
+      },
+    ],
     details: [
       {
         heading: "Sustainability evaluation",
@@ -226,14 +233,24 @@ export const projects: Project[] = [
     sub: "Community branding project",
     body: "A community branding and go-to-market strategy for small family coffee farms in Minas Gerais, Brazil.",
     award: "Honorable Mention @ APEX Case Competition",
-    stack: ["SWOT Analysis", "Consumer Segmentation", "Brand Positioning", "Unit Economics", "Go-To-Market Strategy", "Risk Mitigation"],
-    links: [{
-      href: "https://www.canva.com/design/DAHDX8Sf9uU/0Q746BSEhb0r_-89XjUscg/view",
-      label: "View pitch slides",
-    }, {
-      href: "https://www.rsm.nl/fileadmin/CDC/SDG_12_Andradas_Case_formatted_final_corrected3.pdf",
-      label: "View case study",
-    }],
+    stack: [
+      "SWOT Analysis",
+      "Consumer Segmentation",
+      "Brand Positioning",
+      "Unit Economics",
+      "Go-To-Market Strategy",
+      "Risk Mitigation",
+    ],
+    links: [
+      {
+        href: "https://www.canva.com/design/DAHDX8Sf9uU/0Q746BSEhb0r_-89XjUscg/view",
+        label: "View pitch slides",
+      },
+      {
+        href: "https://www.rsm.nl/fileadmin/CDC/SDG_12_Andradas_Case_formatted_final_corrected3.pdf",
+        label: "View case study",
+      },
+    ],
     details: [
       {
         heading: "Market analysis & SWOT",
@@ -258,8 +275,8 @@ export const projects: Project[] = [
     title: "CPR4All",
     tagline: "Saving lives.",
     sub: "Modular CPR Manikin Attachments",
-    tag: "Consultant · March 2026",
-    body: "Modular CPR training attachments that let a standard manikin represent female anatomy, from breast and pregnant-belly forms to shoulder and chest pieces.",
+    tag: "Team Member · November 2026",
+    body: "Modular CPR training attachments that simulate diverse people.",
     stack: [
       "FemTech",
       "Healthcare Equity",
@@ -268,10 +285,12 @@ export const projects: Project[] = [
       "Rapid Prototyping",
       "User-Centered Design",
     ],
-    links: [{
-      href: "https://www.canva.com/design/DAHaQ4y_oi0/jItNZA-XtDm_kGCB1JJ8bQ/view",
-      label: "View pitch slides",
-    }],
+    links: [
+      {
+        href: "https://www.canva.com/design/DAHaQ4y_oi0/jItNZA-XtDm_kGCB1JJ8bQ/view",
+        label: "View pitch slides",
+      },
+    ],
     details: [
       {
         heading: "The gap in emergency response",
