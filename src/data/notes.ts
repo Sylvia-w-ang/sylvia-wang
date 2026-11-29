@@ -306,7 +306,7 @@ export const eventNotes: EventNote[] = [
     slug: "biomedical-graduate-school",
     date: "Nov 20",
     title: "Biomedical engineering, graduate school & research pathways",
-    event: "CUBE Biomedical Engineering Grad School",
+    event: "Biomedical Engineering Grad School & Networking Night",
     topics: ["Research opportunities", "Graduate admissions", "MEng & MASc", "Biomedical careers"],
     category: "Engineering",
     summary:
@@ -414,7 +414,7 @@ export const eventNotes: EventNote[] = [
     slug: "utek-networking",
     date: "Nov 22",
     title: "Biomedical careers & global perspective",
-    event: "UTEK Networking",
+    event: "Univesity of Toronto Engineering Kompetitions Networking",
     topics: ["Engineering specialization", "Global education", "Research commercialization"],
     category: "Networking",
     summary:
@@ -443,7 +443,7 @@ export const eventNotes: EventNote[] = [
     slug: "reading-research-papers",
     date: "Nov 25",
     title: "How to read a research paper—and approach a lab",
-    event: "CUBE Research Paper",
+    event: "How to Read a Research Paper",
     topics: ["Three-pass reading", "Critical analysis", "Lab outreach", "Research applications"],
     category: "Research & Academics",
     summary:
