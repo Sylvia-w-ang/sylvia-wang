@@ -1,8 +1,33 @@
 import { describe, expect, it } from "vitest";
 
-import { eventNotes, filterEventNotes, noteCategories } from "@/data/notes";
+import { eventNotes, filterEventNotes, getEventNote, noteCategories } from "@/data/notes";
 
 describe("event notes", () => {
+  it("uses the supplied UTEK website", () => {
+    expect(getEventNote("utek-networking")?.eventUrl).toBe("https://utek.skule.ca/index.html");
+  });
+
+  it.each(["biomedical-graduate-school", "reading-research-papers"])("leaves %s without an event link", (slug) => {
+    expect(getEventNote(slug)).toBeDefined();
+    expect(getEventNote(slug)?.eventUrl).toBeUndefined();
+  });
+
+  it("merges media and electoral reflections into the first seminar section", () => {
+    const sections = getEventNote("public-policy-issues-seminar")?.sections ?? [];
+    expect(sections.map((section) => section.id)).toEqual(["notwithstanding-clause", "markets-as-ai", "indigenous-finance", "housing-development"]);
+    const first = sections[0];
+    const bullets = first?.blocks.flatMap((block) => block.type === "bullets" ? block.items : []) ?? [];
+    expect(bullets).toContain("Elections matter, but campaigns can matter even more when assessing political consequences.");
+    expect(bullets).toContain("Use of the clause has become more normalized in Canada. Quebec’s invocations appear to receive less scrutiny than those by premiers outside Quebec.");
+  });
+
+  it("includes all 15 source images in their corresponding event sections", () => {
+    const counts = eventNotes.flatMap((note) => note.sections.map((section) => [section.id, section.blocks.filter((block) => block.type === "image").length]));
+    expect(counts.filter(([, count]) => Number(count) > 0)).toEqual([
+      ["inclusive-design", 1], ["notwithstanding-clause", 2], ["markets-as-ai", 1], ["indigenous-finance", 5], ["housing-development", 4], ["resume-linkedin", 2],
+    ]);
+  });
+
   it("finds the WEGrow notes through the SMART framework", () => {
     expect(filterEventNotes("SMART", "All").map((note) => note.slug)).toEqual(["wegrow-economics-conference"]);
   });

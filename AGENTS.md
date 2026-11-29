@@ -25,3 +25,4 @@
 - Treat note summaries and takeaways as optional and render them only when supplied, so editing them out preserves valid notes and search.
 - Store note categories as an array and export notes sorted by descending event date so filtering and detail navigation share the same order.
 - Use a keyed section navigator with scroll-tracked active state for note detail pages, sharing selection between the desktop index and mobile selector.
+- Store source images and resource links as ordered note blocks, hosting images through asset pointers with intrinsic dimensions; only show verified external event URLs.

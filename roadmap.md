@@ -26,3 +26,7 @@
 - [x] Show the hosting organization on every event note page; verify desktop and mobile.
 - [x] Sort notes newest first, expand category assignments, and verify the new Research, Academics, and Careers filters.
 - [x] Remove Notes search, alphabetize filters, simplify host names, and verify the redesigned section navigation.
+- [x] Merge seminar media and election reflections into the Notwithstanding Clause section.
+- [x] Add original event links and all Google Doc images in their matching note sections.
+- [x] Verify image rendering, event links, and section navigation on desktop and mobile.
+- [x] Use the supplied UTEK website and leave the two CUBE events without event links.

@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { NoteArticle } from "@/components/note-article";
 import { NoteSectionNav } from "@/components/note-section-nav";
+import { Button } from "@/components/ui/button";
 import { eventNotes, getEventNote } from "@/data/notes";
 
 export const Route = createFileRoute("/notes_/$slug")({
@@ -48,6 +49,7 @@ function EventNotePage() {
             <span className="text-foreground">{note.host}</span>
           </p>
           {note.summary && <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{note.summary}</p>}
+          {note.eventUrl && <Button asChild variant="link" className="mt-5 h-auto p-0 font-mono text-xs text-neon"><a href={note.eventUrl} target="_blank" rel="noopener noreferrer">Event page<ArrowUpRight aria-hidden="true" className="size-4" /></a></Button>}
         </div>
       </header>
 
