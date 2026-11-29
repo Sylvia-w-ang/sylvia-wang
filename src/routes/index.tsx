@@ -29,8 +29,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const roles = ["Materials Engineering @ University of Toronto
-", "Research @ University of British Columbia"];
+const roles = ["Materials Engineering @ University of Toronto\n", "Research @ University of British Columbia"];
 
 const stats = [
   { prefix: "Top", n: 1, suffix: "%", label: "BEBRAS INTERNATIONAL CHALLENGE ON INFORMATICS & COMPUTATIONAL THINKING", logo: { src: bebrasLogo.url, alt: "Bebras Taiwan logo" } },
