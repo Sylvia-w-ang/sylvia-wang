@@ -14,3 +14,4 @@
 - [x] Keep intro lines and biomedical card title/tagline unwrapped and verify desktop/mobile fitting.
 - [x] Replace award cards with divided expandable categories and include all supplied awards.
 - [x] Verify category expansion and complete award lists on desktop and mobile.
+- [x] Add AP Scholar with Distinction first in Academic and redesign and verify the skills section.

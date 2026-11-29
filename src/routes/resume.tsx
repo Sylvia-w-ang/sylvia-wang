@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Reveal, Section, ContactSection } from "@/components/site";
-import { skillGroups } from "@/data/skills";
+import { SkillCategories } from "@/components/skill-categories";
 import { AwardCategories } from "@/components/award-categories";
 
 export const Route = createFileRoute("/resume")({
@@ -157,23 +157,7 @@ function ResumePage() {
       </header>
 
       <Section id="skills" label="skills.list()" title="Skills">
-        <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {skillGroups.map((group, groupIndex) => (
-            <Reveal key={group.name} delay={groupIndex * 80}>
-              <h3 className="font-mono text-sm uppercase tracking-[0.22em] text-neon">{group.name}</h3>
-              <div className="mt-5 flex flex-wrap gap-3">
-                {group.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="inline-block rounded-full border border-border px-4 py-2 font-mono text-sm text-muted-foreground transition-colors hover:border-neon hover:text-neon"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <SkillCategories />
       </Section>
 
       <Section id="experience" label="experience.log" title="Where I've been">

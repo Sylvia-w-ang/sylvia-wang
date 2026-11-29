@@ -5,6 +5,7 @@ export type AwardCategory = { id: string; title: string; groups: AwardGroup[] };
 export const awardCategories: AwardCategory[] = [
   {
     id: "academic", title: "Academic", groups: [{ awards: [
+      { title: "AP Scholar with Distinction" },
       { title: "Top Business Student", description: "Awarded to the highest-performing graduating business student (1/~350)." },
       { title: "Academic Achievement Awards", description: "Pre-calculus 12; Computer Programming 11; Science 10" },
       { title: "Gold Cord Recipient" },
