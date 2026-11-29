@@ -24,9 +24,9 @@ export const Route = createFileRoute("/resume")({
 
 type Experience = {
   role: string;
-  org: string;
+  org?: string;
   date: string;
-  loc: string;
+  loc?: string;
   description?: string;
 };
 
@@ -107,7 +107,7 @@ export function ExperienceTimeline() {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={detailsId}
-                aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role} at ${e.org}`}
+                aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role}${e.org ? ` at ${e.org}` : ""}`}
                 onClick={() => setOpenRole(isOpen ? null : e.role)}
                 className="group flex w-full items-start gap-4 rounded-xl p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
               >
@@ -116,11 +116,11 @@ export function ExperienceTimeline() {
                     <span className="block text-xl font-bold leading-snug transition-colors group-hover:text-neon md:text-2xl">
                       {e.role}
                     </span>
-                    <span className="mt-1 block leading-relaxed text-muted-foreground">{e.org}</span>
+                    {e.org && <span className="mt-1 block leading-relaxed text-muted-foreground">{e.org}</span>}
                   </span>
                   <span className="shrink-0 font-mono text-xs sm:text-right">
                     <span className="block text-lime">{e.date}</span>
-                    <span className="mt-1 block text-muted-foreground">{e.loc}</span>
+                    {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
                   </span>
                 </span>
                 <ChevronDown

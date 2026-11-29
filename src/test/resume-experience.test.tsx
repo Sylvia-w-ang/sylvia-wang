@@ -12,10 +12,10 @@ beforeAll(() => {
 });
 
 describe("Resume experience timeline", () => {
-  it("makes all 11 roles expandable and collapsible for their descriptions", () => {
+  it("makes all 12 roles expandable and collapsible for their descriptions", () => {
     render(<ExperienceTimeline />);
 
-    expect(screen.getAllByRole("button")).toHaveLength(11);
+    expect(screen.getAllByRole("button")).toHaveLength(12);
     expect(screen.queryByText("Description coming soon.")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Show details for Head of Student Advisory/ }));
@@ -24,5 +24,13 @@ describe("Resume experience timeline", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Hide details for Head of Student Advisory/ }));
     expect(screen.queryByText("Description coming soon.")).not.toBeInTheDocument();
+  });
+
+  it("allows an experience without a company or location to expand", () => {
+    render(<ExperienceTimeline />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Show details for Math & Science Tutor" }));
+    expect(screen.getByRole("button", { name: "Hide details for Math & Science Tutor" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Description coming soon.")).toBeVisible();
   });
 });
