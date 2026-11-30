@@ -154,7 +154,7 @@ export const projects: Project[] = [
       },
       {
         href: "https://drive.google.com/file/d/1BXJykaWDyp26tZULjs_QOB0tmNnINwVq/view",
-        label: "View case study",
+        label: "Challenge",
       },
     ],
     details: [
