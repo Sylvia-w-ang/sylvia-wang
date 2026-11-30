@@ -45,3 +45,6 @@
 - [x] Add the supplied Sustainable Luxury case PDF alongside its existing pitch slides and verify both resources.
 - [x] Add the APEX case study with its pitch slides, case PDF, Honorable Mention, and professionally structured findings.
 - [x] Verify the new case study's content, resources, navigation, tests, and desktop/mobile layouts.
+- [x] Add the Junior Design package, airframe presentation, and UTBIOME design notes to their matching case studies.
+- [x] Add the APEX Business Case Competition as a seventh event note with its keynote takeaways.
+- [ ] Fill in the APEX event's hosting organization once supplied.

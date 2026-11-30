@@ -20,7 +20,7 @@ export type EventNote = {
   date: string;
   title: string;
   event: string;
-  host: string;
+  host?: string;
   eventUrl?: string;
   cover?: NoteCover;
   topics: string[];
@@ -43,6 +43,49 @@ export const noteCategories = [
 export type NoteCategory = Exclude<(typeof noteCategories)[number], "All">;
 
 const noteEntries: EventNote[] = [
+  {
+    slug: "apex-business-case-competition",
+    date: "MAR 8,2026",
+    title: "APEX Business Case Competition",
+    event: "APEX Business Case Competition",
+    topics: ["Keynote takeaways", "Business strategy", "Market competition", "Energy choices"],
+    categories: ["Entrepreneurship", "Economics & Policy"],
+
+    sections: [
+      {
+        id: "keynote-takeaways",
+        title: "Keynote takeaways",
+        speaker: "Karan Kanwar",
+        blocks: [
+          {
+            type: "bullets",
+            items: [
+              "The more you give, the more you get.",
+              "Divide your time deliberately when working with multiple businesses.",
+              "A benefit of holding several businesses is that money can move between them more easily to support each one.",
+              "A saturated market signals high success, not low.",
+              "Do research before starting.",
+              "Always listen and take feedback.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "reflections",
+        title: "Reflections",
+        blocks: [
+          {
+            type: "bullets",
+            items: [
+              "A personal trade-off can create a win–win.",
+              "Politics are often short-term gain and long-term loss, not the other way around.",
+              "Natural gas is better than burning coal.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "wegrow-economics-conference",
     cover: noteCovers.wegrow,

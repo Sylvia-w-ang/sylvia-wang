@@ -41,15 +41,15 @@ describe("event notes", () => {
   });
 
   it("lists notes newest first", () => {
-    expect(eventNotes.map((note) => new Date(note.date).toISOString().slice(0, 10))).toEqual(["2026-11-25", "2026-11-22", "2026-11-20", "2026-11-07", "2026-10-31", "2026-10-17"]);
+    expect(eventNotes.map((note) => new Date(note.date).toISOString().slice(0, 10))).toEqual(["2026-11-25", "2026-11-22", "2026-11-20", "2026-11-07", "2026-10-31", "2026-10-17", "2026-03-08"]);
   });
 
   it.each([
     ["Research", ["reading-research-papers", "utek-networking", "biomedical-graduate-school"]],
     ["Academics", ["reading-research-papers", "utek-networking", "biomedical-graduate-school"]],
-    ["Economics & Policy", ["public-policy-issues-seminar", "wegrow-economics-conference"]],
+    ["Economics & Policy", ["public-policy-issues-seminar", "wegrow-economics-conference", "apex-business-case-competition"]],
     ["Engineering", ["reading-research-papers", "utek-networking", "biomedical-graduate-school", "changemaker-build-lab"]],
-    ["Entrepreneurship", ["utek-networking", "changemaker-build-lab", "wegrow-economics-conference"]],
+    ["Entrepreneurship", ["utek-networking", "changemaker-build-lab", "wegrow-economics-conference", "apex-business-case-competition"]],
     ["Networking", ["utek-networking", "biomedical-graduate-school"]],
     ["Careers", ["reading-research-papers", "utek-networking", "biomedical-graduate-school", "wegrow-economics-conference"]],
   ])("filters %s to the relevant events", (category, slugs) => {
@@ -83,6 +83,15 @@ describe("event notes", () => {
       "Women in Science and Engineering UofT x Up4 The Challenge",
       "Fraser Institute",
       "UofT Economics Club x Women in Economics",
+      undefined,
     ]);
+  });
+
+  it("records the APEX keynote speaker and its two sections", () => {
+    const note = getEventNote("apex-business-case-competition");
+    expect(note?.date).toBe("MAR 8,2026");
+    expect(note?.sections.map((section) => section.id)).toEqual(["keynote-takeaways", "reflections"]);
+    expect(note?.sections[0]?.speaker).toBe("Karan Kanwar");
+    expect(filterEventNotes("saturated market", "All").map((item) => item.slug)).toEqual(["apex-business-case-competition"]);
   });
 });

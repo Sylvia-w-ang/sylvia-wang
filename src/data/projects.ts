@@ -95,6 +95,12 @@ export const projects: Project[] = [
     tagline: "How does physiological signals correlate to stress and emotions?",
     sub: "ECG + GSR wearable",
     body: "",
+    links: [
+      {
+        href: "https://docs.google.com/document/d/1k8unnhyC76nzmSt_q5CSfLBiI4e5rJ8zh0YEOJSLlAo/edit?tab=t.0",
+        label: "View design notes",
+      },
+    ],
     details: [
       {
         heading: "",
@@ -115,6 +121,12 @@ export const projects: Project[] = [
     tagline: "Building rockets.",
     sub: "Non-structural composite aerobody",
     body: "",
+    links: [
+      {
+        href: "https://docs.google.com/presentation/d/1vA6hp3c1L3oKUh_TEYgUI7B4uQbPjxjuPC1V_NYXmNo/edit?slide=id.p#slide=id.p",
+        label: "View presentation",
+      },
+    ],
     details: [
       {
         heading: "",
@@ -139,6 +151,10 @@ export const projects: Project[] = [
       {
         href: "https://docs.google.com/presentation/d/1ZLId96ooJWw09JCEaGRMS_RWm5SoxXD8AsdU0A9U9b8/edit?slide=id.p#slide=id.p",
         label: "View presentation",
+      },
+      {
+        href: "https://drive.google.com/file/d/1BXJykaWDyp26tZULjs_QOB0tmNnINwVq/view",
+        label: "View case study",
       },
     ],
     details: [

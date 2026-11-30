@@ -50,9 +50,9 @@ function EventNotePage() {
             <span>{note.categories.join(" · ")}</span>
           </div>
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
-          <p className="mt-4 max-w-3xl font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
+          {note.host && <p className="mt-4 max-w-3xl font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
             <span className="text-foreground">{note.host}</span>
-          </p>
+          </p>}
           {note.summary && <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{note.summary}</p>}
           {note.eventUrl && <Button asChild variant="link" className="mt-5 h-auto p-0 font-mono text-xs text-neon"><a href={note.eventUrl} target="_blank" rel="noopener noreferrer">Event page<DirectionalArrow direction="external" /></a></Button>}
           {note.cover && <figure className="mt-10 overflow-hidden border-b-2 border-neon/50">
@@ -83,7 +83,7 @@ function EventNotePage() {
           ) : (
             <Link to="/notes" className="group py-6 md:pl-6 md:text-right">
               <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground md:justify-end">Back to the notebook <DirectionalArrow animate /></span>
-              <span className="mt-3 block font-semibold transition-colors group-hover:text-neon">Explore all six events</span>
+              <span className="mt-3 block font-semibold transition-colors group-hover:text-neon">Explore all seven events</span>
             </Link>
           )}
         </nav>
