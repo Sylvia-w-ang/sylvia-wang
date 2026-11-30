@@ -3,7 +3,7 @@ import type { NoteBlock, EventNote } from "@/data/notes";
 import { Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-function Block({ block }: { block: NoteBlock }) {
+export function NoteBlockContent({ block }: { block: NoteBlock }) {
   if (block.type === "image") {
     return (
       <figure className="max-w-3xl">
@@ -39,8 +39,8 @@ function Block({ block }: { block: NoteBlock }) {
   }
 
   return (
-    <div className="overflow-x-auto border-y border-border" tabIndex={0} role="region" aria-label="Historical uses of the Notwithstanding Clause">
-      <table className="w-full min-w-[900px] border-collapse text-left text-sm">
+    <div className="overflow-x-auto border-y border-border" tabIndex={0} role="region" aria-label={`Comparison: ${block.headers.join(", ")}`}>
+      <table className={`w-full border-collapse text-left text-sm ${block.headers.length > 3 ? "min-w-[900px]" : "min-w-[560px]"}`}>
         <thead className="bg-surface/80 font-mono text-xs uppercase tracking-wider text-lime">
           <tr>
             {block.headers.map((header) => (
@@ -84,7 +84,7 @@ export function NoteArticle({ note }: { note: EventNote }) {
             </div>
             <div className="space-y-7 md:ml-[64px]">
               {section.blocks.map((block, blockIndex) => (
-                <Block key={`${section.id}-${blockIndex}`} block={block} />
+                <NoteBlockContent key={`${section.id}-${blockIndex}`} block={block} />
               ))}
             </div>
           </section>

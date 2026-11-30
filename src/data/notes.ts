@@ -45,6 +45,7 @@ export type NoteCategory = Exclude<(typeof noteCategories)[number], "All">;
 const noteEntries: EventNote[] = [
   {
     slug: "apex-business-case-competition",
+    cover: noteCovers.apex,
     date: "MAR 8,2026",
     title: "APEX Business Case Competition",
     event: "APEX Business Case Competition",

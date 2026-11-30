@@ -5,6 +5,21 @@ import { projects } from "@/data/projects";
 
 afterEach(cleanup);
 
+describe("Biomedical design notebook", () => {
+  it("includes all three source tabs and eleven source images directly in the project", () => {
+    const notebook = projects.find((project) => project.slug === "biomedical-wearable")?.notebook;
+    expect(notebook?.map((section) => section.id)).toEqual([
+      "prototype-brief", "imu-placement", "wearable-references", "preliminary-designs",
+      "dimensions-fit", "design-criteria-comparison", "ecg-gsr-literature",
+    ]);
+    const images = notebook?.flatMap((section) => section.blocks.filter((block) => block.type === "image")) ?? [];
+    expect(images).toHaveLength(11);
+    expect(new Set(images.map((block) => block.src)).size).toBe(11);
+    const dimensions = notebook?.find((section) => section.id === "dimensions-fit")?.blocks.find((block) => block.type === "table");
+    expect(dimensions?.rows).toContainEqual(["Finger clip", "Length: 50, 60, 70", "Keeps the electrode centred across different finger sizes."]);
+  });
+});
+
 describe("Project paragraph navigation", () => {
   it("browses PoomBot sections in both directions without passing the endpoints", () => {
     const sections = projects.find((project) => project.slug === "poombot")?.details;

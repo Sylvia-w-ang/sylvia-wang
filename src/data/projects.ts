@@ -1,3 +1,6 @@
+import { biomedicalDesignNotes } from "@/data/biomedical-design-notes";
+import type { NoteSection } from "@/data/notes";
+
 export type Project = {
   slug: string;
   tag?: string;
@@ -9,6 +12,7 @@ export type Project = {
   stack: string[];
   links?: { href: string; label: string }[];
   details?: { heading: string; body: string; points?: string[] }[];
+  notebook?: NoteSection[];
 };
 
 export const projects: Project[] = [
@@ -90,6 +94,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biomedical-wearable",
+    notebook: biomedicalDesignNotes,
     tag: "Design Team Member · September 2026 — Now",
     title: "Biomedical Engineering Design Team",
     tagline: "How does physiological signals correlate to stress and emotions?",

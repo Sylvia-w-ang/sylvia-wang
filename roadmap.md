@@ -48,3 +48,5 @@
 - [x] Add the Junior Design package, airframe presentation, and UTBIOME design notes to their matching case studies.
 - [x] Add the APEX Business Case Competition as a seventh event note with its keynote takeaways.
 - [ ] Fill in the APEX event's hosting organization once supplied.
+- [x] Add the supplied APEX photo to the Notes overview and event page.
+- [x] Publish the biomedical document's notes, tables, and images directly on its case study page and verify mobile/desktop.

@@ -183,6 +183,7 @@
 .note-cover-research { object-position: center 25%; }
 .note-cover-utek { object-position: center 65%; }
 .note-cover-fraser { object-position: center 60%; }
+.note-cover-apex { object-fit: contain; background: var(--surface); }
 .athletics-collage { position: relative; isolation: isolate; aspect-ratio: 1 / 2; width: 100%; max-width: 400px; margin-inline: auto; }
 .athletics-collage-frame { position: absolute; display: block; width: 42%; padding: 4px; background: var(--foreground); box-shadow: var(--collage-shadow); touch-action: none; cursor: grab; }
 .athletics-collage-frame[data-dragging="true"] { z-index: 5; cursor: grabbing; }

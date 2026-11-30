@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal, ContactSection } from "@/components/site";
 import { projects } from "@/data/projects";
 import { ProjectParagraphs } from "@/components/project-paragraphs";
+import { ProjectNotebook } from "@/components/project-notebook";
 
 export const Route = createFileRoute("/projects_/$slug")({
   loader: ({ params }) => {
@@ -98,6 +99,7 @@ function ProjectDetailPage() {
             </section>}
           </aside>
         </div>
+        {project.notebook && <ProjectNotebook key={project.slug} sections={project.notebook} />}
         <div className="mt-12 border-t border-border pt-6"><ProjectNavigation slug={project.slug} /></div>
       </div>
       <ContactSection />

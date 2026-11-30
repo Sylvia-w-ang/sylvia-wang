@@ -87,10 +87,13 @@ describe("event notes", () => {
     ]);
   });
 
-  it("records the APEX keynote speaker and its two sections", () => {
+  it("records the edited APEX keynote and supplied event cover", () => {
     const note = getEventNote("apex-business-case-competition");
     expect(note?.date).toBe("MAR 8,2026");
-    expect(note?.sections.map((section) => section.id)).toEqual(["keynote-takeaways", "reflections"]);
+    expect(note?.sections.map((section) => section.id)).toEqual(["keynote-takeaways"]);
+    expect(note?.cover?.src).toBeTruthy();
+    expect(note?.cover?.width).toBe(402);
+    expect(note?.cover?.height).toBe(544);
     expect(note?.sections[0]?.speaker).toBe("Karan Kanwar");
     expect(filterEventNotes("saturated market", "All").map((item) => item.slug)).toEqual(["apex-business-case-competition"]);
   });
