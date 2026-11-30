@@ -150,11 +150,11 @@ export const projects: Project[] = [
     links: [
       {
         href: "https://docs.google.com/presentation/d/1ZLId96ooJWw09JCEaGRMS_RWm5SoxXD8AsdU0A9U9b8/edit?slide=id.p#slide=id.p",
-        label: "View presentation",
+        label: "Presentation",
       },
       {
         href: "https://drive.google.com/file/d/1BXJykaWDyp26tZULjs_QOB0tmNnINwVq/view",
-        label: "Challenge",
+        label: "Problem Statement",
       },
     ],
     details: [
