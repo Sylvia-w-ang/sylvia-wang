@@ -263,7 +263,7 @@ export const projects: Project[] = [
       },
       {
         href: "https://www.rsm.nl/fileadmin/CDC/SDG_12_Andradas_Case_formatted_final_corrected3.pdf",
-        label: "View case study",
+        label: "Case",
       },
     ],
     details: [
