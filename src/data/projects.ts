@@ -218,7 +218,7 @@ export const projects: Project[] = [
       },
       {
         href: "https://www.thiswaytocpa.com/collectedmedia/files/473-sustainability-accounting-competition.pdf",
-        label: "View case study",
+        label: "Case",
       },
     ],
     details: [
