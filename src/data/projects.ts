@@ -111,9 +111,9 @@ export const projects: Project[] = [
         heading: "",
         body: "",
         points: [
-          "Recruited to design a wearable sensing garment integrating ECG and GSR sensors to analyze correlations between physiological signals, stress, and emotion.",
-          "Optimizing sensor integration, electrode placement, and IMU positioning to balance signal quality and user comfort.",
-          "Conducted literature review and co-authoring 'How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?'",
+          "Recruited to design a wearable sensing garment integrating ECG (electrocardiogram) and GSR (galvanic skin response) sensors to analyze correlations between physiological signals, stress, and emotion.",
+          "Optimizing sensor integration, electrode placement, and IMU (inertial measurement unit) positioning to balance signal quality and user comfort.",
+          "Conducted literature review and co-authoring “How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?\"",
         ],
       },
     ],
