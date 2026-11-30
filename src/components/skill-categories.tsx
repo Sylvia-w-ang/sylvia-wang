@@ -1,7 +1,4 @@
-import { DirectionalArrow } from "@/components/ui/directional-arrow";
-import { useState } from "react";
 import { Code2, PenTool, Cpu, Wrench } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { skillGroups } from "@/data/skills";
 
 const treatments = [
@@ -12,30 +9,19 @@ const treatments = [
 ] as const;
 
 export function SkillCategories() {
-  const [open, setOpen] = useState<Set<string>>(new Set(["Programming & Software"]));
   return (
     <div className="border-t border-border">
       {skillGroups.map((group, index) => {
         const treatment = treatments[index];
         if (!treatment) return null;
         const Icon = treatment.icon;
-        const isOpen = open.has(group.name);
-        const panelId = `skill-group-${index}`;
         return (
-          <div key={group.name} className="border-b border-border">
-            <h3>
-              <Button variant="disclosure" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(current => {
-                const next = new Set(current);
-                if (next.has(group.name)) next.delete(group.name); else next.add(group.name);
-                return next;
-              })} className="grid grid-cols-[24px_minmax(0,1fr)_auto_20px] gap-4 md:gap-6">
-                <Icon aria-hidden="true" className={`size-6 ${treatment.accent}`} />
-                <span className="min-w-0 text-xl font-semibold leading-snug md:text-2xl">{group.name}</span>
-                <span className="font-mono text-xs text-muted-foreground" aria-label={`${group.items.length} skills`}>{String(group.items.length).padStart(2, "0")}</span>
-                <DirectionalArrow expanded={isOpen} className="text-neon" />
-              </Button>
+          <div key={group.name} className="grid grid-cols-[minmax(0,140px)_minmax(0,1fr)] items-start gap-4 border-b border-border py-6 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-8 md:py-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
+            <h3 className="flex min-w-0 items-start gap-2 md:gap-4">
+              <Icon aria-hidden="true" className={`mt-0.5 size-4 shrink-0 md:size-6 ${treatment.accent}`} />
+              <span className="min-w-0 break-words text-sm font-semibold leading-snug sm:text-lg md:text-xl">{group.name}</span>
             </h3>
-            <div id={panelId} role="region" aria-label={`${group.name} skills`} hidden={!isOpen} className="pb-8 pl-10 md:pl-12 md:pb-10">
+            <div role="region" aria-label={`${group.name} skills`} className="min-w-0">
               <ul className="flex flex-wrap gap-2">
                 {group.items.map(skill => (
                   <li key={skill} className="topic-tag max-w-full [overflow-wrap:anywhere]">

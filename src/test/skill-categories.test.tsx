@@ -1,16 +1,15 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SkillCategories } from "@/components/skill-categories";
 import { skillGroups } from "@/data/skills";
 
-describe("Skill category controls", () => {
-  it.each(skillGroups)("toggles $name without closing another group", group => {
+describe("Always-visible skill categories", () => {
+  it.each(skillGroups)("shows every $name skill without interaction", group => {
     render(<SkillCategories />);
-    const trigger = screen.getByRole("button", { name: new RegExp(`^${group.name}`) });
-    const wasOpen = trigger.getAttribute("aria-expanded") === "true";
-    fireEvent.click(trigger);
-    expect(trigger).toHaveAttribute("aria-expanded", String(!wasOpen));
-    fireEvent.click(trigger);
-    expect(trigger).toHaveAttribute("aria-expanded", String(wasOpen));
+    const region = screen.getByRole("region", { name: `${group.name} skills` });
+    expect(region).toBeVisible();
+    expect(within(region).getAllByRole("listitem")).toHaveLength(group.items.length);
+    for (const skill of group.items) expect(within(region).getByText(skill)).toBeVisible();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

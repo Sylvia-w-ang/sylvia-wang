@@ -4,6 +4,28 @@ import { AwardCategories } from "@/components/award-categories";
 import { awardCategories } from "@/data/awards";
 
 describe("Award category navigation", () => {
+  it.each(awardCategories)("opens $id on hover without a click and stays open over its awards", category => {
+    render(<AwardCategories />);
+    const trigger = screen.getByRole("button", { name: category.title });
+    const row = trigger.closest("h3")?.parentElement;
+    if (!row) throw new Error("Award row is missing");
+    fireEvent.pointerEnter(row, { pointerType: "mouse" });
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    const region = screen.getByRole("region", { name: `${category.title} awards` });
+    fireEvent.pointerEnter(region, { pointerType: "mouse" });
+    expect(region).toBeVisible();
+    fireEvent.pointerLeave(row, { pointerType: "mouse" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("opens awards for keyboard focus without a click", () => {
+    render(<AwardCategories />);
+    const trigger = screen.getByRole("button", { name: "Academic" });
+    fireEvent.focus(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    fireEvent.blur(trigger, { relatedTarget: document.body });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
   it.each(awardCategories)("opens and closes the $id award list", category => {
     render(<AwardCategories />);
     const trigger = screen.getByRole("button", { name: category.title });

@@ -7,6 +7,8 @@ import { AthleticsCollage } from "@/components/athletics-collage";
 
 export function AwardCategories() {
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
+  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+  const [focusedCategory, setFocusedCategory] = useState<string | null>(null);
   const toggle = (id: string) => setOpenCategories(current => {
     const next = new Set(current);
     if (next.has(id)) next.delete(id); else next.add(id);
@@ -16,13 +18,17 @@ export function AwardCategories() {
   return (
     <div className="border-t border-border">
       {awardCategories.map(category => {
-        const isOpen = openCategories.has(category.id);
+        const isOpen = openCategories.has(category.id) || hoveredCategory === category.id || focusedCategory === category.id;
         const panelId = `awards-${category.id}`;
         const video = category.groups.find(group => group.video)?.video;
         return (
-          <div key={category.id} className="border-b border-border">
+          <div key={category.id} className="border-b border-border"
+            onPointerEnter={(event) => { if (event.pointerType !== "touch") setHoveredCategory(category.id); }}
+            onPointerLeave={() => setHoveredCategory(null)}
+            onFocus={() => setFocusedCategory(category.id)}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusedCategory(null); }}>
             <h3>
-              <Button variant="disclosure" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(category.id)} className="justify-between gap-6">
+              <Button variant="disclosure" aria-expanded={isOpen} aria-controls={panelId} onClick={() => { setFocusedCategory(null); toggle(category.id); }} className="justify-between gap-6">
                 <span className="min-w-0 text-xl font-semibold leading-snug md:text-2xl">{category.title}</span>
                 <DirectionalArrow expanded={isOpen} className="text-neon" />
               </Button>
