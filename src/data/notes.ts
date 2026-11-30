@@ -48,13 +48,13 @@ const noteEntries: EventNote[] = [
     date: "MAR 8,2026",
     title: "APEX Business Case Competition",
     event: "APEX Business Case Competition",
-    topics: ["Keynote takeaways", "Business strategy", "Market competition", "Energy choices"],
+    topics: ["Entrepreneurship", "Business strategy"],
     categories: ["Entrepreneurship", "Economics & Policy"],
 
     sections: [
       {
         id: "keynote-takeaways",
-        title: "Keynote takeaways",
+        title: "Keynote",
         speaker: "Karan Kanwar",
         blocks: [
           {
@@ -66,26 +66,15 @@ const noteEntries: EventNote[] = [
               "A saturated market signals high success, not low.",
               "Do research before starting.",
               "Always listen and take feedback.",
-            ],
-          },
-        ],
-      },
-      {
-        id: "reflections",
-        title: "Reflections",
-        blocks: [
-          {
-            type: "bullets",
-            items: [
               "A personal trade-off can create a win–win.",
               "Politics are often short-term gain and long-term loss, not the other way around.",
               "Natural gas is better than burning coal.",
+              
             ],
           },
         ],
       },
-    ],
-  },
+
   {
     slug: "wegrow-economics-conference",
     cover: noteCovers.wegrow,
