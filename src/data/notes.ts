@@ -69,11 +69,12 @@ const noteEntries: EventNote[] = [
               "A personal trade-off can create a win–win.",
               "Politics are often short-term gain and long-term loss, not the other way around.",
               "Natural gas is better than burning coal.",
-              
             ],
           },
         ],
       },
+    ],
+  },
 
   {
     slug: "wegrow-economics-conference",
