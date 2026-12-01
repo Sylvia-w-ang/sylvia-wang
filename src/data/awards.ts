@@ -4,83 +4,176 @@ import taekwondoPhoto from "@/assets/taekwondo-high-kick.jpg.asset.json";
 import tchoukballPhoto from "@/assets/tchoukball-match.jpg.asset.json";
 
 export type Award = { title: string; description?: string };
-export type AwardGroup = { heading?: string; summary?: string; awards: Award[]; video?: { src: string; poster: string; caption: string } };
-export type AwardCategory = { id: string; title: string; groups: AwardGroup[]; photos?: { src: string; alt: string; width: number; height: number }[] };
+export type AwardGroup = {
+  heading?: string;
+  summary?: string;
+  awards: Award[];
+  video?: { src: string; poster: string; caption: string };
+};
+export type AwardCategory = {
+  id: string;
+  title: string;
+  groups: AwardGroup[];
+  photos?: { src: string; alt: string; width: number; height: number }[];
+};
 
 export const awardCategories: AwardCategory[] = [
   {
-    id: "academic", title: "Academic", groups: [{ awards: [
-      { title: "AP Scholar with Distinction" },
-      { title: "Top Business Student", description: "Awarded to the highest-performing graduating business student (1/~350)." },
-      { title: "Academic Achievement Awards", description: "Pre-calculus 12; Computer Programming 11; Science 10" },
-      { title: "Gold Cord Recipient" },
-    ] }],
-  },
-  {
-    id: "arts", title: "Arts", groups: [
-      { heading: "Visual Arts", awards: [
-        { title: "1st Place │ Graphic Design @ 2023 Fuhsing Art Exhibition" },
-        { title: "Honorable Mention │ Comic Art @ 2023 Fuhsing Art Exhibition" },
-        { title: "3rd Place │ Graphic Design @ 2022 Taipei City Student Art Competition", description: "Qualified to represent Taipei Fuhsing Private School" },
-        { title: "3rd Place │ Graphic Design @ 2022 Fuhsing Art Exhibition" },
-        { title: "Honorable Mention │ Comic Art @ 2022 Fuhsing Art Exhibition" },
-      ] },
-      { heading: "Performing Arts", awards: [
-        { title: "2nd Place │ Piano Age 15 @ 2024 Canadian Music Festival" },
-        { title: "2nd Place │ Piano Level 10 Contemporary Class @ 2023 Richmond Music Festival" },
-      ] },
+    id: "academic",
+    title: "Academic",
+    groups: [
+      {
+        awards: [
+          { title: "AP Scholar with Distinction" },
+          {
+            title: "Top Business Student",
+            description: "Awarded to the highest-performing graduating business student (1/~350).",
+          },
+          { title: "Academic Achievement Awards", description: "Pre-calculus 12; Computer Programming 11; Science 10" },
+          { title: "Gold Cord Recipient" },
+        ],
+      },
     ],
   },
   {
-    id: "athletics", title: "Athletics", photos: [
-      { src: taekwondoPhoto.url, alt: "Sylvia Wang performing a high kick in Taekwondo competition", width: 756, height: 1439 },
-      { src: tchoukballPhoto.url, alt: "Sylvia Wang jumping to throw during a Tchoukball match", width: 464, height: 960 },
-    ], groups: [
-      { heading: "Taekwondo (High-Performance Poomsae)", video: { src: poomsaeVideo.url, poster: poomsaePoster.url, caption: "" }, summary: "National Bronze Medalist; 5× Provincial Champion; 2× Provincial Team; 9× Provincial Medalist", awards: [
-        { title: "3rd Place │ U30 Team @ 2026 Canadian National Championships" },
-        { title: "1st Place │ U30 Pair @ 2026 BC Team Trials" },
-        { title: "2nd Place │ U30 Individual @ 2026 BC Team Trials" },
-        { title: "1st Place │ Junior Individual @ 2025 BC Championships" },
-        { title: "1st Place │ Junior Pair @ 2025 BC Championships" },
-        { title: "1st Place │ Junior Individual @ 2025 BC Team Trials" },
-        { title: "1st Place │ Junior Pair @ 2024 BC Korean Consul Cup" },
-        { title: "3rd Place │ Junior Individual @ 2024 BC Korean Consul Cup" },
-        { title: "3rd Place │ Junior Individual @ 2024 BC Open" },
-        { title: "3rd Place │ Junior Pair @ 2024 BC Open" },
-        { title: "Top 8 Finalist │ Junior Pair @ 2024 Canada Open" },
-      ] },
-      { heading: "Tchoukball", awards: [
-        { title: "10× 1st Place & 3× MVP @ Taipei City Championships" },
-        { title: "1× 5th Place & 3× Qualifier @ Taiwan National Championships" },
-      ] },
-      { heading: "Basketball", awards: [
-        { title: 'Senior Girls “Heart of a Lion” Award (Burnaby Mountain Secondary School)', description: "Selected by the coach to recognize an athlete’s special contribution to the team through leadership, sportsmanship, dedication, and hard work." },
-      ] },
+    id: "arts",
+    title: "Arts",
+    groups: [
+      {
+        heading: "Visual Arts",
+        awards: [
+          { title: "1st Place │ Graphic Design @ 2023 Fuhsing Art Exhibition" },
+          { title: "Honorable Mention │ Comic Art @ 2023 Fuhsing Art Exhibition" },
+          {
+            title: "3rd Place │ Graphic Design @ 2022 Taipei City Student Art Competition",
+            description: "Qualified to represent Taipei Fuhsing Private School",
+          },
+          { title: "3rd Place │ Graphic Design @ 2022 Fuhsing Art Exhibition" },
+          { title: "Honorable Mention │ Comic Art @ 2022 Fuhsing Art Exhibition" },
+        ],
+      },
+      {
+        heading: "Performing Arts",
+        awards: [
+          { title: "2nd Place │ Piano Age 15 @ 2024 Canadian Music Festival" },
+          { title: "2nd Place │ Piano Level 10 Contemporary Class @ 2023 Richmond Music Festival" },
+        ],
+      },
     ],
   },
   {
-    id: "competitions", title: "Case / Design / Entrepreneurship Competitions", groups: [{ awards: [
-      { title: "Top 8 Finalist │ 2026 UTEK (University of Toronto Engineering Kompetitions) Junior Design Division" },
-      { title: "1st Place │ 2026 WCA Dental Entrepreneurship Competition" },
-      { title: "Acer Medical Corporate Special Award │ 2026 WCA Dental Entrepreneurship Competition" },
-      { title: "Honorable Mention │ 2026 APEX Business Case Competition" },
-      { title: "3rd Place │ 2026 YELL Venture Challenge" },
-    ] }],
+    id: "athletics",
+    title: "Athletics",
+    photos: [
+      {
+        src: taekwondoPhoto.url,
+        alt: "Sylvia Wang performing a high kick in Taekwondo competition",
+        width: 756,
+        height: 1439,
+      },
+      {
+        src: tchoukballPhoto.url,
+        alt: "Sylvia Wang jumping to throw during a Tchoukball match",
+        width: 464,
+        height: 960,
+      },
+    ],
+    groups: [
+      {
+        heading: "Taekwondo (High-Performance Poomsae)",
+        video: { src: poomsaeVideo.url, poster: poomsaePoster.url, caption: "" },
+        summary: "National Bronze Medalist; 5× Provincial Champion; 2× Provincial Team; 9× Provincial Medalist",
+        awards: [
+          { title: "3rd Place │ U30 Team @ 2026 Canadian National Championships" },
+          { title: "1st Place │ U30 Pair @ 2026 BC Team Trials" },
+          { title: "2nd Place │ U30 Individual @ 2026 BC Team Trials" },
+          { title: "1st Place │ Junior Individual @ 2025 BC Championships" },
+          { title: "1st Place │ Junior Pair @ 2025 BC Championships" },
+          { title: "1st Place │ Junior Individual @ 2025 BC Team Trials" },
+          { title: "1st Place │ Junior Pair @ 2024 BC Korean Consul Cup" },
+          { title: "3rd Place │ Junior Individual @ 2024 BC Korean Consul Cup" },
+          { title: "3rd Place │ Junior Individual @ 2024 BC Open" },
+          { title: "3rd Place │ Junior Pair @ 2024 BC Open" },
+          { title: "Top 8 Finalist │ Junior Pair @ 2024 Canada Open" },
+        ],
+      },
+      {
+        heading: "Tchoukball",
+        awards: [
+          { title: "10× 1st Place & 3× MVP @ Taipei City Championships" },
+          { title: "1× 5th Place & 3× Qualifier @ Taiwan National Championships" },
+        ],
+      },
+      {
+        heading: "Speed Stacking",
+        summary: "National Bronze Medalist; 5× Provincial Champion; 2× Provincial Team; 9× Provincial Medalist",
+        awards: [
+          { title: "2nd Place │ 3-3-3 Individual @ Asian Open Sport Stacking Championships" },
+          { title: "2nd Place │ 3-6-3 Individual @ Asian Open Sport Stacking Championships" },
+          { title: "2nd Place │ Cycle Individual @ Asian Open Sport Stacking Championships" },
+          { title: "2nd Place │ All-Around Individual @ Asian Open Sport Stacking Championships" },
+          { title: "5th Place │ 3-3-3 Individual @ Taiwan National Sport Stacking Championships" },
+          { title: "3rd Place │ 3-6-3 Individual @ Taiwan National Sport Stacking Championships" },
+          { title: "6th Place │ Cycle Individual @ Taiwan National Sport Stacking Championships" },
+          { title: "5th Place │ All-Around Individual @ Taiwan National Sport Stacking Championships" },
+        ],
+      },
+
+      {
+        heading: "Basketball",
+        awards: [
+          {
+            title: "Senior Girls “Heart of a Lion” Award (Burnaby Mountain Secondary School)",
+            description:
+              "Selected by the coach to recognize an athlete’s special contribution to the team through leadership, sportsmanship, dedication, and hard work.",
+          },
+        ],
+      },
+    ],
   },
   {
-    id: "stem", title: "STEM", groups: [{ awards: [
-      { title: "Aspirations in Computing Canadian High School Award" },
-      { title: "Top 1% Scorer @ Bebras International Challenge on Informatics and Computational Thinking" },
-      { title: "Distinction @ 2025 Fermat Contest" },
-      { title: "3rd Place in School @ 2024 AMC 12 (American Mathematics Competitions)" },
-      { title: "Honors @ 2024 COMC (Canadian Open Mathematics Challenge)" },
-    ] }],
+    id: "competitions",
+    title: "Case / Design / Entrepreneurship Competitions",
+    groups: [
+      {
+        awards: [
+          {
+            title: "Top 8 Finalist │ 2026 UTEK (University of Toronto Engineering Kompetitions) Junior Design Division",
+          },
+          { title: "1st Place │ 2026 WCA Dental Entrepreneurship Competition" },
+          { title: "Acer Medical Corporate Special Award │ 2026 WCA Dental Entrepreneurship Competition" },
+          { title: "Honorable Mention │ 2026 APEX Business Case Competition" },
+          { title: "3rd Place │ 2026 YELL Venture Challenge" },
+        ],
+      },
+    ],
   },
   {
-    id: "scholarships", title: "Scholarships", groups: [{ awards: [
-      { title: "$20k McGill University Excellence Entrance Scholarship" },
-      { title: "Burnaby Teachers’ Association Scholarship" },
-      { title: "University of Toronto Engineering Dean’s Merit Award" },
-    ] }],
+    id: "stem",
+    title: "STEM",
+    groups: [
+      {
+        awards: [
+          { title: "Aspirations in Computing Canadian High School Award" },
+          { title: "Top 1% Scorer @ Bebras International Challenge on Informatics and Computational Thinking" },
+          { title: "Distinction @ 2025 Fermat Contest" },
+          { title: "3rd Place in School @ 2024 AMC 12 (American Mathematics Competitions)" },
+          { title: "Honors @ 2024 COMC (Canadian Open Mathematics Challenge)" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "scholarships",
+    title: "Scholarships",
+    groups: [
+      {
+        awards: [
+          { title: "$20k McGill University Excellence Entrance Scholarship" },
+          { title: "Burnaby Teachers’ Association Scholarship" },
+          { title: "University of Toronto Engineering Dean’s Merit Award" },
+        ],
+      },
+    ],
   },
 ];
