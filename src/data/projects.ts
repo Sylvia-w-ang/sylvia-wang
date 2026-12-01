@@ -27,7 +27,7 @@ export const projects: Project[] = [
   {
     slug: "poombot",
     media: [{ type: "video", src: poombotVideo.url, poster: poombotPoster.url, alt: "PoomBot skeletal landmark motion analysis demonstration", caption: "Skeletal tracking and movement analysis prototype.", width: 1050, height: 1878 }],
-    tag: "Founder & Chief Executive Officer · May 2025 — Now",
+    tag: "",
     title: "PoomBot",
     tagline: "Building the Khan Academy for form martial arts.",
     sub: "Martial arts sports technology",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
   },
   {
     slug: "handy",
-    tag: "Chief Technology Officer · September 2025 — January 2026",
+    tag: "",
     title: "HandY",
     tagline: "Helping more people drink water independently.",
     sub: "Ｗater bottle for Essential Tremors",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     slug: "dentstein",
     media: [{ type: "image", src: dentsteinPhoto.url, alt: "DENTSTEIN team receiving the Grand Unicorn and Acer Medical awards at the 2026 WCA competition", caption: "2026 WCA competition · Grand Unicorn Award and Acer Medical Corporate Special Award.", width: 2000, height: 1333 }],
     bilingualNotebook: dentsteinNotebook,
-    tag: "Chief Product Officer · August 2026",
+    tag: "",
     title: "DENTSTEIN",
     tagline: "Solving dentists' biggest day-to-day pain.",
     sub: "Dental ergonomics technology",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
   {
     slug: "biomedical-wearable",
     notebook: biomedicalDesignNotes,
-    tag: "Design Team Member · September 2026 — Now",
+    tag: "",
     title: "Biomedical Engineering Design Team",
     tagline: "How does physiological signals correlate to stress and emotions?",
     sub: "ECG + GSR wearable",
@@ -132,7 +132,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aerospace-aerobody",
-    tag: "Design Team Member · September 2026 — Now",
+    tag: "",
     title: "Aerospace Design Team",
     tagline: "Building rockets.",
     sub: "Non-structural composite aerobody",
@@ -158,7 +158,7 @@ export const projects: Project[] = [
   {
     slug: "utek-bridge",
     media: [{ type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "Movable bridge prototype with syringe-driven hydraulic actuation.", width: 1800, height: 1350 }],
-    tag: "Competitor · November 2026",
+    tag: "",
     title: "University of Toronto Engineering Kompetitions",
     tagline: "Built a movable bridge.",
     body: "A hydraulically actuated movable bridge prototype balancing deck transport, vessel clearance, and repeatable operation.",
@@ -189,7 +189,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aerospace-investment",
-    tag: "Researcher & Analyst · June 2025",
+    tag: "",
     title: "Aerospace Stock Analysis & Comparison",
     tagline: "How did Covid-19 impact the airline industry?",
     body: "The impact of Covid-19 Pandemic on EVA Air vs. China Airlines.",
@@ -222,7 +222,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sustainable-luxury",
-    tag: "Consultant · April 2025",
+    tag: "",
     title: "Sustainable Luxury",
     tagline: "Making a luxury hotel more green.",
     body: "Making a luxury hotel more green.",
@@ -259,7 +259,7 @@ export const projects: Project[] = [
   },
   {
     slug: "coffee-andradas",
-    tag: "Consultant · March 2026",
+    tag: "",
     title: "The Coffee of Andradas",
     tagline: "From commercial coffee sales to premium specialty markets.",
     sub: "Community branding project",
@@ -307,7 +307,7 @@ export const projects: Project[] = [
     title: "CPR4All",
     tagline: "Saving lives.",
     sub: "Modular CPR Manikin Attachments",
-    tag: "Team Member · November 2026",
+    tag: "",
     body: "Modular CPR training attachments that simulate diverse people.",
     stack: [
       "FemTech",
