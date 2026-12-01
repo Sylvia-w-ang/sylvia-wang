@@ -1,6 +1,11 @@
 import { biomedicalDesignNotes } from "@/data/biomedical-design-notes";
 import { dentsteinNotebook, type BilingualNotebook } from "@/data/dentstein-notes";
 import type { NoteSection } from "@/data/notes";
+import type { ProjectMediaItem } from "@/components/project-media";
+import bridgePhoto from "@/assets/utek-bridge-prototype.jpg.asset.json";
+import dentsteinPhoto from "@/assets/dentstein-award.jpg.asset.json";
+import poombotVideo from "@/assets/poombot-motion.mp4.asset.json";
+import poombotPoster from "@/assets/poombot-poster.jpg.asset.json";
 
 export type Project = {
   slug: string;
@@ -15,11 +20,13 @@ export type Project = {
   details?: { heading: string; body: string; points?: string[] }[];
   notebook?: NoteSection[];
   bilingualNotebook?: BilingualNotebook;
+  media?: ProjectMediaItem[];
 };
 
 export const projects: Project[] = [
   {
     slug: "poombot",
+    media: [{ type: "video", src: poombotVideo.url, poster: poombotPoster.url, alt: "PoomBot skeletal landmark motion analysis demonstration", caption: "Skeletal tracking and movement analysis prototype.", width: 1050, height: 1878 }],
     tag: "Founder & Chief Executive Officer · May 2025 — Now",
     title: "PoomBot",
     tagline: "Building the Khan Academy for form martial arts.",
@@ -75,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dentstein",
+    media: [{ type: "image", src: dentsteinPhoto.url, alt: "DENTSTEIN team receiving the Grand Unicorn and Acer Medical awards at the 2026 WCA competition", caption: "2026 WCA competition · Grand Unicorn Award and Acer Medical Corporate Special Award.", width: 2000, height: 1333 }],
     bilingualNotebook: dentsteinNotebook,
     tag: "Chief Product Officer · August 2026",
     title: "DENTSTEIN",
@@ -149,6 +157,7 @@ export const projects: Project[] = [
   },
   {
     slug: "utek-bridge",
+    media: [{ type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "Movable bridge prototype with syringe-driven hydraulic actuation.", width: 1800, height: 1350 }],
     tag: "Competitor · November 2026",
     title: "University of Toronto Engineering Kompetitions",
     tagline: "Built a movable bridge.",

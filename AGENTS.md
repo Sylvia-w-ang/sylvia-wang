@@ -34,3 +34,4 @@
 - Use DirectionalArrow for site arrows (right for internal links, diagonal for external links, rotated down for expanded rows), plus shared Button/disclosure variants; one source keeps sizing, strokes, focus, and states consistent.
 - Store project notebooks as optional structured sections and reuse the note block renderer and section navigator; this preserves full source tables and hosted images without replacing concise case study summaries.
 - Keep bilingual notebook sections paired by stable IDs with local language state; switching language preserves section selection and never changes unrelated project summaries.
+- Keep case-study photos and demonstration clips in optional project media data, rendered without cropping in a shared detail-page gallery; use hosted pointers and browser-compatible video so original evidence remains inspectable.

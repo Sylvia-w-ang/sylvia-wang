@@ -7,6 +7,7 @@ import { projects } from "@/data/projects";
 import { ProjectParagraphs } from "@/components/project-paragraphs";
 import { ProjectNotebook } from "@/components/project-notebook";
 import { BilingualProjectNotebook } from "@/components/bilingual-project-notebook";
+import { ProjectMedia } from "@/components/project-media";
 
 export const Route = createFileRoute("/projects_/$slug")({
   loader: ({ params }) => {
@@ -100,6 +101,7 @@ function ProjectDetailPage() {
             </section>}
           </aside>
         </div>
+        {project.media && <ProjectMedia key={project.slug} items={project.media} />}
         {project.notebook && <ProjectNotebook key={project.slug} sections={project.notebook} />}
         {project.bilingualNotebook && <BilingualProjectNotebook key={project.slug} notebook={project.bilingualNotebook} />}
         <div className="mt-12 border-t border-border pt-6"><ProjectNavigation slug={project.slug} /></div>
