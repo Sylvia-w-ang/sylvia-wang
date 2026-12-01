@@ -12,10 +12,16 @@ function groupBlocks(blocks: NoteBlock[]) {
   return groups;
 }
 
-export function ProjectNotebook({ sections }: { sections: NoteSection[] }) {
+export function ProjectNotebook({ sections, title = "Design notebook", intro, controls }: { sections: NoteSection[]; title?: string; intro?: string; controls?: React.ReactNode }) {
   return (
     <section aria-labelledby="design-notebook-title" className="mt-16 border-t border-border pt-10 md:mt-20 md:pt-14">
-      <h2 id="design-notebook-title" className="mb-10 text-3xl font-semibold">Design notebook</h2>
+      <div className="mb-10 flex flex-wrap items-start justify-between gap-6">
+        <div className="min-w-0 flex-1 basis-64">
+          <h2 id="design-notebook-title" className="text-3xl font-semibold">{title}</h2>
+          {intro && <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">{intro}</p>}
+        </div>
+        {controls}
+      </div>
       <div className="grid gap-10 md:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
         <NoteSectionNav sections={sections} />
         <article className="min-w-0 space-y-14 md:space-y-20">

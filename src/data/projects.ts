@@ -1,4 +1,5 @@
 import { biomedicalDesignNotes } from "@/data/biomedical-design-notes";
+import { dentsteinNotebook, type BilingualNotebook } from "@/data/dentstein-notes";
 import type { NoteSection } from "@/data/notes";
 
 export type Project = {
@@ -13,6 +14,7 @@ export type Project = {
   links?: { href: string; label: string }[];
   details?: { heading: string; body: string; points?: string[] }[];
   notebook?: NoteSection[];
+  bilingualNotebook?: BilingualNotebook;
 };
 
 export const projects: Project[] = [
@@ -73,6 +75,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dentstein",
+    bilingualNotebook: dentsteinNotebook,
     tag: "Chief Product Officer · August 2026",
     title: "DENTSTEIN",
     tagline: "Solving dentists' biggest day-to-day pain.",

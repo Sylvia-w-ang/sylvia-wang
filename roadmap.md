@@ -51,3 +51,4 @@
 - [x] Add the supplied APEX photo to the Notes overview and event page.
 - [x] Publish the biomedical document's notes, tables, and images directly on its case study page and verify mobile/desktop.
 - [x] Keep all résumé skills visible beside their categories and open achievements on hover; verify desktop, mobile, and keyboard access.
+- [x] Add the supplied DENTSTEIN clinical-development notes in English and Traditional Chinese with a language toggle; verify both languages and section navigation on desktop and mobile.
