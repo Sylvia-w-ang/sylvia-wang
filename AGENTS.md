@@ -15,7 +15,7 @@
 - Use the separate project tagline field on overview cards and the formal body and detail sections only on individual project pages, keeping short and long copy independent.
 - Render project detail sections through a keyed paragraph navigator with shared grid sizing so changing paragraphs preserves layout and changing projects resets the selection.
 - Project detail pages share previous/next project navigation at the top and bottom, following the overview order with typed links and disabled endpoints so visitors can browse without returning to the list.
-- Use measured single-line text for the intro and the biomedical card title; fit to container width and reserve the longest rotating role so text stays complete without wrapping or animation-driven resizing. Card descriptions keep the shared description style and wrap instead of shrinking.
+- Use measured single-line text for the intro; fit to container width and reserve the longest rotating role so text stays complete without wrapping or animation-driven resizing. Card descriptions keep the shared description style and wrap instead of shrinking.
 - Keep resume awards in grouped data and reveal unboxed rows on pointer hover or keyboard focus, retaining click toggles for touch; track the whole row so visitors can reach awards and media without collapse.
 - Render resume skills as permanent two-column icon-led rows with categories on the left and wrapping topic tags on the right at every width; use shared skill data and topic-tag styling to keep home, resume, and Notes consistent.
 - Render experience descriptions as separate prose and semantic bullet lists from existing text; preserve supplied wording while making accomplishments scannable.
@@ -35,3 +35,4 @@
 - Store project notebooks as optional structured sections and reuse the note block renderer and section navigator; this preserves full source tables and hosted images without replacing concise case study summaries.
 - Keep bilingual notebook sections paired by stable IDs with local language state; switching language preserves section selection and never changes unrelated project summaries.
 - Keep case-study photos and demonstration clips in optional project media data, rendered without cropping in a shared detail-page gallery; use hosted pointers and browser-compatible video so original evidence remains inspectable.
+- The Projects overview is a horizontal snap carousel of cover cards with a counter and prev/next buttons; covers live in src/data/project-covers.ts keyed by slug (project photo or first deck slide) so card imagery stays separate from case-study content.

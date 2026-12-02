@@ -252,3 +252,9 @@
     color: var(--color-foreground);
   }
 }
+
+.project-track {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  scroll-padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+}
