@@ -106,7 +106,6 @@ export const awardCategories: AwardCategory[] = [
       },
       {
         heading: "Speed Stacking",
-        summary: "Highest Season World Rank: 42nd",
         awards: [
           { title: "2nd Place │ 3-3-3 Individual @ Asian Open Sport Stacking Championships" },
           { title: "2nd Place │ 3-6-3 Individual @ Asian Open Sport Stacking Championships" },
