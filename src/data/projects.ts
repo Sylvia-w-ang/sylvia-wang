@@ -107,9 +107,9 @@ export const projects: Project[] = [
     slug: "biomedical-wearable",
     notebook: biomedicalDesignNotes,
     tag: "",
-    title: "Biomedical Engineering Design Team",
+    title: "ECG + GSR Wearable",
     tagline: "How does physiological signals correlate to stress and emotions?",
-    sub: "ECG + GSR wearable",
+    sub: "",
     body: "",
     links: [
       {
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     slug: "aerospace-aerobody",
     tag: "",
     title: "Aerospace Design Team",
-    tagline: "Building rockets.",
+    tagline: "Building the outershell of rockets.",
     sub: "Non-structural composite aerobody",
     body: "",
     links: [
@@ -159,10 +159,10 @@ export const projects: Project[] = [
     slug: "utek-bridge",
     media: [{ type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "Movable bridge prototype with syringe-driven hydraulic actuation.", width: 1800, height: 1350 }],
     tag: "",
-    title: "University of Toronto Engineering Kompetitions",
+    title: "Back to Basics",
     tagline: "Built a movable bridge.",
     body: "A hydraulically actuated movable bridge prototype balancing deck transport, vessel clearance, and repeatable operation.",
-    award: "Top 8 Finalist @ Junior Design Division",
+    award: "Top 8 Finalist @ University of Toronto Engineering Kompetitions, Junior Design Division",
     stack: ["Material Optimization", "Rapid Prototyping", "Hydraulics"],
     links: [
       {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
   {
     slug: "aerospace-investment",
     tag: "",
-    title: "Aerospace Stock Analysis & Comparison",
+    title: "Stock Analysis & Comparison",
     tagline: "How did Covid-19 impact the airline industry?",
     body: "The impact of Covid-19 Pandemic on EVA Air vs. China Airlines.",
 
