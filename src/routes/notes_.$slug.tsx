@@ -41,7 +41,7 @@ function EventNotePage() {
       <header className="relative border-b border-border">
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto max-w-6xl px-6 pb-14 pt-28 md:pb-20 md:pt-32">
-          <Button asChild variant="link" className="px-0 text-muted-foreground hover:text-neon"><Link to="/notes">
+          <Button asChild variant="link" className="px-0 text-muted-foreground hover:text-neon"><Link to="/" hash="notes">
             <DirectionalArrow direction="left" /> All notes
           </Link></Button>
           <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.16em] text-lime">
@@ -81,7 +81,7 @@ function EventNotePage() {
               <span className="mt-3 block font-semibold leading-6 transition-colors group-hover:text-neon">{next.event}</span>
             </Link>
           ) : (
-            <Link to="/notes" className="group py-6 md:pl-6 md:text-right">
+            <Link to="/" hash="notes" className="group py-6 md:pl-6 md:text-right">
               <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground md:justify-end">Back to the notebook <DirectionalArrow animate /></span>
               <span className="mt-3 block font-semibold transition-colors group-hover:text-neon">Explore all seven events</span>
             </Link>

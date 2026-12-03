@@ -34,7 +34,7 @@ export const Route = createFileRoute("/projects_/$slug")({
 function ProjectUnavailable({ title }: { title: string }) {
   return <main className="mx-auto min-h-[65vh] max-w-6xl px-6 pb-20 pt-36">
     <h1 className="text-3xl font-bold">{title}</h1>
-    <Button asChild variant="link" className="mt-6 px-0"><Link to="/projects"><DirectionalArrow direction="left" /> All projects</Link></Button>
+    <Button asChild variant="link" className="mt-6 px-0"><Link to="/" hash="projects"><DirectionalArrow direction="left" /> All projects</Link></Button>
   </main>;
 }
 
@@ -45,7 +45,7 @@ function ProjectNavigation({ slug }: { slug: string }) {
 
   return <nav aria-label="Project navigation" className="flex flex-wrap items-center justify-between gap-4">
     <Button asChild variant="link" className="px-0 text-muted-foreground hover:text-neon">
-      <Link to="/projects"><DirectionalArrow direction="left" /> All projects</Link>
+      <Link to="/" hash="projects"><DirectionalArrow direction="left" /> All projects</Link>
     </Button>
     <div className="flex items-center gap-3">
       <span className="font-mono text-xs text-muted-foreground">{index + 1} / {projects.length}</span>

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { ExperienceTimeline, experience } from "@/routes/resume";
+import { ExperienceTimeline, experience } from "@/components/resume-section";
 
 beforeAll(() => {
   vi.stubGlobal("IntersectionObserver", class {

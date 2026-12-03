@@ -107,13 +107,13 @@ export function SiteNav() {
           <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
             home
           </Link>
-          <Link to="/projects" activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
+          <Link to="/" hash="projects" className="transition-colors hover:text-neon">
             projects
           </Link>
-          <Link to="/resume" activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
+          <Link to="/" hash="resume" className="transition-colors hover:text-neon">
             resume
           </Link>
-          <Link to="/notes" activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
+          <Link to="/" hash="notes" className="transition-colors hover:text-neon">
             notes
           </Link>
           <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">

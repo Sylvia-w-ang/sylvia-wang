@@ -17,6 +17,9 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal, ContactSection } from "@/components/site";
 import { flatSkills } from "@/data/skills";
 import { SingleLineText } from "@/components/single-line-text";
+import { ProjectsSection } from "@/components/projects-section";
+import { ResumeSection } from "@/components/resume-section";
+import { NotesSection } from "@/components/notes-section";
 import sylviaCutout from "@/assets/sylvia-cutout.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -141,24 +144,6 @@ function LogoTicker() {
   );
 }
 
-const categories = [
-  {
-    to: "/projects" as const,
-    index: "01",
-    label: "projects.deploy()",
-    title: "Projects",
-    meta: "engineering · consulting",
-    accent: "text-neon",
-  },
-  {
-    to: "/resume" as const,
-    index: "02",
-    label: "resume.log",
-    title: "Resume",
-    meta: "skills · experience · awards",
-    accent: "text-lime",
-  },
-];
 
 function Home() {
   return (
@@ -174,8 +159,8 @@ function Home() {
               <Reveal delay={300}><p className="mt-6 text-lg text-muted-foreground"><SingleLineText text="Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator" /></p></Reveal>
               <Reveal delay={400}>
                 <div className="mt-10 flex flex-wrap gap-4">
-                  <Button asChild size="lg" className="group hover:glow"><Link to="/projects">Explore my work <DirectionalArrow animate /></Link></Button>
-                  <Button asChild variant="outline" size="lg"><Link to="/resume">View resume</Link></Button>
+                  <Button asChild size="lg" className="group hover:glow"><Link to="/" hash="projects">Explore my work <DirectionalArrow animate /></Link></Button>
+                  <Button asChild variant="outline" size="lg"><Link to="/" hash="resume">View resume</Link></Button>
                 </div>
               </Reveal>
             </div>
@@ -218,36 +203,9 @@ function Home() {
         <LogoTicker />
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <Reveal>
-          <p className="font-mono text-sm text-lime">// select_category()</p>
-          <h2 className="mt-2 text-4xl font-bold md:text-6xl">Dive in.</h2>
-        </Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {categories.map((c, i) => (
-            <Reveal key={c.to} delay={i * 120}>
-              <Link
-                to={c.to}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-none glass p-9 transition-all duration-300 hover:glow md:p-11"
-              >
-                <span className="pointer-events-none absolute right-0 top-0 size-8 border-r-2 border-t-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
-                <span className="pointer-events-none absolute bottom-0 left-0 size-8 border-b-2 border-l-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
-                <div className="flex items-center justify-between font-mono text-xs">
-                  <span className={c.accent}>{c.label}</span>
-                  <span className="text-muted-foreground">{c.index}</span>
-                </div>
-                <h3 className="mt-6 text-4xl font-bold transition-colors group-hover:text-neon md:text-5xl">{c.title}</h3>
-                <div className="mt-8 flex items-center justify-between gap-4">
-                  <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.meta}</span>
-                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neon">
-                    <DirectionalArrow animate />
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <ProjectsSection />
+      <ResumeSection />
+      <NotesSection />
 
       <ContactSection />
     </div>
