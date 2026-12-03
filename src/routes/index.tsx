@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal, ContactSection } from "@/components/site";
 import { flatSkills } from "@/data/skills";
 import { SingleLineText } from "@/components/single-line-text";
+import sylviaCutout from "@/assets/sylvia-cutout.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -195,11 +196,24 @@ function Home() {
         <SkillTicker />
       </header>
 
-      <section className="mx-auto max-w-4xl px-6 py-20">
-        <div className="grid border-b border-r border-border/60 sm:grid-cols-2">
-          {stats.map((s, i) => (
-            <Stat key={s.label} {...s} delay={i * 100} />
-          ))}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid items-end gap-8 md:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)] md:gap-6">
+          <Reveal className="relative mx-auto w-56 sm:w-64 md:mx-0 md:w-full md:-mr-10 md:translate-y-4">
+            <div aria-hidden className="absolute inset-x-6 bottom-0 top-1/4 -z-10 rounded-full bg-primary/20 blur-3xl" />
+            <img
+              src={sylviaCutout.url}
+              alt="Portrait of Sylvia Wang"
+              width={543}
+              height={614}
+              loading="lazy"
+              className="relative h-auto w-full -rotate-3 drop-shadow-[0_18px_30px_color-mix(in_oklab,var(--primary)_35%,transparent)] transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]"
+            />
+          </Reveal>
+          <div className="grid border-b border-r border-border/60 sm:grid-cols-2 md:ml-6">
+            {stats.map((s, i) => (
+              <Stat key={s.label} {...s} delay={i * 100} />
+            ))}
+          </div>
         </div>
         <LogoTicker />
       </section>
