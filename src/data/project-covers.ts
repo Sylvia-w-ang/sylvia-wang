@@ -1,8 +1,8 @@
-import poombotPoster from "@/assets/poombot-poster.jpg.asset.json";
+import poombotCover from "@/assets/poombot-cover.png.asset.json";
 import handy from "@/assets/handy-cover.jpg.asset.json";
 import dentstein from "@/assets/dentstein-award.jpg.asset.json";
-import biomedical from "@/assets/biomedical-design-1.png.asset.json";
-import aerobody from "@/assets/aerobody-cover.jpg.asset.json";
+import biomedical from "@/assets/biomedical-wearable-cover.png.asset.json";
+import aerobody from "@/assets/aerospace-aerobody-cover.jpg.asset.json";
 import bridge from "@/assets/utek-bridge-prototype.jpg.asset.json";
 import airline from "@/assets/airline-stocks-cover.jpg.asset.json";
 import luxury from "@/assets/sustainable-luxury-cover.jpg.asset.json";
@@ -13,11 +13,11 @@ export type ProjectCover = { src: string; alt: string };
 
 /** Cover images for overview cards: an existing project photo, or the first slide of the linked deck. */
 export const projectCovers: Record<string, ProjectCover> = {
-  poombot: { src: poombotPoster.url, alt: "PoomBot skeletal motion analysis frame" },
+  poombot: { src: poombotCover.url, alt: "PoomBot title graphic beside a skeletal pose-estimation figure" },
   handy: { src: handy.url, alt: "HandY pitch deck cover slide" },
   dentstein: { src: dentstein.url, alt: "DENTSTEIN team receiving awards at the 2026 WCA competition" },
-  "biomedical-wearable": { src: biomedical.url, alt: "Biomedical wearable design sketch" },
-  "aerospace-aerobody": { src: aerobody.url, alt: "NSCA airframe introductory presentation cover slide" },
+  "biomedical-wearable": { src: biomedical.url, alt: "3D model of a wearable sensor wristband with an adjustable strap and sensor modules" },
+  "aerospace-aerobody": { src: aerobody.url, alt: "SOLIDWORKS assembly of a cylindrical rocket aerobody with bulkheads and internal mounts" },
   "utek-bridge": { src: bridge.url, alt: "Wooden movable bridge prototype" },
   "aerospace-investment": { src: airline.url, alt: "EVA Air and China Airlines stock analysis cover slide" },
   "sustainable-luxury": { src: luxury.url, alt: "Sustainable Luxury pitch deck cover slide" },
