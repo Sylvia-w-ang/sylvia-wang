@@ -514,7 +514,7 @@ const noteEntries: EventNote[] = [
               "Advocate for accessibility and inclusion, and involve affected people throughout the process rather than only at the end.",
             ],
           },
-          { type: "link", label: "Pitch slide deck", url: "https://www.canva.com/design/DAHaQ4y_oi0/tz4Y-xw95EK1MXAJ8mrU1Q/edit?ui=eyJBIjp7fX0" },
+          { type: "link", label: "", url: "https://www.canva.com/design/DAHaQ4y_oi0/tz4Y-xw95EK1MXAJ8mrU1Q/edit?ui=eyJBIjp7fX0" },
         ],
       },
     ],
