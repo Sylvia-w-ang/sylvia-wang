@@ -489,7 +489,7 @@ const noteEntries: EventNote[] = [
     sections: [
       {
         id: "inclusive-design",
-        title: "Accessibility, trust & participation",
+        title: "Keynote",
         speaker: "Negar Deilami",
         blocks: [
           {
