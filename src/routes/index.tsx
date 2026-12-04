@@ -147,7 +147,7 @@ function LogoTicker() {
 
 function Home() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden text-foreground">
+    <div className="relative min-h-screen overflow-x-clip text-foreground">
       <header id="top" className="relative flex min-h-screen flex-col">
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 pb-8 pt-24">

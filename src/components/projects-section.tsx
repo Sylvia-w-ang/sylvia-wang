@@ -1,7 +1,7 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { Link } from "@tanstack/react-router";
 import { Award } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { projectCovers } from "@/data/project-covers";
 import { Reveal } from "@/components/site";
@@ -10,7 +10,7 @@ import { projects } from "@/data/projects";
 
 export function ProjectsSection() {
   return (
-    <div id="projects" className="relative scroll-mt-16 overflow-x-hidden text-foreground">
+    <div id="projects" className="relative scroll-mt-16 overflow-x-clip text-foreground">
       <header className="relative">
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-6xl px-6 pb-12 pt-20 md:pb-14 md:pt-24">
@@ -37,35 +37,55 @@ function ProjectCarousel() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  const cards = () => Array.from(track.current?.children ?? []) as HTMLElement[];
-  const onScroll = () => {
-    const el = track.current;
-    if (!el) return;
-    const items = cards();
-    const start = el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft);
-    let best = 0;
-    items.forEach((item, i) => {
-      if (Math.abs(item.getBoundingClientRect().left - start) < Math.abs(items[best]!.getBoundingClientRect().left - start)) best = i;
-    });
-    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) best = items.length - 1;
-    setActive(best);
-  };
+  const outer = useRef<HTMLDivElement>(null);
+  const [extra, setExtra] = useState(0);
+
+  // Vertical page scroll drives the horizontal track while the section is pinned.
+  useEffect(() => {
+    const el = track.current, wrap = outer.current;
+    if (!el || !wrap) return;
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const max = el.scrollWidth - el.clientWidth;
+      const start = wrap.getBoundingClientRect().top + scrollY - 64;
+      const p = max > 0 ? Math.min(1, Math.max(0, (scrollY - start) / max)) : 0;
+      el.scrollLeft = p * max;
+      const items = Array.from(el.children) as HTMLElement[];
+      const step = items.length > 1 ? max / (items.length - 1) : 1;
+      setActive(Math.min(items.length - 1, Math.round((p * max) / step)));
+    };
+    const measure = () => { setExtra(Math.max(0, el.scrollWidth - el.clientWidth)); sync(); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(sync); };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    measure();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); removeEventListener("scroll", onScroll); };
+  }, []);
+
   const go = (i: number) => {
-    const item = cards()[Math.max(0, Math.min(projects.length - 1, i))];
-    item?.scrollIntoView({ inline: "start", block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const el = track.current, wrap = outer.current;
+    if (!el || !wrap) return;
+    const n = projects.length;
+    const target = Math.max(0, Math.min(n - 1, i));
+    const max = el.scrollWidth - el.clientWidth;
+    const start = wrap.getBoundingClientRect().top + scrollY - 64;
+    window.scrollTo({ top: start + (n > 1 ? (target / (n - 1)) * max : 0), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   return (
-    <section aria-label="Selected work" className="pb-28">
+    <div ref={outer} style={{ height: `calc(100vh - 4rem + ${extra}px)` }} className="relative">
+    <section aria-label="Selected work" className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-center">
       <div className="mx-auto flex max-w-6xl items-end justify-between gap-4 px-6">
-        <p className="font-mono text-xs text-muted-foreground">swipe to explore →</p>
+        <p className="font-mono text-xs text-muted-foreground">keep scrolling →</p>
         <div className="flex items-center gap-3">
           <span className="font-mono text-sm" aria-live="polite"><span className="text-neon">{pad(active + 1)}</span> <span className="text-muted-foreground">/ {pad(projects.length)}</span></span>
           <Button variant="outline" size="icon" aria-label="Previous project" disabled={active === 0} onClick={() => go(active - 1)}><DirectionalArrow direction="left" /></Button>
           <Button variant="outline" size="icon" aria-label="Next project" disabled={active === projects.length - 1} onClick={() => go(active + 1)}><DirectionalArrow /></Button>
         </div>
       </div>
-      <div ref={track} onScroll={onScroll} className="project-track mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+      <div ref={track} className="project-track mt-6 flex gap-6 overflow-x-hidden px-6 pb-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
         {projects.map((p, i) => {
           const cover = projectCovers[p.slug];
           return (
@@ -86,5 +106,6 @@ function ProjectCarousel() {
         })}
       </div>
     </section>
+    </div>
   );
 }
