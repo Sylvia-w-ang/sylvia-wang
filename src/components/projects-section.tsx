@@ -78,7 +78,7 @@ function ProjectCarousel() {
     <div ref={outer} style={{ height: `calc(100vh - 4rem + ${extra}px)` }} className="relative">
     <section aria-label="Selected work" className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-center">
       <div className="mx-auto flex max-w-6xl items-end justify-between gap-4 px-6">
-        <p className="font-mono text-xs text-muted-foreground">keep scrolling →</p>
+        <p className="font-mono text-xs text-muted-foreground">{"\n"}</p>
         <div className="flex items-center gap-3">
           <span className="font-mono text-sm" aria-live="polite"><span className="text-neon">{pad(active + 1)}</span> <span className="text-muted-foreground">/ {pad(projects.length)}</span></span>
           <Button variant="outline" size="icon" aria-label="Previous project" disabled={active === 0} onClick={() => go(active - 1)}><DirectionalArrow direction="left" /></Button>
