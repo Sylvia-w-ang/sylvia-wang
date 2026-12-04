@@ -1,6 +1,6 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { Button } from "@/components/ui/button";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
 /* ---------- Ambient background ---------- */
@@ -96,30 +96,63 @@ export function Section({ id, label, title, children }: { id: string; label: str
 
 /* ---------- Shared navigation: the two main categories ---------- */
 
+const NAV_SECTIONS = ["projects", "resume", "notes"] as const;
+type NavSection = (typeof NAV_SECTIONS)[number] | "home" | "contact";
+
+function useScrollSpy() {
+  const [active, setActive] = useState<NavSection>("home");
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0);
+      const line = innerHeight * 0.35;
+      let current: NavSection = "home";
+      for (const id of [...NAV_SECTIONS, "contact"] as const) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      if (max > 0 && scrollY >= max - 2 && document.getElementById("contact")) current = "contact";
+      setActive(current);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { cancelAnimationFrame(raf); removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); };
+  }, []);
+  return { active, progress };
+}
+
 export function SiteNav() {
+  const { active, progress } = useScrollSpy();
+  const onHome = useRouterState({ select: (st) => st.location.pathname }) === "/";
+  const cls = (id: NavSection) => `transition-colors hover:text-neon ${onHome && active === id ? "text-neon" : ""}`;
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/60 backdrop-blur-xl">
+    <nav className="fixed inset-x-0 top-0 z-50 bg-background/60 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 font-mono text-xs sm:px-6 sm:text-sm">
         <Link to="/" className="flex shrink-0 items-center gap-2 font-semibold text-foreground">
           <span className="size-2 animate-pulse rounded-full bg-lime" />SYLVIA_WANG
         </Link>
         <div className="flex items-center gap-2 text-muted-foreground sm:gap-3 md:gap-8">
-          <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-neon" }} className="transition-colors hover:text-neon">
-            home
-          </Link>
-          <Link to="/" hash="projects" className="transition-colors hover:text-neon">
-            projects
-          </Link>
-          <Link to="/" hash="resume" className="transition-colors hover:text-neon">
-            resume
-          </Link>
-          <Link to="/" hash="notes" className="transition-colors hover:text-neon">
-            notes
-          </Link>
+          <Link to="/" className={cls("home")} aria-current={onHome && active === "home" ? "location" : undefined}>home</Link>
+          {NAV_SECTIONS.map((id) => (
+            <Link key={id} to="/" hash={id} className={cls(id)} aria-current={onHome && active === id ? "location" : undefined}>{id}</Link>
+          ))}
           <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
             <Link to="/" hash="contact">Connect</Link>
           </Button>
         </div>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border" aria-hidden="true">
+        <div className="absolute inset-y-0 left-0 bg-linear-to-r from-neon/0 via-neon to-lime" style={{ width: `${progress * 100}%` }} />
+        <svg viewBox="0 0 24 24" className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 text-lime drop-shadow-[0_0_6px_var(--lime)]"
+          style={{ left: `${progress * 100}%`, transform: `translate(-50%, -50%) rotate(${progress * 720}deg)` }}>
+          <path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+        </svg>
       </div>
     </nav>
   );
