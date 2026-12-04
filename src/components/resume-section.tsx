@@ -17,7 +17,7 @@ type Experience = {
   photo?: { src: string; alt: string; caption: string };
 };
 
-export const experience: Experience[] = [
+const experienceData: Experience[] = [
   {
     role: "Undergraduate Research Assistant",
     org: "University of British Columbia",
@@ -119,6 +119,42 @@ export const experience: Experience[] = [
       " • Supported pharmacy operations through customer service, inventory management, and medication preparation assistance.",
   },
 ];
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+function monthValue(token: string, year: number): number | null {
+  const word = token.toLowerCase().replace(/[^a-z]/g, "");
+  const index = MONTHS.findIndex((month) => word.startsWith(month));
+  return index < 0 ? null : year * 12 + index;
+}
+
+// "March 2026", "Feburary 2025" and a lone "August 2025" all resolve to a month;
+// an ongoing role sorts after every dated one.
+function parseExperienceEndpoint(value: string): number | null {
+  const text = value.trim();
+  if (/^(present|now|current)$/i.test(text)) return Number.POSITIVE_INFINITY;
+  const [monthToken, yearToken] = text.split(/\s+/);
+  const year = Number.parseInt(yearToken ?? "", 10);
+  if (!monthToken || Number.isNaN(year)) return null;
+  return monthValue(monthToken, year);
+}
+
+function parseExperienceRange(date: string) {
+  const [startText, endText] = date.split(/\s*(?:—|–|-)\s*/);
+  const start = parseExperienceEndpoint(startText ?? "") ?? Number.NEGATIVE_INFINITY;
+  const end = parseExperienceEndpoint(endText ?? "") ?? start;
+  return { start, end };
+}
+
+// Reverse chronological: latest end date first, then the latest start date for
+// roles that end together or are both ongoing.
+export const experience: Experience[] = [...experienceData].sort((a, b) => {
+  const first = parseExperienceRange(a.date);
+  const second = parseExperienceRange(b.date);
+  if (first.end !== second.end) return second.end - first.end;
+  if (first.start !== second.start) return second.start - first.start;
+  return 0;
+});
 
 export function ExperienceTimeline() {
   const [openRole, setOpenRole] = useState<string | null>(null);
