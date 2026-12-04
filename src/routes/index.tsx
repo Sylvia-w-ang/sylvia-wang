@@ -156,7 +156,7 @@ function Home() {
               <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />TORONTO, CANADA</p></Reveal>
               <Reveal delay={100}><h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl"><span className="animate-glitch inline-block">Sylvia</span><br /><span className="text-gradient">Wang.</span></h1></Reveal>
               <Reveal delay={200}><p className="mt-6 h-8 text-xl md:text-2xl"><Typer /></p></Reveal>
-              <Reveal delay={300}><p className="mt-6 text-lg text-muted-foreground"><SingleLineText text="Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator" /></p></Reveal>
+              <Reveal delay={300}><p className="mt-6 text-lg text-muted-foreground">Aspiring Product Designer, Aerospace Engineer, Healthcare Innovator</p></Reveal>
               <Reveal delay={400}>
                 <div className="mt-10 flex flex-wrap gap-4">
                   <Button asChild size="lg" className="group hover:glow"><Link to="/" hash="projects">Explore my work <DirectionalArrow animate /></Link></Button>
