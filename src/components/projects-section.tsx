@@ -13,13 +13,13 @@ export function ProjectsSection() {
     <div id="projects" className="relative scroll-mt-16 overflow-x-clip text-foreground">
       <header className="relative">
         <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto w-full max-w-6xl px-6 pb-12 pt-20 md:pb-14 md:pt-24">
+        <div className="mx-auto w-full max-w-6xl px-6 pb-4 pt-16 md:pb-6 md:pt-20">
           <Reveal>
             <p className="font-mono text-sm text-lime">// projects.deploy()</p>
           </Reveal>
           <Reveal delay={100}>
             <h2 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">
-              Case Studies.
+              <span className="text-gradient">Case Studies.</span>
             </h2>
           </Reveal>
         </div>
@@ -76,7 +76,7 @@ function ProjectCarousel() {
 
   return (
     <div ref={outer} style={{ height: `calc(100vh - 4rem + ${extra}px)` }} className="relative">
-    <section aria-label="Selected work" className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-center">
+    <section aria-label="Selected work" className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-start pt-6 md:pt-8">
       <div className="mx-auto flex max-w-6xl items-end justify-between gap-4 px-6">
         <p className="font-mono text-xs text-muted-foreground">{"\n"}</p>
         <div className="flex items-center gap-3">
@@ -85,7 +85,7 @@ function ProjectCarousel() {
           <Button variant="outline" size="icon" aria-label="Next project" disabled={active === projects.length - 1} onClick={() => go(active + 1)}><DirectionalArrow /></Button>
         </div>
       </div>
-      <div ref={track} className="project-track mt-6 flex gap-6 overflow-x-hidden px-6 pb-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+      <div ref={track} className="project-track mt-4 flex gap-6 overflow-x-hidden px-6 pb-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
         {projects.map((p, i) => {
           const cover = projectCovers[p.slug];
           return (
