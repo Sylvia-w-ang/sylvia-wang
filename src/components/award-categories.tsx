@@ -24,7 +24,14 @@ export function AwardCategories() {
         return (
           <div key={category.id} className="border-b border-border"
             onPointerEnter={(event) => { if (event.pointerType !== "touch") setHoveredCategory(category.id); }}
-            onPointerLeave={() => setHoveredCategory(null)}
+            onPointerLeave={(event) => {
+              // If the visitor has scrolled into this open list, collapsing would yank the page
+              // upward; keep it open (click the heading to close) so the page stays still.
+              if (event.currentTarget.getBoundingClientRect().top < 0) {
+                setOpenCategories(current => new Set(current).add(category.id));
+              }
+              setHoveredCategory(null);
+            }}
             onFocus={() => setFocusedCategory(category.id)}
             onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusedCategory(null); }}>
             <h3>
