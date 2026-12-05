@@ -36,3 +36,4 @@
 - Keep bilingual notebook sections paired by stable IDs with local language state; switching language preserves section selection and never changes unrelated project summaries.
 - Keep case-study photos and demonstration clips in optional project media data, rendered without cropping in a shared detail-page gallery; use hosted pointers and browser-compatible video so original evidence remains inspectable.
 - The Projects overview is a scroll-pinned horizontal carousel: vertical page scroll drives the card track while the section is sticky, then releases; ancestors use overflow-x-clip (not hidden) so sticky works. Covers live in src/data/project-covers.ts keyed by slug so card imagery stays separate from case-study content.
+- Keep the home constellation in a standalone SVG component with projected star coordinates and semantic CSS tokens so the sky artwork stays sharp and theme-aligned at every width.

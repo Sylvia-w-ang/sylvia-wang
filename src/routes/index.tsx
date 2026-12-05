@@ -21,12 +21,15 @@ import { ProjectsSection } from "@/components/projects-section";
 import { ResumeSection } from "@/components/resume-section";
 import { NotesSection } from "@/components/notes-section";
 import sylviaCutout from "@/assets/sylvia-cutout.png.asset.json";
+import { SagittariusConstellation } from "@/components/sagittarius-constellation";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Sylvia Wang" },
+      { name: "description", content: "Sylvia Wang’s engineering, design, research, and interdisciplinary explorations." },
       { property: "og:title", content: "Sylvia Wang" },
+      { property: "og:description", content: "Sylvia Wang’s engineering, design, research, and interdisciplinary explorations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -164,17 +167,8 @@ function Home() {
                 </div>
               </Reveal>
             </div>
-            <Reveal delay={300} className="relative mx-auto hidden aspect-square w-full max-w-sm md:block">
-              <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-neon/40" />
-              <div className="absolute inset-8 animate-spin-slow rounded-full border border-lime/30 [animation-direction:reverse]" />
-              <div className="absolute inset-16 animate-floaty rounded-3xl glass glow flex flex-col items-center justify-center gap-2 rotate-6">
-                <span className="font-mono text-xs text-muted-foreground">UofT · BASc</span>
-                <span className="text-5xl font-bold text-gradient">MSE</span>
-                <span className="font-mono text-xs text-lime">2026 ~ 2031</span>
-              </div>
-              {["🚀", "🏀", "🎹", "🎨", "⚙", "⚡", "🥋", "🧬"].map((e, i) => (
-                <span key={e} className="absolute animate-floaty text-3xl" style={{ animationDelay: `${i * 0.7}s`, top: `${[4, 18, 76, 84, 30, 62, 88, 8][i]}%`, left: `${[68, 2, 86, 8, 88, 0, 46, 26][i]}%` }}>{e}</span>
-              ))}
+            <Reveal delay={300} className="relative mx-auto -mt-6 w-full max-w-[300px] md:mt-0 md:max-w-[480px]">
+              <SagittariusConstellation />
             </Reveal>
           </div>
         </div>

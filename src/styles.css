@@ -157,6 +157,28 @@
   --collage-shadow: 0 12px 24px color-mix(in oklch, var(--background) 55%, transparent);
   --gradient-timeline: linear-gradient(to bottom, var(--neon) 0%, var(--lime) 55%, var(--amber) 100%);
   --shadow-timeline: 0 0 12px color-mix(in oklch, var(--neon) 45%, transparent);
+  --constellation-line: color-mix(in oklch, var(--neon) 55%, transparent);
+  --constellation-chart: color-mix(in oklch, var(--neon) 12%, transparent);
+  --constellation-glow: color-mix(in oklch, var(--neon) 65%, transparent);
+}
+.sagittarius-chart { color: var(--constellation-chart); }
+.sagittarius-field { color: var(--foreground); }
+.sagittarius-lines { color: var(--constellation-line); }
+.sagittarius-lines path { stroke-dasharray: 1; animation: constellation-trace 2.4s ease-out both; }
+.sagittarius-aura { fill: var(--constellation-glow); }
+.sagittarius-ring { stroke: var(--constellation-line); }
+.sagittarius-rays { stroke: var(--neon); opacity: 0.65; }
+.sagittarius-core { fill: var(--foreground); }
+.sagittarius-label { fill: var(--muted-foreground); font: 9px var(--font-mono); }
+.sagittarius-signature { color: var(--lime); fill: currentColor; }
+.sagittarius-heading { font: 10px var(--font-mono); }
+.sagittarius-twinkle { stroke: var(--neon); transform-box: fill-box; transform-origin: center; animation: constellation-twinkle 5s ease-in-out infinite; }
+.sagittarius-twinkle-1 { animation-delay: -1.7s; }
+.sagittarius-twinkle-2 { animation-delay: -3.4s; }
+@keyframes constellation-trace { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes constellation-twinkle { 0%, 100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) {
+  .sagittarius-lines path, .sagittarius-twinkle { animation: none; }
 }
 .experience-timeline { --timeline-progress: 0%; }
 .experience-timeline-track {
