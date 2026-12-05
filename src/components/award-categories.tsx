@@ -1,5 +1,6 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { awardCategories } from "@/data/awards";
@@ -25,12 +26,13 @@ export function AwardCategories() {
           <div key={category.id} className="border-b border-border"
             onPointerEnter={(event) => { if (event.pointerType !== "touch") setHoveredCategory(category.id); }}
             onPointerLeave={(event) => {
-              // If the visitor has scrolled into this open list, collapsing would yank the page
-              // upward; keep it open (click the heading to close) so the page stays still.
-              if (event.currentTarget.getBoundingClientRect().top < 0) {
-                setOpenCategories(current => new Set(current).add(category.id));
-              }
-              setHoveredCategory(null);
+              // Collapsing shrinks the page above whatever the pointer is now over;
+              // keep the content below this row fixed in the viewport so nothing jumps.
+              const row = event.currentTarget;
+              const before = row.getBoundingClientRect().bottom;
+              flushSync(() => setHoveredCategory(null));
+              const shift = before - row.getBoundingClientRect().bottom;
+              if (shift > 0 && row.getBoundingClientRect().top < 0) window.scrollBy({ top: -shift, behavior: "instant" });
             }}
             onFocus={() => setFocusedCategory(category.id)}
             onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusedCategory(null); }}>
