@@ -186,6 +186,8 @@
   --constellation-glow: color-mix(in oklch, var(--neon) 85%, transparent);
   --constellation-highlight: color-mix(in oklch, var(--neon) 72%, var(--lime));
   --shadow-constellation: 0 0 5px var(--constellation-glow);
+  --constellation-sketch: color-mix(in oklch, var(--amber) 80%, var(--foreground));
+  --shadow-constellation-sketch: 0 0 4px color-mix(in oklch, var(--amber) 45%, transparent);
   --gradient-heading: linear-gradient(90deg, var(--neon), var(--amber), var(--lime), var(--neon));
 }
 .sagittarius-chart { color: var(--constellation-chart); }
@@ -196,7 +198,7 @@
 .sagittarius-ring { stroke: var(--constellation-line); }
 .sagittarius-rays { stroke: var(--lime); opacity: 0.85; }
 .sagittarius-core { fill: var(--foreground); filter: drop-shadow(var(--shadow-constellation)); }
-.sagittarius-bow { color: var(--constellation-highlight); opacity: 0.65; filter: drop-shadow(var(--shadow-constellation)); }
+.sagittarius-bow { color: var(--constellation-sketch); opacity: 0.65; filter: drop-shadow(var(--shadow-constellation-sketch)); }
 .sagittarius-orbit { color: var(--constellation-highlight); opacity: 0.6; }
 .sagittarius-attributes { position: absolute; inset: 0; pointer-events: none; }
 .sagittarius-attribute { position: absolute; pointer-events: auto; border-radius: 50%; color: var(--lime); padding: 0; width: 44px; height: 44px; transform: translate(-50%, -50%); z-index: 3; }
