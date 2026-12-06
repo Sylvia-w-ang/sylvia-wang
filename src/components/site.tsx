@@ -133,19 +133,16 @@ export function SiteNav() {
   const cls = (id: NavSection) => `transition-colors hover:text-neon ${onHome && active === id ? "text-neon" : ""}`;
   return (
     <nav className="fixed inset-x-0 top-0 z-50 bg-background/60 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 font-mono text-xs sm:px-6 sm:text-sm">
-        <Link to="/" className="flex shrink-0 items-center gap-2 font-semibold text-foreground">
-          <span className="size-2 animate-pulse rounded-full bg-lime" />SYLVIA_WANG
-        </Link>
-        <div className="flex items-center gap-2 text-muted-foreground sm:gap-3 md:gap-8">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-center px-4 py-4 font-mono text-xs sm:px-6 sm:text-sm">
+        <div className="flex items-center gap-5 text-muted-foreground sm:gap-6 md:gap-8">
           <Link to="/" className={cls("home")} aria-current={onHome && active === "home" ? "location" : undefined}>home</Link>
           {NAV_SECTIONS.map((id) => (
             <Link key={id} to="/" hash={id} className={cls(id)} aria-current={onHome && active === id ? "location" : undefined}>{id}</Link>
           ))}
-          <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
-            <Link to="/" hash="contact">Connect</Link>
-          </Button>
         </div>
+        <Button asChild variant="outline" size="sm" className="absolute right-6 hidden md:inline-flex">
+          <Link to="/" hash="contact">Connect</Link>
+        </Button>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border" aria-hidden="true">
         <div className="absolute inset-y-0 left-0 bg-linear-to-r from-neon/0 via-neon to-lime" style={{ width: `${progress * 100}%` }} />
