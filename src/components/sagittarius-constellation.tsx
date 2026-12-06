@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useId, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 // Equatorial positions of the principal Sagittarius stars, projected with east
 // to the left as on a sky chart. The connected asterism is the familiar Teapot.
@@ -29,13 +30,21 @@ function position(star: { ra: number; dec: number }) {
   return { x: 405 - (star.ra - 18) * 225, y: 90 + (-17 - star.dec) * 17 };
 }
 
+const attributes = [
+  { quote: "Do not conform to the pattern of this world, but be transformed by the renewing of your mind.", author: "Romans 12:2" },
+  { quote: "Nightmares are still dreams, and all dreams carry a message.", author: "Alan Walker, A World I Don't Know" },
+  { quote: "I spend a lot of time in my head. It's not a bad place to be.", author: "Eileen Gu" },
+];
+
 export function SagittariusConstellation() {
   const id = useId();
+  const [active, setActive] = useState<number | null>(null);
+  const attribute = active === null ? undefined : attributes[active];
   return (
     <div className="sagittarius-art relative mx-auto aspect-square w-full max-w-[480px]">
       <svg viewBox="0 0 480 480" className="h-full w-full overflow-visible" role="img" aria-labelledby={`${id}-title ${id}-description`}>
         <title id={`${id}-title`}>Sagittarius constellation</title>
-        <desc id={`${id}-description`}>An illuminated sky chart of Sagittarius, with fine cyan connections, luminous stars and the Teapot asterism.</desc>
+        <desc id={`${id}-description`}>An illuminated Sagittarius sky chart with a celestial bow, luminous stars, and three stars arcing along its right edge.</desc>
         <defs>
           <filter id={`${id}-glow`} x="-150%" y="-150%" width="400%" height="400%">
             <feGaussianBlur stdDeviation="3" />
@@ -54,7 +63,12 @@ export function SagittariusConstellation() {
           ))}
         </g>
 
-        <g className="sagittarius-lines" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
+        <g className="sagittarius-bow" fill="none" stroke="currentColor" strokeWidth="1.2">
+          <path d="M96 111 Q326 218 103 390 Q183 270 96 111Z M103 390 281 172 M281 172l-26 8m26-8-6 27 M117 132 Q279 225 124 364 M154 190q37-20 46 14t-24 34q-23-6-4-19 M161 301q40 13 57-19t-13-37" />
+        </g>
+        <path className="sagittarius-orbit" d="M361 69 Q491 228 390 371" fill="none" stroke="currentColor" strokeWidth="0.8" />
+        <g transform="translate(-5 30) scale(0.79)">
+        <g className="sagittarius-lines" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
           {connections.map(([from, to]) => {
             const first = stars.find((star) => star.id === from);
             const second = stars.find((star) => star.id === to);
@@ -73,18 +87,41 @@ export function SagittariusConstellation() {
               <circle cx={x} cy={y} r={star.radius + 4} fill="none" className="sagittarius-ring" strokeWidth="0.6" />
               <path d={`M${x - star.radius * 3} ${y}h${star.radius * 6} M${x} ${y - star.radius * 3}v${star.radius * 6}`} className="sagittarius-rays" fill="none" strokeWidth="0.75" />
               <circle cx={x} cy={y} r={star.radius} className="sagittarius-core" />
-              {star.name && <text x={x + (star.id === "gamma" ? 12 : -12)} y={y + (star.id === "epsilon" || star.id === "zeta" ? 24 : -14)} textAnchor={star.id === "gamma" ? "start" : "end"} className="sagittarius-label">{star.name}</text>}
               <circle cx={x} cy={y} r={star.radius * 1.6} fill="none" className={`sagittarius-twinkle sagittarius-twinkle-${i % 3}`} strokeWidth="0.7" />
             </g>
           );
         })}
 
-        <g className="sagittarius-signature">
+        </g>
+        <g className="sagittarius-signature" transform="translate(254 360)">
           <path d="M57 60 73 44 M61 44h12v12 M57 48l12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
           <text x="85" y="53" className="sagittarius-heading">SAGITTARIUS</text>
           <path d="M85 64h55" fill="none" stroke="currentColor" strokeWidth="0.7" />
         </g>
       </svg>
+      <div className="sagittarius-attributes" onMouseLeave={() => setActive(null)}>
+        {attributes.map((item, index) => (
+          <Button key={item.author} variant="ghost" size="icon"
+            className={`sagittarius-attribute sagittarius-attribute-${index}`}
+            aria-label={`Quote by ${item.author}`} aria-expanded={active === index}
+            aria-controls={`${id}-quote`}
+            onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)}
+            onBlur={() => setActive(null)} onClick={() => setActive(index)}>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle className="attribute-ring" cx="24" cy="24" r="19" fill="none" stroke="currentColor" strokeWidth="0.7" />
+              <path d="M24 6 28 20 42 24 28 28 24 42 20 28 6 24 20 20Z" fill="currentColor" />
+              <circle cx="24" cy="24" r="3" className="sagittarius-core" />
+            </svg>
+          </Button>
+        ))}
+        <div id={`${id}-quote`} className="sagittarius-quote" data-visible={Boolean(attribute)} aria-live="polite">
+          {attribute && <blockquote key={attribute.author}>
+            <span className="quote-ornament" aria-hidden="true">✧</span>
+            <p>“{attribute.quote}”</p>
+            <cite>— {attribute.author}</cite>
+          </blockquote>}
+        </div>
+      </div>
     </div>
   );
 }
