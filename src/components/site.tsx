@@ -38,7 +38,7 @@ export function Particles() {
     tick();
     return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); removeEventListener("mousemove", move); };
   }, []);
-  return <canvas ref={ref} className="pointer-events-none fixed inset-0 -z-10 opacity-60" />;
+  return <canvas ref={ref} className="pointer-events-none fixed inset-0 -z-10 opacity-25" />;
 }
 
 export function CursorGlow() {
@@ -87,7 +87,7 @@ export function Section({ id, label, title, children }: { id: string; label: str
     <section id={id} className="mx-auto max-w-6xl px-6 py-20 md:py-24">
       <Reveal>
         <p className="font-mono text-sm text-lime">// {label}</p>
-        <h2 className="mt-2 text-4xl font-bold md:text-6xl">{title}</h2>
+        <h2 className="section-heading text-gradient mt-4">{title}</h2>
       </Reveal>
       <div className="mt-14">{children}</div>
     </section>

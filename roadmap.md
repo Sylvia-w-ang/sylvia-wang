@@ -55,3 +55,4 @@
 - [x] Match the uploaded bridge photo, WCA award photo, and skeletal motion clip to UTEK, DENTSTEIN, and PoomBot and verify their display and playback.
 - [x] Redesign the Projects overview as a swipeable cover-card carousel with deck or photo covers.
 - [x] Restyle Sagittarius with a celestial bow, bottom-right label, and three arcing quote stars; verify hover, keyboard, and mobile access.
+- [x] Harmonize section typography, project frames, and shared interactions; brighten Sagittarius and verify desktop/mobile rendering.

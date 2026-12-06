@@ -37,3 +37,4 @@
 - Keep case-study photos and demonstration clips in optional project media data, rendered without cropping in a shared detail-page gallery; use hosted pointers and browser-compatible video so original evidence remains inspectable.
 - The Projects overview is a scroll-pinned horizontal carousel: vertical page scroll drives the card track while the section is sticky, then releases; ancestors use overflow-x-clip (not hidden) so sticky works. Covers live in src/data/project-covers.ts keyed by slug so card imagery stays separate from case-study content.
 - Keep the home constellation in a standalone SVG component with projected star coordinates and semantic CSS tokens; its arcing quote stars use shared Buttons with hover, focus, and touch access so the artwork remains sharp and accessible at every width.
+- Use the shared section-heading utility and gradient-heading token for home section titles so typography and accent treatment stay consistent.

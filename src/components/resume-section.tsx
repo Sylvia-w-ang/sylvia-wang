@@ -285,7 +285,7 @@ export function ResumeSection() {
             <p className="font-mono text-sm text-lime">// resume.log</p>
           </Reveal>
           <Reveal delay={100}>
-            <h2 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">
+            <h2 className="section-heading mt-4">
               The <span className="text-gradient">résumé.</span>
             </h2>
           </Reveal>
@@ -295,7 +295,7 @@ export function ResumeSection() {
       <section id="skills" className="mx-auto max-w-6xl px-6 pb-8 pt-8">
         <Reveal>
           <p className="font-mono text-sm text-lime">// skills.list()</p>
-          <h2 className="mt-2 text-4xl font-bold md:text-6xl">Skills</h2>
+          <h2 className="section-heading text-gradient mt-4">Skills</h2>
         </Reveal>
         <div className="mt-8">
           <SkillCategories />

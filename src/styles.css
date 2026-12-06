@@ -182,19 +182,22 @@
   --gradient-timeline: linear-gradient(to bottom, var(--neon) 0%, var(--lime) 55%, var(--amber) 100%);
   --shadow-timeline: 0 0 12px color-mix(in oklch, var(--neon) 45%, transparent);
   --constellation-line: color-mix(in oklch, var(--neon) 55%, transparent);
-  --constellation-chart: color-mix(in oklch, var(--neon) 12%, transparent);
-  --constellation-glow: color-mix(in oklch, var(--neon) 65%, transparent);
+  --constellation-chart: color-mix(in oklch, var(--neon) 9%, transparent);
+  --constellation-glow: color-mix(in oklch, var(--neon) 85%, transparent);
+  --constellation-highlight: color-mix(in oklch, var(--neon) 72%, var(--lime));
+  --shadow-constellation: 0 0 5px var(--constellation-glow);
+  --gradient-heading: linear-gradient(90deg, var(--neon), var(--amber), var(--lime), var(--neon));
 }
 .sagittarius-chart { color: var(--constellation-chart); }
 .sagittarius-field { color: var(--foreground); }
-.sagittarius-lines { color: var(--constellation-line); }
+.sagittarius-lines { color: var(--constellation-highlight); filter: drop-shadow(var(--shadow-constellation)); }
 .sagittarius-lines path { stroke-dasharray: 1; animation: constellation-trace 2.4s ease-out both; }
 .sagittarius-aura { fill: var(--constellation-glow); }
 .sagittarius-ring { stroke: var(--constellation-line); }
-.sagittarius-rays { stroke: var(--neon); opacity: 0.65; }
-.sagittarius-core { fill: var(--foreground); }
-.sagittarius-bow { color: var(--constellation-line); opacity: 0.35; }
-.sagittarius-orbit { color: var(--constellation-line); opacity: 0.5; }
+.sagittarius-rays { stroke: var(--lime); opacity: 0.85; }
+.sagittarius-core { fill: var(--foreground); filter: drop-shadow(var(--shadow-constellation)); }
+.sagittarius-bow { color: var(--constellation-highlight); opacity: 0.65; filter: drop-shadow(var(--shadow-constellation)); }
+.sagittarius-orbit { color: var(--constellation-highlight); opacity: 0.6; }
 .sagittarius-attributes { position: absolute; inset: 0; pointer-events: none; }
 .sagittarius-attribute { position: absolute; pointer-events: auto; border-radius: 50%; color: var(--lime); padding: 0; width: 44px; height: 44px; transform: translate(-50%, -50%); z-index: 3; }
 .sagittarius-attribute svg { width: 100%; height: 100%; filter: drop-shadow(0 0 8px var(--constellation-glow)); transition: transform 400ms ease, filter 400ms ease; }
@@ -214,8 +217,8 @@
 .quote-ornament { display: block; margin-bottom: 8px; color: var(--primary); font-size: 22px; }
 @media (min-width: 768px) { .sagittarius-quote p { font-size: 20px; } .sagittarius-quote cite { font-size: 10px; } }
 @keyframes quote-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.sagittarius-signature { color: var(--lime); fill: currentColor; }
-.sagittarius-heading { font: 10px var(--font-mono); }
+.sagittarius-signature { color: var(--lime); fill: currentColor; filter: drop-shadow(var(--shadow-constellation)); }
+.sagittarius-heading { font: 12px var(--font-mono); }
 .sagittarius-twinkle { stroke: var(--neon); transform-box: fill-box; transform-origin: center; animation: constellation-twinkle 5s ease-in-out infinite; }
 .sagittarius-twinkle-1 { animation-delay: -1.7s; }
 .sagittarius-twinkle-2 { animation-delay: -3.4s; }
@@ -280,9 +283,17 @@
 @utility animate-spin-slow { animation: spin 18s linear infinite; }
 @utility animate-glitch { animation: glitch 4s infinite; }
 @utility text-gradient {
-  background: linear-gradient(90deg, var(--neon), var(--lime), var(--amber), var(--neon));
+  background: var(--gradient-heading);
   background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: marquee-bg 6s linear infinite;
+}
+@utility section-heading {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-wrap: balance;
+  @media (min-width: 768px) { font-size: 3.75rem; }
 }
 @keyframes marquee-bg { to { background-position: 300% 0; } }
 @utility glass {
@@ -318,6 +329,10 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 .project-track {

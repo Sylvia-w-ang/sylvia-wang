@@ -21,7 +21,7 @@ export function NotesSection() {
             <p className="font-mono text-sm text-lime">// learning.log</p>
           </Reveal>
           <Reveal delay={100}>
-            <h2 className="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
+            <h2 className="section-heading mt-4 max-w-4xl">
               My <span className="text-gradient">interdisciplinary exploration</span>
             </h2>
           </Reveal>
@@ -80,7 +80,7 @@ export function NotesSection() {
              <Button variant="outline"
               type="button"
               onClick={() => setCategory("All")}
-              className="mt-6 border border-neon px-4 py-2 font-mono text-sm text-neon transition-colors hover:bg-neon/10 focus-visible:outline-2 focus-visible:outline-neon"
+              className="mt-6 font-mono"
             >
               Reset filters
              </Button>
