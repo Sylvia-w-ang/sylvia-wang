@@ -189,7 +189,7 @@ export function ExperienceTimeline() {
   }, []);
 
   return (
-    <div ref={timelineRef} className="experience-timeline relative border-l border-border pl-6 md:pl-10">
+    <div ref={timelineRef} className="experience-timeline relative pl-6 md:pl-0">
       <span aria-hidden="true" className="experience-timeline-track">
         <span className="experience-timeline-fill" />
       </span>
@@ -204,12 +204,16 @@ export function ExperienceTimeline() {
         const bullets = parts.filter((part) => part.startsWith("•")).map((part) => part.replace(/^•\s*/, ""));
 
         return (
-          <Reveal key={e.role} delay={i * 60} className="relative border-b border-border">
+          <Reveal key={e.role} delay={i * 60} className="relative grid grid-cols-1 border-b border-border md:grid-cols-[192px_minmax(0,1fr)]">
             <span
               aria-hidden="true"
-              className={`absolute -left-[29px] top-9 size-2 rounded-full transition-colors duration-300 md:-left-[45px] ${isOpen ? "bg-lime" : "bg-neon/60"}`}
+              className={`absolute -left-[29px] top-9 size-2 rounded-full transition-colors duration-300 md:left-[196px] ${isOpen ? "bg-lime" : "bg-neon/60"}`}
             />
-            <div className="min-w-0">
+            <div className="hidden min-w-0 pt-1 pr-5 text-right font-mono text-xs md:block">
+              <span className="block text-lime">{e.date}</span>
+              {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
+            </div>
+            <div className="relative min-w-0 md:pl-9">
               <Button
                 variant="disclosure"
                 type="button"
@@ -232,7 +236,7 @@ export function ExperienceTimeline() {
                       </span>
                     )}
                   </span>
-                  <span className="shrink-0 font-mono text-xs sm:text-right">
+                  <span className="shrink-0 font-mono text-xs sm:text-right md:hidden">
                     <span className="block text-lime">{e.date}</span>
                     {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
                   </span>
