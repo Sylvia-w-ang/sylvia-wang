@@ -205,10 +205,6 @@ export function ExperienceTimeline() {
 
         return (
           <Reveal key={e.role} delay={i * 60} className="relative grid grid-cols-1 border-b border-border md:grid-cols-[192px_minmax(0,1fr)]">
-            <span
-              aria-hidden="true"
-              className={`absolute -left-[29px] top-9 size-2 rounded-full transition-colors duration-300 md:left-[196px] ${isOpen ? "bg-lime" : "bg-neon/60"}`}
-            />
             <div className="hidden min-w-0 pt-1 pr-5 text-right font-mono text-xs md:block">
               <span className="block text-lime">{e.date}</span>
               {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
