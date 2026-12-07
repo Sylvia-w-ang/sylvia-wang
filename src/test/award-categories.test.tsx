@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AwardCategories } from "@/components/award-categories";
 import { awardCategories } from "@/data/awards";
@@ -64,5 +64,21 @@ describe("Award category navigation", () => {
     expect(awardsText).toHaveTextContent("3rd Place │ U30 Team @ 2026 Canadian National Championships");
     expect(awardsText?.querySelector("ul")).toBeTruthy();
     expect(awardsText?.parentElement).toBe(clip?.parentElement);
+  });
+
+  it("shows the basketball photo in the athletics collage with the other sport photos", () => {
+    render(<AwardCategories />);
+    fireEvent.click(screen.getByRole("button", { name: "Athletics" }));
+    const collage = screen.getByRole("complementary", { name: "Athletics photo and performance collage" });
+    expect(within(collage).getByAltText(/Basketball game/)).toBeInTheDocument();
+    expect(within(collage).getByAltText(/Taekwondo competition/)).toBeInTheDocument();
+    expect(within(collage).getByAltText(/Tchoukball match/)).toBeInTheDocument();
+  });
+
+  it("presents the four visual artworks as a collage", () => {
+    render(<AwardCategories />);
+    fireEvent.click(screen.getByRole("button", { name: "Arts" }));
+    const collage = screen.getByRole("complementary", { name: "Arts photo collage" });
+    expect(within(collage).getAllByRole("img")).toHaveLength(4);
   });
 });

@@ -58,3 +58,4 @@
 - [x] Harmonize section typography, project frames, and shared interactions; brighten Sagittarius and verify desktop/mobile rendering.
 - [x] Add the four artwork photos to Visual Arts, the basketball photo to Basketball, and the bridge demonstration to Junior Design.
 - [x] Verify uploaded media on desktop and mobile and run the relevant tests.
+- [x] Put the basketball photo in the athletics collage and present the Visual Arts artworks as a collage; verify desktop and mobile.

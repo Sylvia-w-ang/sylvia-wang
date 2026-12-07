@@ -4,7 +4,7 @@ import { flushSync } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { awardCategories } from "@/data/awards";
-import { AthleticsCollage } from "@/components/athletics-collage";
+import { MediaCollage } from "@/components/media-collage";
 
 export function AwardCategories() {
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
@@ -22,6 +22,8 @@ export function AwardCategories() {
         const isOpen = openCategories.has(category.id) || hoveredCategory === category.id || focusedCategory === category.id;
         const panelId = `awards-${category.id}`;
         const video = category.groups.find(group => group.video)?.video;
+        const collagePhotos = category.groups.flatMap(group => group.photos ?? []);
+        const hasCollage = Boolean(video) || collagePhotos.length > 0;
         return (
           <div key={category.id} className="border-b border-border"
             onPointerEnter={(event) => { if (event.pointerType !== "touch") setHoveredCategory(category.id); }}
@@ -42,7 +44,7 @@ export function AwardCategories() {
                 <DirectionalArrow expanded={isOpen} className="text-neon" />
               </Button>
             </h3>
-            <div id={panelId} hidden={!isOpen} role="region" aria-label={`${category.title} awards`} className={video ? "grid items-start gap-10 pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-16" : "pb-8 md:pr-16"}>
+            <div id={panelId} hidden={!isOpen} role="region" aria-label={`${category.title} awards`} className={hasCollage ? "grid items-start gap-10 pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-16" : "pb-8 md:pr-16"}>
               <div className="space-y-8">
                 {category.groups.map((group, index) => (
                   <div key={group.heading ?? index}>
@@ -60,22 +62,13 @@ export function AwardCategories() {
                           </li>
                         ))}
                       </ul>
-                      {isOpen && group.photos && (
-                        <div aria-label={`${group.heading ?? category.title} photos`} className={`mt-8 grid items-start gap-6 ${group.photos.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
-                          {group.photos.map(photo => (
-                            <a key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View full image: ${photo.alt}`} className="block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-                              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="mx-auto block max-h-[480px] w-full border border-border bg-surface object-contain" />
-                            </a>
-                          ))}
-                        </div>
-                      )}
                     </div>
                   </div>
                 ))}
               </div>
-              {isOpen && video && (
-                <aside aria-label="Athletics photo and performance collage" className="min-w-0 md:sticky md:top-24">
-                  <AthleticsCollage video={video} photos={category.photos} />
+              {isOpen && hasCollage && (
+                <aside aria-label={`${category.title} ${video ? "photo and performance" : "photo"} collage`} className="min-w-0 md:sticky md:top-24">
+                  <MediaCollage video={video} photos={collagePhotos} layout={category.collage ?? "gallery"} />
                 </aside>
               )}
             </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { GripHorizontal, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { AwardCategory, AwardGroup } from "@/data/awards";
+import type { AwardGroup, AwardPhoto, CollageLayout } from "@/data/awards";
 
 type Position = { x: number; y: number };
 
@@ -32,7 +32,7 @@ function DraggableFrame({ children, label, className }: { children: ReactNode; l
   }
 
   return (
-    <div ref={frame} className={`${className} athletics-collage-frame`} data-dragging={active} style={{ translate: `${position.x}px ${position.y}px` }}
+    <div ref={frame} className={`${className} media-collage-frame`} data-dragging={active} style={{ translate: `${position.x}px ${position.y}px` }}
       onPointerDown={start}
       onPointerMove={event => {
         const current = drag.current;
@@ -54,7 +54,7 @@ function DraggableFrame({ children, label, className }: { children: ReactNode; l
   );
 }
 
-export function AthleticsCollage({ video, photos }: { video: NonNullable<AwardGroup["video"]>; photos: AwardCategory["photos"] }) {
+export function MediaCollage({ video, photos, layout }: { video?: NonNullable<AwardGroup["video"]> | undefined; photos: AwardPhoto[]; layout: CollageLayout }) {
   const [revision, setRevision] = useState(0);
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -75,16 +75,18 @@ export function AthleticsCollage({ video, photos }: { video: NonNullable<AwardGr
       <div className="mb-2 flex justify-end">
         <Button variant="ghost" size="icon" aria-label="Reset collage positions" title="Reset collage positions" onClick={() => setRevision(current => current + 1)}><RotateCcw /></Button>
       </div>
-      <div ref={container} className="athletics-collage">
-        <DraggableFrame key={`video-${revision}`} label="Poomsae video" className="athletics-collage-video">
-          <video controls autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label="Taekwondo Poomsae performance" className="block aspect-[9/16] w-full bg-background object-contain">
-            <source src={video.src} type="video/mp4" />
-            <a href={video.src}>View Poomsae performance</a>
-          </video>
-          {video.caption && <p className="mt-3 font-mono text-xs text-muted-foreground">{video.caption}</p>}
-        </DraggableFrame>
-        {photos?.map((photo, index) => (
-          <DraggableFrame key={`${photo.src}-${revision}`} label={index === 0 ? "Taekwondo photo" : "Tchoukball photo"} className={`athletics-collage-photo athletics-collage-photo-${index}`}>
+      <div ref={container} className={`media-collage media-collage--${layout}`}>
+        {video && (
+          <DraggableFrame key={`video-${revision}`} label="Poomsae video" className="media-collage-video">
+            <video controls autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label="Taekwondo Poomsae performance" className="block aspect-[9/16] w-full bg-background object-contain">
+              <source src={video.src} type="video/mp4" />
+              <a href={video.src}>View Poomsae performance</a>
+            </video>
+            {video.caption && <p className="mt-3 font-mono text-xs text-muted-foreground">{video.caption}</p>}
+          </DraggableFrame>
+        )}
+        {photos.map(photo => (
+          <DraggableFrame key={`${photo.src}-${revision}`} label={photo.label} className={`media-collage-slot media-collage-slot-${photo.slot}`}>
             <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" draggable={false} className="block h-auto w-full select-none" />
           </DraggableFrame>
         ))}
