@@ -5,7 +5,7 @@ export const skillGroups = [
   },
   {
     name: "CAD & Design",
-    items: ["SolidWorks", "Tinkercad", "Illustrator", "Photoshop", "Framer", "InDesign", "Canva"],
+    items: ["SolidWorks", "Onshape", "Tinkercad", "Illustrator", "Photoshop", "Framer", "InDesign", "Canva"],
   },
   {
     name: "Hardware & Manufacturing",
