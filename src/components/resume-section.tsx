@@ -7,7 +7,6 @@ import { AwardCategories } from "@/components/award-categories";
 import { Button } from "@/components/ui/button";
 import cdlPhoto from "@/assets/cdl-apprentice.jpg.asset.json";
 
-
 type Experience = {
   role: string;
   org?: string;
@@ -59,7 +58,7 @@ const experienceData: Experience[] = [
   {
     role: "Apprentice",
     org: "Creative Destruction Lab Vancouver",
-    photo: { src: cdlPhoto.url, alt: "Sylvia Wang’s name placard at Creative Destruction Lab Vancouver, UBC Sauder School of Business", caption: "Creative Destruction Lab Vancouver · UBC Sauder" },
+
     date: "January 2026 — April 2026",
     loc: "Vancouver, BC",
     description:
@@ -204,7 +203,11 @@ export function ExperienceTimeline() {
         const bullets = parts.filter((part) => part.startsWith("•")).map((part) => part.replace(/^•\s*/, ""));
 
         return (
-          <Reveal key={e.role} delay={i * 60} className="relative grid grid-cols-1 border-b border-border md:grid-cols-[192px_minmax(0,1fr)]">
+          <Reveal
+            key={e.role}
+            delay={i * 60}
+            className="relative grid grid-cols-1 border-b border-border md:grid-cols-[192px_minmax(0,1fr)]"
+          >
             <div className="hidden min-w-0 pt-1 pr-5 text-right font-mono text-xs md:block">
               <span className="block text-lime">{e.date}</span>
               {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
@@ -248,8 +251,21 @@ export function ExperienceTimeline() {
                 >
                   {e.photo && (
                     <figure className="float-right mb-3 ml-5 w-[28%] max-w-[180px]">
-                      <a href={e.photo.src} target="_blank" rel="noopener noreferrer" aria-label="View Creative Destruction Lab photo full size" className="block border border-border p-1 focus-visible:outline-2 focus-visible:outline-neon">
-                        <img src={e.photo.src} alt={e.photo.alt} width={2000} height={1500} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                      <a
+                        href={e.photo.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="View Creative Destruction Lab photo full size"
+                        className="block border border-border p-1 focus-visible:outline-2 focus-visible:outline-neon"
+                      >
+                        <img
+                          src={e.photo.src}
+                          alt={e.photo.alt}
+                          width={2000}
+                          height={1500}
+                          loading="lazy"
+                          className="aspect-[4/3] w-full object-cover"
+                        />
                       </a>
                     </figure>
                   )}
@@ -309,7 +325,6 @@ export function ResumeSection() {
       <Section id="awards" label="achievements.log" title="Achievements">
         <AwardCategories />
       </Section>
-
     </div>
   );
 }
