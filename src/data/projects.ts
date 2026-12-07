@@ -160,8 +160,8 @@ export const projects: Project[] = [
   {
     slug: "utek-bridge",
     media: [
-      { type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "Movable bridge prototype with syringe-driven hydraulic actuation.", width: 1800, height: 1350 },
-      { type: "video", src: bridgeVideo.url, poster: bridgePoster.url, alt: "Junior Design movable bridge prototype demonstration", caption: "Bridge prototype demonstration during Junior Design.", width: 1080, height: 1920 },
+      { type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "", width: 1800, height: 1350 },
+      { type: "video", src: bridgeVideo.url, poster: bridgePoster.url, alt: "Junior Design movable bridge prototype demonstration", caption: "", width: 1080, height: 1920 },
     ],
     tag: "Competitor · November 2026",
     title: "Back to Basics",
