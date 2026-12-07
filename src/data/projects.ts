@@ -28,7 +28,17 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "poombot",
-    media: [{ type: "video", src: poombotVideo.url, poster: poombotPoster.url, alt: "PoomBot skeletal landmark motion analysis demonstration", caption: "Skeletal tracking and movement analysis prototype.", width: 1050, height: 1878 }],
+    media: [
+      {
+        type: "video",
+        src: poombotVideo.url,
+        poster: poombotPoster.url,
+        alt: "PoomBot skeletal landmark motion analysis demonstration",
+        caption: "Skeletal tracking and movement analysis prototype.",
+        width: 1050,
+        height: 1878,
+      },
+    ],
     tag: "Founder & Chief Executive Officer · May 2025 — Now",
     title: "PoomBot",
     tagline: "Building the Khan Academy for form martial arts.",
@@ -84,7 +94,16 @@ export const projects: Project[] = [
   },
   {
     slug: "dentstein",
-    media: [{ type: "image", src: dentsteinPhoto.url, alt: "DENTSTEIN team receiving the Grand Unicorn and Acer Medical awards at the 2026 WCA competition", caption: "2026 WCA competition · Grand Unicorn Award and Acer Medical Corporate Special Award.", width: 2000, height: 1333 }],
+    media: [
+      {
+        type: "image",
+        src: dentsteinPhoto.url,
+        alt: "DENTSTEIN team receiving the Grand Unicorn and Acer Medical awards at the 2026 WCA competition",
+        caption: "2026 WCA competition · Grand Unicorn Award and Acer Medical Corporate Special Award.",
+        width: 2000,
+        height: 1333,
+      },
+    ],
     bilingualNotebook: dentsteinNotebook,
     tag: "Chief Product Officer · August 2026",
     title: "DENTSTEIN",
@@ -109,7 +128,8 @@ export const projects: Project[] = [
     slug: "biomedical-wearable",
     notebook: biomedicalDesignNotes,
     tag: "Design Team Member · September 2026 — Now",
-    title: "ECG + GSR Wearable",
+    title: "Biomedical Engineering Design Team",
+    sub: "ECG + GSR Wearable",
     tagline: "How does physiological signals correlate to stress and emotions?",
     sub: "",
     body: "",
@@ -126,7 +146,7 @@ export const projects: Project[] = [
         points: [
           "Recruited to design a wearable sensing garment integrating ECG (electrocardiogram) and GSR (galvanic skin response) sensors to analyze correlations between physiological signals, stress, and emotion.",
           "Optimizing sensor integration, electrode placement, and IMU (inertial measurement unit) positioning to balance signal quality and user comfort.",
-          "Conducted literature review and co-authoring “How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?\"",
+          'Conducted literature review and co-authoring “How do wearables place and attach ECG and GSR electrodes, and how does that affect signal quality and comfort?"',
         ],
       },
     ],
@@ -160,8 +180,23 @@ export const projects: Project[] = [
   {
     slug: "utek-bridge",
     media: [
-      { type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "", width: 1800, height: 1350 },
-      { type: "video", src: bridgeVideo.url, poster: bridgePoster.url, alt: "Junior Design movable bridge prototype demonstration", caption: "", width: 1080, height: 1920 },
+      {
+        type: "image",
+        src: bridgePhoto.url,
+        alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms",
+        caption: "",
+        width: 1800,
+        height: 1350,
+      },
+      {
+        type: "video",
+        src: bridgeVideo.url,
+        poster: bridgePoster.url,
+        alt: "Junior Design movable bridge prototype demonstration",
+        caption: "",
+        width: 1080,
+        height: 1920,
+      },
     ],
     tag: "Competitor · November 2026",
     title: "Back to Basics",
