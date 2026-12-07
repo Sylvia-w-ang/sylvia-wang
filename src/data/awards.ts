@@ -2,19 +2,26 @@ import poomsaeVideo from "@/assets/poomsae-performance.mp4.asset.json";
 import poomsaePoster from "@/assets/poomsae-poster.jpg.asset.json";
 import taekwondoPhoto from "@/assets/taekwondo-high-kick.jpg.asset.json";
 import tchoukballPhoto from "@/assets/tchoukball-match.jpg.asset.json";
+import robotIllustration from "@/assets/robot-illustration.jpg.asset.json";
+import robotMixedMedia from "@/assets/robot-mixed-media.jpg.asset.json";
+import metaverseArtwork from "@/assets/metaverse-artwork.jpg.asset.json";
+import characterIllustration from "@/assets/character-illustration.jpg.asset.json";
+import basketballPhoto from "@/assets/basketball-match.jpg.asset.json";
 
 export type Award = { title: string; description?: string };
+type AwardPhoto = { src: string; alt: string; width: number; height: number };
 export type AwardGroup = {
   heading?: string;
   summary?: string;
   awards: Award[];
+  photos?: AwardPhoto[];
   video?: { src: string; poster: string; caption: string };
 };
 export type AwardCategory = {
   id: string;
   title: string;
   groups: AwardGroup[];
-  photos?: { src: string; alt: string; width: number; height: number }[];
+  photos?: AwardPhoto[];
 };
 
 export const awardCategories: AwardCategory[] = [
@@ -41,6 +48,12 @@ export const awardCategories: AwardCategory[] = [
     groups: [
       {
         heading: "Visual Arts",
+        photos: [
+          { src: robotIllustration.url, alt: "Colorful hand-drawn robots and an iBox assembly line", width: 1324, height: 1843 },
+          { src: robotMixedMedia.url, alt: "Mixed-media collage combining a humanoid robot, machinery, and historical imagery", width: 960, height: 1227 },
+          { src: metaverseArtwork.url, alt: "Metaverse artwork with a virtual-reality headset, illustrated gears, and paper collage", width: 1434, height: 1920 },
+          { src: characterIllustration.url, alt: "Colorful character illustration with a central yellow octopus and playful figures", width: 1405, height: 1920 },
+        ],
         awards: [
           { title: "1st Place │ Graphic Design @ 2023 Fuhsing Art Exhibition" },
           { title: "Honorable Mention │ Comic Art @ 2023 Fuhsing Art Exhibition" },
@@ -120,6 +133,7 @@ export const awardCategories: AwardCategory[] = [
 
       {
         heading: "Basketball",
+        photos: [{ src: basketballPhoto.url, alt: "Basketball game with players in red and white jerseys on an indoor court", width: 829, height: 1108 }],
         awards: [
           {
             title: "Senior Girls “Heart of a Lion” Award (Burnaby Mountain Secondary School)",

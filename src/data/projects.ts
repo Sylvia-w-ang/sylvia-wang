@@ -6,6 +6,8 @@ import bridgePhoto from "@/assets/utek-bridge-prototype.jpg.asset.json";
 import dentsteinPhoto from "@/assets/dentstein-award.jpg.asset.json";
 import poombotVideo from "@/assets/poombot-motion.mp4.asset.json";
 import poombotPoster from "@/assets/poombot-poster.jpg.asset.json";
+import bridgeVideo from "@/assets/utek-bridge-demonstration.mp4.asset.json";
+import bridgePoster from "@/assets/utek-bridge-demonstration-poster.jpg.asset.json";
 
 export type Project = {
   slug: string;
@@ -157,7 +159,10 @@ export const projects: Project[] = [
   },
   {
     slug: "utek-bridge",
-    media: [{ type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "Movable bridge prototype with syringe-driven hydraulic actuation.", width: 1800, height: 1350 }],
+    media: [
+      { type: "image", src: bridgePhoto.url, alt: "Wooden movable bridge prototype with syringe-driven hydraulic mechanisms", caption: "Movable bridge prototype with syringe-driven hydraulic actuation.", width: 1800, height: 1350 },
+      { type: "video", src: bridgeVideo.url, poster: bridgePoster.url, alt: "Junior Design movable bridge prototype demonstration", caption: "Bridge prototype demonstration during Junior Design.", width: 1080, height: 1920 },
+    ],
     tag: "Competitor · November 2026",
     title: "Back to Basics",
     tagline: "Built a movable bridge.",

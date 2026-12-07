@@ -60,6 +60,15 @@ export function AwardCategories() {
                           </li>
                         ))}
                       </ul>
+                      {isOpen && group.photos && (
+                        <div aria-label={`${group.heading ?? category.title} photos`} className={`mt-8 grid items-start gap-6 ${group.photos.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+                          {group.photos.map(photo => (
+                            <a key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View full image: ${photo.alt}`} className="block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="mx-auto block max-h-[480px] w-full border border-border bg-surface object-contain" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}

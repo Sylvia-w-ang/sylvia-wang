@@ -56,3 +56,5 @@
 - [x] Redesign the Projects overview as a swipeable cover-card carousel with deck or photo covers.
 - [x] Restyle Sagittarius with a celestial bow, bottom-right label, and three arcing quote stars; verify hover, keyboard, and mobile access.
 - [x] Harmonize section typography, project frames, and shared interactions; brighten Sagittarius and verify desktop/mobile rendering.
+- [x] Add the four artwork photos to Visual Arts, the basketball photo to Basketball, and the bridge demonstration to Junior Design.
+- [x] Verify uploaded media on desktop and mobile and run the relevant tests.
