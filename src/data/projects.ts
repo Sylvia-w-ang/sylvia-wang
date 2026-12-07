@@ -131,7 +131,6 @@ export const projects: Project[] = [
     title: "Biomedical Engineering Design Team",
     sub: "ECG + GSR Wearable",
     tagline: "How does physiological signals correlate to stress and emotions?",
-    sub: "",
     body: "",
     links: [
       {
