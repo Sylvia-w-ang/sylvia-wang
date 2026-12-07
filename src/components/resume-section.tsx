@@ -302,7 +302,7 @@ export function ResumeSection() {
         </div>
       </section>
 
-      <Section id="experience" label="experience.log" title="The Journey">
+      <Section id="experience" label="experience.log" title="Experience">
         <ExperienceTimeline />
       </Section>
 
