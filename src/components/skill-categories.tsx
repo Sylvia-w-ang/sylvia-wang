@@ -87,10 +87,14 @@ export function SkillCategories() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
+    // Content above can change height without a scroll (images loading, rows expanding).
+    const pageObserver = new ResizeObserver(schedule);
+    pageObserver.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      pageObserver.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
