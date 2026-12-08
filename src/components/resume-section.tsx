@@ -20,7 +20,7 @@ const experienceData: Experience[] = [
   {
     role: "Undergraduate Research Assistant",
     org: "University of British Columbia",
-    date: "March 2026 — Present ",
+    date: "MAR 2026 — Present",
     loc: "Vancouver, BC",
     description:
       "Overview: This research investigates the relationship between flow states, optimal psychological experiences characterized by complete absorption, effortless control, and intrinsic motivation, and performance quality in skilled martial artists.\n• Scored narrations from all 50 research participants, coding 750+ narration units across 5 dimensions: perspective, temporal locus, sentiment, immersion, and 6 flow facets (action-awareness merging, concentration on task, loss of self-consciousness, sense of control, intrinsic reward, and transformation of time); also conducted session-level ratings of flow facets.\n• Recruited to be 1/50 research participants based on Taekwondo experience.\n• Engaged in weekly meetings with research groups across industries, building an in-depth understanding of diverse research approaches and methods.",
@@ -28,21 +28,21 @@ const experienceData: Experience[] = [
   {
     role: "Head of Student Advisory",
     org: "iPerform Education",
-    date: "March 2026 — Present",
+    date: "MAR 2026 — Present",
     description:
       "• Co-founded an educational consulting company supporting families worldwide with academic planning and global education pathways.\n• Lead student advisory operations, mentorship programs, and event planning.",
   },
   {
     role: "Ambassador",
     org: "YELL Canada",
-    date: "April 2026 — Present",
+    date: "APR 2026 — Present",
     description:
       "• Write sponsorship and funding letters to support organizational initiatives.\n• Promote entrepreneurship through classroom visits and event facilitation.",
   },
   {
     role: "Operations Director & Staff Instructor",
     org: "University of Toronto Taekwondo Organization",
-    date: "July 2026 — Present",
+    date: "JULY 2026 — Present",
     loc: "Toronto, ON",
     description:
       "• Coordinating and managing CCR for executive team members. \n• Serve as supporting personnel when a given ask or project requires additional help. \n• Support and facilitate instruction through techinque demonstrating, target/pad holding, acting as sprring partners, providing tips and instructions for students, etc. ",
@@ -50,7 +50,7 @@ const experienceData: Experience[] = [
   {
     role: "Sports and Wellness Director",
     org: "Materials Science and Engineering Club, University of Toronto",
-    date: "July 2026 — Present",
+    date: "JULY 2026 — Present",
     loc: "Toronto, ON",
     description:
       "• Designing MSE’s chariot for the annual Chariot Race. \n• Organizing and promoting the Torstein A. Unigard Ping Pong Tournament. \n• Coordinating interdisciplinary sports events. \n• Proposing and organizing a wellness event through the Skule Wellness Grant Program.",
@@ -59,7 +59,7 @@ const experienceData: Experience[] = [
     role: "Apprentice",
     org: "Creative Destruction Lab Vancouver",
 
-    date: "January 2026 — April 2026",
+    date: "JAN 2026 — APRIL 2026",
     loc: "Vancouver, BC",
     description:
       "• Selected as 1 of 5 apprentices for the 2025/2026 cohort, engaging with 14 startup teams and industry experts.\n• Delivered 2 individual presentations to the full assembly of peers, founders, and mentors.\n• Shadowed mentors in small-group meetings and large-room discussions while building knowledge in deep tech and entrepreneurship through workshops, case studies, and research projects.",
@@ -67,7 +67,7 @@ const experienceData: Experience[] = [
   {
     role: "Co-Founder & Co-President",
     org: "Business Club, Burnaby Mountain Secondary School",
-    date: "September 2025 — June 2026",
+    date: "SEPT 2025 — JUNE 2026",
     loc: "Burnaby, BC",
     description:
       "• Recruited 30+ members and led weekly meetings. \n• Co-hosted the school's first entrepreneurship fair: created banners/posters, promoted the event, managed 15 booths, and ran a club booth.",
@@ -75,7 +75,7 @@ const experienceData: Experience[] = [
   {
     role: "Taekwondo Poomsae Coach",
     org: "East Vancouver Taekwondo",
-    date: "May 2025 — June 2026",
+    date: "MAY 2025 — JUNE 2026",
     loc: "Vancouver, BC",
     description: "• Coached 30+ athletes (ages 6–20) competing at provincial, national, and international levels.",
   },
@@ -83,20 +83,20 @@ const experienceData: Experience[] = [
   {
     role: "Income Tax Preparer",
     org: "Tax Clinic, Burnaby Mountain Secondary School",
-    date: "Feburary 2025 — April 2026",
+    date: "FEB 2025 — APRIL 2026",
     loc: "Burnaby, BC",
     description:
       "• Participated in tax law and tax filing software seminars, promoted tax clinic, maintained confidentiality, scheduled and mentored volunteers, conducted client interviews, prepared tax returns, and corresponded with CRA and employers on questions.",
   },
   {
     role: "Math & Science Tutor",
-    date: "November 2024 — August 2026",
+    date: "NOV 2024 — AUG 2026",
     description: "• Delivered 1:1 in-person and online tutoring for elementary and high school students.",
   },
   {
     role: "Social Media Marketing Intern",
     org: "Gogolook",
-    date: "August 2025",
+    date: "AUG 2025",
     loc: "Taipei, Taiwan",
     description:
       "• Drafted, revised, and published 30+ social media posts across Threads, Facebook, and Instagram, accumulating 300k+ engagements.\n• Analyzed 10+ market competitors and developed and presented 5+ engagement strategies.\n• Communicated progress through daily written reports and verbal presentations in Mandarin.\n• Contributed to short-form video ideation, script writing, and filming.",
@@ -104,7 +104,7 @@ const experienceData: Experience[] = [
   {
     role: "Summer Camp Leader",
     org: "SFU Camps",
-    date: "July 2025 — August 2025",
+    date: "July 2025 — AUG 2025",
     loc: "Burnaby, BC",
     description:
       "• Led 5 activities for 30+ kids weekly, mentored campers of ages 5-15, part of 4 different weekly camps. \n• Named Volunteer of the Week (3 of 70+ volunteers).",
@@ -112,7 +112,7 @@ const experienceData: Experience[] = [
   {
     role: "Pharmacist Assistant",
     org: "Shoppers Drug Mart",
-    date: "August 2024",
+    date: "AUG 2024",
     loc: "Burnaby, BC",
     description:
       " • Supported pharmacy operations through customer service, inventory management, and medication preparation assistance.",
