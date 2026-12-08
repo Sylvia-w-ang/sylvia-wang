@@ -17,7 +17,7 @@
 - Project detail pages share previous/next project navigation at the top and bottom, following the overview order with typed links and disabled endpoints so visitors can browse without returning to the list.
 - Use measured single-line text for the rotating intro role only; fit to container width and reserve the longest role so it stays complete without animation-driven resizing. The tagline under it and card descriptions keep their normal size and wrap instead of shrinking.
 - Keep resume awards in grouped data and reveal unboxed rows on pointer hover or keyboard focus, retaining click toggles for touch; track the whole row so visitors can reach awards and media without collapse.
-- Render resume skills as permanent two-column icon-led rows with categories on the left and wrapping topic tags on the right at every width; use shared skill data and topic-tag styling to keep home, resume, and Notes consistent.
+- Render résumé skills as an always-visible chronological journey from shared skill data; separate journey entries from ticker categories to preserve the home ticker.
 - Render experience descriptions as separate prose and semantic bullet lists from existing text; preserve supplied wording while making accomplishments scannable.
 - Reveal the experience timeline's token-based gradient using frame-throttled scroll measurements and resize observation, so expanded descriptions keep progress aligned; disable smoothing for reduced motion.
 - Keep event notes in structured data with an indexed overview and unnested detail routes; preserve the meaning while editing for clarity, and provide topic filtering, full-text search, and section navigation.

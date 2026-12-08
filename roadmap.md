@@ -59,3 +59,4 @@
 - [x] Add the four artwork photos to Visual Arts, the basketball photo to Basketball, and the bridge demonstration to Junior Design.
 - [x] Verify uploaded media on desktop and mobile and run the relevant tests.
 - [x] Put the basketball photo in the athletics collage and present the Visual Arts artworks as a collage; verify desktop and mobile.
+- [x] Replace the résumé skills list with the supplied 12-step learning journey and verify desktop/mobile.

@@ -1,38 +1,27 @@
-import { Code2, PenTool, Cpu, Wrench } from "lucide-react";
-import { skillGroups } from "@/data/skills";
-
-const treatments = [
-  { icon: Code2, accent: "text-neon" },
-  { icon: PenTool, accent: "text-lime" },
-  { icon: Cpu, accent: "text-amber" },
-  { icon: Wrench, accent: "text-neon" },
-] as const;
+import { skillJourney } from "@/data/skills";
+import { Reveal } from "@/components/site";
 
 export function SkillCategories() {
   return (
-    <div className="border-t border-border">
-      {skillGroups.map((group, index) => {
-        const treatment = treatments[index];
-        if (!treatment) return null;
-        const Icon = treatment.icon;
-        return (
-          <div key={group.name} className="grid grid-cols-[minmax(0,140px)_minmax(0,1fr)] items-start gap-4 border-b border-border py-6 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-8 md:py-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
-            <h3 className="flex min-w-0 items-start gap-2 md:gap-4">
-              <Icon aria-hidden="true" className={`mt-0.5 size-4 shrink-0 md:size-6 ${treatment.accent}`} />
-              <span className="min-w-0 break-words text-sm font-semibold leading-snug sm:text-lg md:text-xl">{group.name}</span>
-            </h3>
-            <div role="region" aria-label={`${group.name} skills`} className="min-w-0">
-              <ul className="flex flex-wrap gap-2">
-                {group.items.map(skill => (
-                  <li key={skill} className="topic-tag max-w-full [overflow-wrap:anywhere]">
-                    {skill}
-                  </li>
-                ))}
-              </ul>
+    <ol aria-label="Skills learning journey" className="border-t border-border">
+      {skillJourney.map((entry, index) => (
+        <li key={entry.date}>
+          <Reveal className="grid grid-cols-1 gap-4 border-b border-border py-7 md:grid-cols-[192px_minmax(0,1fr)] md:gap-9 md:py-9">
+            <div className="flex items-baseline gap-3 font-mono md:block md:text-right">
+              <p className="text-sm text-lime">{entry.date}</p>
+              <p className="text-xs text-muted-foreground md:mt-2">Age {entry.age}</p>
             </div>
-          </div>
-        );
-      })}
-    </div>
+            <div className="relative min-w-0 border-l border-border pl-5 md:pl-8">
+              <span aria-hidden="true" className="absolute -left-px top-0 h-8 w-px bg-neon" />
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="min-w-0 text-lg font-semibold leading-snug md:text-xl">{entry.tools.join(", ")}</h3>
+                <span aria-hidden="true" className="shrink-0 font-mono text-xs text-muted-foreground/50">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">{entry.description}</p>
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ol>
   );
 }
