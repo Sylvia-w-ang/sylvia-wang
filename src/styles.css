@@ -231,6 +231,25 @@
   .sagittarius-quote, .sagittarius-attribute svg { transition: none; }
 }
 .experience-timeline { --timeline-progress: 0%; }
+.skills-journey { position: relative; isolation: isolate; padding-bottom: 2px; }
+.skills-journey-road { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: -1; }
+.skills-journey-road path { stroke: var(--muted-foreground); stroke-width: 2; stroke-dasharray: 26 36; stroke-linecap: round; opacity: 0.5; }
+.skills-journey-step { padding: 38px 28px; min-height: 230px; display: flex; align-items: center; }
+.skills-journey-content { width: 100%; min-width: 0; }
+.skills-journey-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+.skills-journey-date { color: var(--muted-foreground); font-size: 14px; font-weight: 500; text-transform: uppercase; }
+.skills-journey-age { padding: 2px 10px; border-radius: 999px; color: var(--background); background: var(--lime); font-size: 11px; font-weight: 600; line-height: 1.4; }
+.skills-journey-title { font-size: 30px; font-weight: 700; line-height: 1.17; text-wrap: balance; overflow-wrap: break-word; }
+.skills-journey-description { margin-top: 14px; color: var(--muted-foreground); font-size: 18px; line-height: 1.55; }
+@media (min-width: 768px) {
+  .skills-journey-step { min-height: 290px; padding: 48px 54px; }
+  .skills-journey-content { width: 76%; }
+  .skills-journey-content-right { margin-left: auto; }
+  .skills-journey-date { font-size: 18px; }
+  .skills-journey-age { font-size: 12px; }
+  .skills-journey-title { font-size: 48px; line-height: 1.17; }
+  .skills-journey-description { font-size: 24px; }
+}
 .experience-timeline-track {
   position: absolute;
   inset-block: 0;
