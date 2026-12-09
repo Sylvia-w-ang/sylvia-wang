@@ -179,7 +179,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
   --collage-shadow: 0 12px 24px color-mix(in oklch, var(--background) 55%, transparent);
-  --gradient-timeline: linear-gradient(to bottom, var(--neon) 0%, var(--lime) 100%);
+  --gradient-timeline: linear-gradient(to bottom, transparent 0%, var(--neon) 50%, var(--lime) 100%);
   --shadow-timeline: 0 0 12px color-mix(in oklch, var(--neon) 45%, transparent);
   --constellation-line: color-mix(in oklch, var(--neon) 55%, transparent);
   --constellation-chart: color-mix(in oklch, var(--neon) 9%, transparent);
@@ -235,8 +235,8 @@
 .skills-journey-road { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: -1; }
 .skills-journey-road-base { stroke: var(--border); stroke-width: 1; }
 .skills-journey-road-progress { stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(var(--shadow-timeline)); }
-.skills-journey-stop-start { stop-color: var(--neon); }
-.skills-journey-stop-middle { stop-color: color-mix(in oklch, var(--neon), var(--lime)); }
+.skills-journey-stop-start { stop-color: var(--neon); stop-opacity: 0; }
+.skills-journey-stop-middle { stop-color: var(--neon); }
 .skills-journey-stop-end { stop-color: var(--lime); }
 .skills-journey-marker { fill: var(--lime); opacity: 0; filter: drop-shadow(0 0 6px var(--lime)); transition: opacity 200ms ease; }
 .skills-journey-step { padding: 28px 24px; min-height: 176px; display: flex; align-items: center; opacity: 0.45; transition: opacity 500ms ease; }
@@ -265,11 +265,10 @@
 }
 .experience-timeline-fill {
   position: absolute;
-  inset: 0 -1px;
+  inset: 0 -1px auto;
+  height: var(--timeline-progress);
   background: var(--gradient-timeline);
-  box-shadow: var(--shadow-timeline);
-  clip-path: inset(0 0 calc(100% - var(--timeline-progress)) 0);
-  transition: clip-path 120ms linear;
+  transition: height 120ms linear;
 }
 .experience-timeline-star {
   position: absolute;

@@ -1,5 +1,5 @@
 import { skillJourney } from "@/data/skills";
-import { Reveal, SCROLL_STAR_PATH, SCROLL_STAR_ROLL } from "@/components/site";
+import { Reveal, SCROLL_STAR_PATH } from "@/components/site";
 import { useEffect, useRef, useState } from "react";
 
 // A quadratic corner whose control point sits on the square corner is ~1.6232 radii long.
@@ -11,6 +11,7 @@ export function SkillCategories() {
   const journeyRef = useRef<HTMLOListElement>(null);
   const progressRef = useRef<SVGPathElement>(null);
   const markerRef = useRef<SVGGElement>(null);
+  const gradientRef = useRef<SVGLinearGradientElement>(null);
   const rowLengthsRef = useRef<number[]>([]);
   const [geometry, setGeometry] = useState({ width: 0, height: 0, path: "" });
 
@@ -77,10 +78,10 @@ export function SkillCategories() {
       if (!road) return;
       road.style.strokeDashoffset = String(1 - progress);
       if (marker && typeof road.getTotalLength === "function") {
-        const travelled = progress * road.getTotalLength();
-        const point = road.getPointAtLength(travelled);
-        // Same star as the header, rolling in step with the distance it has travelled along the road.
-        marker.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${travelled * SCROLL_STAR_ROLL}) scale(${16 / 24}) translate(-12 -12)`);
+        const point = road.getPointAtLength(progress * road.getTotalLength());
+        // Like the header: the drawn line fades in from its start to full colour at the star, which turns slowly.
+        gradientRef.current?.setAttribute("y2", String(Math.max(point.y, 1)));
+        marker.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${progress * 720}) scale(${16 / 24}) translate(-12 -12)`);
         marker.style.opacity = progress > 0 && progress < 1 ? "1" : "0";
       }
     };
@@ -106,7 +107,7 @@ export function SkillCategories() {
       {geometry.width > 0 && (
         <svg aria-hidden="true" className="skills-journey-road" width={geometry.width} height={geometry.height} viewBox={`0 0 ${geometry.width} ${geometry.height}`}>
           <defs>
-            <linearGradient id="skills-journey-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={geometry.height}>
+            <linearGradient ref={gradientRef} id="skills-journey-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={geometry.height}>
               <stop offset="0" className="skills-journey-stop-start" />
               <stop offset="0.5" className="skills-journey-stop-middle" />
               <stop offset="1" className="skills-journey-stop-end" />

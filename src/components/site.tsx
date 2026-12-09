@@ -130,9 +130,6 @@ function useScrollSpy() {
 // One star shape for every scroll-progress line (header, experience rail, skills road).
 export const SCROLL_STAR_PATH = "M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z";
 
-// Degrees the star turns per pixel it travels along a line, so it visibly rolls rather than slides.
-export const SCROLL_STAR_ROLL = 360 / 100;
-
 export function SiteNav() {
   const { active, progress } = useScrollSpy();
   const onHome = useRouterState({ select: (st) => st.location.pathname }) === "/";
