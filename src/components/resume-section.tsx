@@ -1,7 +1,7 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 
 import { useEffect, useRef, useState } from "react";
-import { Reveal, SCROLL_STAR_PATH, Section } from "@/components/site";
+import { Reveal, SCROLL_STAR_PATH, SCROLL_STAR_ROLL, Section } from "@/components/site";
 import { SkillCategories } from "@/components/skill-categories";
 import { AwardCategories } from "@/components/award-categories";
 import { Button } from "@/components/ui/button";
@@ -170,7 +170,7 @@ export function ExperienceTimeline() {
       // The reveal follows the reader, not the overall document scroll position.
       const progress = height > 0 ? Math.min(1, Math.max(0, (window.innerHeight * 0.65 - top) / height)) : 0;
       timeline.style.setProperty("--timeline-progress", `${progress * 100}%`);
-      timeline.style.setProperty("--timeline-rotation", `${progress * 720}deg`);
+      timeline.style.setProperty("--timeline-rotation", `${progress * height * SCROLL_STAR_ROLL}deg`);
       timeline.toggleAttribute("data-active", progress > 0 && progress < 1);
     };
     const schedule = () => {

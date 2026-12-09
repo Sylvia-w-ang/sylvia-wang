@@ -1,5 +1,5 @@
 import { skillJourney } from "@/data/skills";
-import { Reveal, SCROLL_STAR_PATH } from "@/components/site";
+import { Reveal, SCROLL_STAR_PATH, SCROLL_STAR_ROLL } from "@/components/site";
 import { useEffect, useRef, useState } from "react";
 
 // A quadratic corner whose control point sits on the square corner is ~1.6232 radii long.
@@ -77,9 +77,10 @@ export function SkillCategories() {
       if (!road) return;
       road.style.strokeDashoffset = String(1 - progress);
       if (marker && typeof road.getTotalLength === "function") {
-        const point = road.getPointAtLength(progress * road.getTotalLength());
-        // Same star as the header: centred on the line and turning twice over the full journey.
-        marker.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${progress * 720}) scale(${16 / 24}) translate(-12 -12)`);
+        const travelled = progress * road.getTotalLength();
+        const point = road.getPointAtLength(travelled);
+        // Same star as the header, rolling in step with the distance it has travelled along the road.
+        marker.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${travelled * SCROLL_STAR_ROLL}) scale(${16 / 24}) translate(-12 -12)`);
         marker.style.opacity = progress > 0 && progress < 1 ? "1" : "0";
       }
     };
