@@ -233,8 +233,8 @@
 .experience-timeline { --timeline-progress: 0%; }
 .skills-journey { position: relative; isolation: isolate; padding-bottom: 2px; }
 .skills-journey-road { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: -1; }
-.skills-journey-road-base { stroke: var(--border); stroke-width: 1; }
-.skills-journey-road-progress { stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(var(--shadow-timeline)); }
+.skills-journey-road-base { stroke: var(--border); stroke-width: 1; stroke-linejoin: miter; }
+.skills-journey-road-progress { stroke-width: 3; stroke-linecap: butt; stroke-linejoin: miter; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(var(--shadow-timeline)); }
 .skills-journey-stop-start { stop-color: var(--neon); stop-opacity: 0; }
 .skills-journey-stop-middle { stop-color: var(--neon); }
 .skills-journey-stop-end { stop-color: var(--lime); }

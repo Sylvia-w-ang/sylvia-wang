@@ -2,8 +2,6 @@ import { skillJourney } from "@/data/skills";
 import { Reveal, SCROLL_STAR_PATH } from "@/components/site";
 import { useEffect, useRef, useState } from "react";
 
-// A quadratic corner whose control point sits on the square corner is ~1.6232 radii long.
-const CORNER_LENGTH = 1.6232;
 // The road is drawn up to this fraction of the viewport height, so it tracks what is being read.
 const READER_LINE = 0.6;
 
@@ -25,23 +23,20 @@ export function SkillCategories() {
       let path = "";
       const left = 2;
       const right = width - 2;
-      const radius = width < 640 ? 18 : 32;
-      const straight = Math.max(right - left - radius * 2, 0);
+      // Square turns, matching the sharp corners used across the site.
+      const straight = Math.max(right - left, 0);
       const lengths: number[] = [];
       rows.forEach((row, index) => {
         const height = row.getBoundingClientRect().height;
-        const top = y;
         y += height;
         if (index === 0) {
-          path = `M ${left + radius} ${y} H ${right - radius}`;
+          path = `M ${left} ${y} H ${right}`;
           lengths.push(straight);
           return;
         }
-        const side = index % 2 === 1 ? right : left;
-        const inner = index % 2 === 1 ? right - radius : left + radius;
-        const end = index % 2 === 1 ? left + radius : right - radius;
-        path += ` Q ${side} ${top} ${side} ${top + radius} V ${y - radius} Q ${side} ${y} ${inner} ${y} H ${end}`;
-        lengths.push(radius * CORNER_LENGTH * 2 + Math.max(height - radius * 2, 0) + straight);
+        const end = index % 2 === 1 ? left : right;
+        path += ` V ${y} H ${end}`;
+        lengths.push(height + straight);
       });
       rowLengthsRef.current = lengths;
       setGeometry({ width, height: y, path });
