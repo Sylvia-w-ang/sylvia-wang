@@ -127,6 +127,9 @@ function useScrollSpy() {
   return { active, progress };
 }
 
+// One star shape for every scroll-progress line (header, experience rail, skills road).
+export const SCROLL_STAR_PATH = "M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z";
+
 export function SiteNav() {
   const { active, progress } = useScrollSpy();
   const onHome = useRouterState({ select: (st) => st.location.pathname }) === "/";
@@ -148,7 +151,7 @@ export function SiteNav() {
         <div className="absolute inset-y-0 left-0 bg-linear-to-r from-neon/0 via-neon to-lime" style={{ width: `${progress * 100}%` }} />
         <svg viewBox="0 0 24 24" className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 text-lime drop-shadow-[0_0_6px_var(--lime)]"
           style={{ left: `${progress * 100}%`, transform: `translate(-50%, -50%) rotate(${progress * 720}deg)` }}>
-          <path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+          <path fill="currentColor" d={SCROLL_STAR_PATH} />
         </svg>
       </div>
     </nav>

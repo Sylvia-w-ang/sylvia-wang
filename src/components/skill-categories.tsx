@@ -1,5 +1,5 @@
 import { skillJourney } from "@/data/skills";
-import { Reveal } from "@/components/site";
+import { Reveal, SCROLL_STAR_PATH } from "@/components/site";
 import { useEffect, useRef, useState } from "react";
 
 // A quadratic corner whose control point sits on the square corner is ~1.6232 radii long.
@@ -10,7 +10,7 @@ const READER_LINE = 0.6;
 export function SkillCategories() {
   const journeyRef = useRef<HTMLOListElement>(null);
   const progressRef = useRef<SVGPathElement>(null);
-  const markerRef = useRef<SVGCircleElement>(null);
+  const markerRef = useRef<SVGGElement>(null);
   const rowLengthsRef = useRef<number[]>([]);
   const [geometry, setGeometry] = useState({ width: 0, height: 0, path: "" });
 
@@ -78,8 +78,8 @@ export function SkillCategories() {
       road.style.strokeDashoffset = String(1 - progress);
       if (marker && typeof road.getTotalLength === "function") {
         const point = road.getPointAtLength(progress * road.getTotalLength());
-        marker.setAttribute("cx", String(point.x));
-        marker.setAttribute("cy", String(point.y));
+        // Same star as the header: centred on the line and turning twice over the full journey.
+        marker.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${progress * 720}) scale(${16 / 24}) translate(-12 -12)`);
         marker.style.opacity = progress > 0 && progress < 1 ? "1" : "0";
       }
     };
@@ -113,7 +113,9 @@ export function SkillCategories() {
           </defs>
           <path className="skills-journey-road-base" d={geometry.path} fill="none" />
           <path ref={progressRef} className="skills-journey-road-progress" d={geometry.path} fill="none" pathLength={1} stroke="url(#skills-journey-gradient)" />
-          <circle ref={markerRef} className="skills-journey-marker" r={6} />
+          <g ref={markerRef} className="skills-journey-marker">
+            <path d={SCROLL_STAR_PATH} />
+          </g>
         </svg>
       )}
       {skillJourney.map((entry, index) => (

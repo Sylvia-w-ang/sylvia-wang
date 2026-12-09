@@ -4,10 +4,10 @@ import { skillJourney } from "@/data/skills";
 describe("Skills learning journey", () => {
   it("preserves the supplied chronological dates and ages", () => {
     expect(skillJourney.map(({ date, age }) => [date, age])).toEqual([
-      ["Jan. 2019", 10], ["Oct. 2020", 11], ["Sept. 2021", 12],
-      ["Sept. 2022", 13], ["Oct. 2022", 13], ["Feb. 2023", 14],
-      ["Sept. 2023", 14], ["Jan. 2024", 15], ["Jan. 2025", 16],
-      ["May 2025", 16], ["Jan. 2026", 17], ["Oct. 2026", 17],
+      ["JAN 2019", 10], ["OCT 2020", 11], ["SEPT 2021", 12],
+      ["SEPT 2022", 13], ["OCT 2022", 13], ["FEB 2023", 14],
+      ["SEPT 2023", 14], ["JAN 2024", 15], ["JAN 2025", 16],
+      ["May 2025", 16], ["JAN 2026", 17], ["OCT 2026", 17],
     ]);
   });
 });

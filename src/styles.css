@@ -179,7 +179,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
   --collage-shadow: 0 12px 24px color-mix(in oklch, var(--background) 55%, transparent);
-  --gradient-timeline: linear-gradient(to bottom, var(--neon) 0%, var(--lime) 55%, var(--amber) 100%);
+  --gradient-timeline: linear-gradient(to bottom, var(--neon) 0%, var(--lime) 100%);
   --shadow-timeline: 0 0 12px color-mix(in oklch, var(--neon) 45%, transparent);
   --constellation-line: color-mix(in oklch, var(--neon) 55%, transparent);
   --constellation-chart: color-mix(in oklch, var(--neon) 9%, transparent);
@@ -233,25 +233,24 @@
 .experience-timeline { --timeline-progress: 0%; }
 .skills-journey { position: relative; isolation: isolate; padding-bottom: 2px; }
 .skills-journey-road { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: -1; }
-.skills-journey-road-base { stroke: var(--muted-foreground); stroke-width: 2; stroke-dasharray: 20 28; stroke-linecap: round; opacity: 0.35; }
-.skills-journey-road-progress { stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px var(--neon)); }
+.skills-journey-road-base { stroke: var(--border); stroke-width: 1; }
+.skills-journey-road-progress { stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(var(--shadow-timeline)); }
 .skills-journey-stop-start { stop-color: var(--neon); }
-.skills-journey-stop-middle { stop-color: var(--amber); }
+.skills-journey-stop-middle { stop-color: color-mix(in oklch, var(--neon), var(--lime)); }
 .skills-journey-stop-end { stop-color: var(--lime); }
-.skills-journey-marker { fill: var(--foreground); stroke: var(--neon); stroke-width: 3; opacity: 0; filter: drop-shadow(0 0 10px var(--neon)); transition: opacity 200ms ease; }
+.skills-journey-marker { fill: var(--lime); opacity: 0; filter: drop-shadow(0 0 6px var(--lime)); transition: opacity 200ms ease; }
 .skills-journey-step { padding: 28px 24px; min-height: 176px; display: flex; align-items: center; opacity: 0.45; transition: opacity 500ms ease; }
 .skills-journey-step[data-reached] { opacity: 1; }
 .skills-journey-content { width: 100%; min-width: 0; }
 .skills-journey-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
-.skills-journey-date { color: var(--muted-foreground); font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; }
-.skills-journey-age { padding: 2px 10px; border-radius: 999px; color: var(--background); background: var(--lime); font-size: 11px; font-weight: 600; line-height: 1.4; }
+.skills-journey-date { color: var(--lime); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; }
+.skills-journey-age { color: var(--amber); font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
 .skills-journey-title { font-size: 22px; font-weight: 600; line-height: 1.25; text-wrap: balance; overflow-wrap: break-word; transition: color 500ms ease; }
 .skills-journey-description { margin-top: 10px; color: var(--muted-foreground); font-size: 16px; line-height: 1.6; }
 @media (min-width: 768px) {
   .skills-journey-step { min-height: 210px; padding: 36px 48px; }
   .skills-journey-content { width: 68%; }
   .skills-journey-content-right { margin-left: auto; }
-  .skills-journey-date { font-size: 13px; }
   .skills-journey-title { font-size: 30px; line-height: 1.2; }
   .skills-journey-description { font-size: 18px; }
 }
@@ -272,8 +271,21 @@
   clip-path: inset(0 0 calc(100% - var(--timeline-progress)) 0);
   transition: clip-path 120ms linear;
 }
+.experience-timeline-star {
+  position: absolute;
+  left: 50%;
+  top: var(--timeline-progress);
+  width: 16px;
+  height: 16px;
+  color: var(--lime);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--lime));
+  transform: translate(-50%, -50%) rotate(var(--timeline-rotation, 0deg));
+  transition: top 120ms linear, opacity 200ms ease;
+}
+.experience-timeline[data-active] .experience-timeline-star { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .experience-timeline-fill { transition: none; }
+  .experience-timeline-fill, .experience-timeline-star { transition: none; }
 }
 /* Wide layout: the date/location column sits left of the rail, so the rail moves right. */
 @media (min-width: 768px) {

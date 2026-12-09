@@ -1,7 +1,7 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 
 import { useEffect, useRef, useState } from "react";
-import { Reveal, Section } from "@/components/site";
+import { Reveal, SCROLL_STAR_PATH, Section } from "@/components/site";
 import { SkillCategories } from "@/components/skill-categories";
 import { AwardCategories } from "@/components/award-categories";
 import { Button } from "@/components/ui/button";
@@ -170,6 +170,8 @@ export function ExperienceTimeline() {
       // The reveal follows the reader, not the overall document scroll position.
       const progress = height > 0 ? Math.min(1, Math.max(0, (window.innerHeight * 0.65 - top) / height)) : 0;
       timeline.style.setProperty("--timeline-progress", `${progress * 100}%`);
+      timeline.style.setProperty("--timeline-rotation", `${progress * 720}deg`);
+      timeline.toggleAttribute("data-active", progress > 0 && progress < 1);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -191,6 +193,9 @@ export function ExperienceTimeline() {
     <div ref={timelineRef} className="experience-timeline relative pl-6 md:pl-0">
       <span aria-hidden="true" className="experience-timeline-track">
         <span className="experience-timeline-fill" />
+        <svg viewBox="0 0 24 24" className="experience-timeline-star">
+          <path fill="currentColor" d={SCROLL_STAR_PATH} />
+        </svg>
       </span>
       {experience.map((e, i) => {
         const isOpen = openRole === e.role;
@@ -208,9 +213,9 @@ export function ExperienceTimeline() {
             delay={i * 60}
             className="relative grid grid-cols-1 border-b border-border md:grid-cols-[192px_minmax(0,1fr)]"
           >
-            <div className="hidden min-w-0 pt-1 pr-5 text-right font-mono text-xs md:block">
+            <div className="hidden min-w-0 pt-1 pr-5 text-right font-mono text-xs uppercase tracking-wider md:block">
               <span className="block text-lime">{e.date}</span>
-              {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
+              {e.loc && <span className="mt-1 block normal-case tracking-normal text-amber">{e.loc}</span>}
             </div>
             <div className="relative min-w-0 md:pl-9">
               <Button
@@ -235,9 +240,9 @@ export function ExperienceTimeline() {
                       </span>
                     )}
                   </span>
-                  <span className="shrink-0 font-mono text-xs sm:text-right md:hidden">
+                  <span className="shrink-0 font-mono text-xs uppercase tracking-wider sm:text-right md:hidden">
                     <span className="block text-lime">{e.date}</span>
-                    {e.loc && <span className="mt-1 block text-muted-foreground">{e.loc}</span>}
+                    {e.loc && <span className="mt-1 block normal-case tracking-normal text-amber">{e.loc}</span>}
                   </span>
                 </span>
                 <DirectionalArrow expanded={isOpen} className="mt-1 text-neon" />

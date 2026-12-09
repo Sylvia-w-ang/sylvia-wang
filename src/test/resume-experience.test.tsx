@@ -55,11 +55,11 @@ describe("Resume experience timeline", () => {
   it("puts the later start date first when two roles end together", () => {
     const dates = experience.map((entry) => entry.date);
 
-    expect(dates.indexOf("July 2026 — Present")).toBeLessThan(dates.indexOf("April 2026 — Present"));
-    expect(dates.indexOf("April 2026 — Present")).toBeLessThan(dates.indexOf("March 2026 — Present"));
-    expect(dates.indexOf("September 2025 — June 2026")).toBeLessThan(dates.indexOf("May 2025 — June 2026"));
-    expect(dates.indexOf("January 2026 — April 2026")).toBeLessThan(dates.indexOf("Feburary 2025 — April 2026"));
-    expect(dates.indexOf("August 2025")).toBeLessThan(dates.indexOf("July 2025 — August 2025"));
+    expect(dates.indexOf("JULY 2026 — PRESENT")).toBeLessThan(dates.indexOf("APR 2026 — PRESENT"));
+    expect(dates.indexOf("APR 2026 — PRESENT")).toBeLessThan(dates.indexOf("MAR 2026 — PRESENT"));
+    expect(dates.indexOf("SEPT 2025 — JUNE 2026")).toBeLessThan(dates.indexOf("MAY 2025 — JUNE 2026"));
+    expect(dates.indexOf("JAN 2026 — APR 2026")).toBeLessThan(dates.indexOf("FEB 2025 — APR 2026"));
+    expect(dates.indexOf("AUG 2025")).toBeLessThan(dates.indexOf("JULY 2025 — AUG 2025"));
   });
 
   it("renders the timeline in the same order as the sorted list", () => {
