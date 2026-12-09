@@ -288,7 +288,7 @@
 }
 /* Wide layout: the date/location column sits left of the rail, so the rail moves right. */
 @media (min-width: 768px) {
-  .experience-timeline-track { left: 199px; }
+  .experience-timeline-track { left: 223px; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .note-cover-wegrow { object-position: center 35%; }

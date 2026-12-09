@@ -211,13 +211,13 @@ export function ExperienceTimeline() {
           <Reveal
             key={e.role}
             delay={i * 60}
-            className="relative grid grid-cols-1 border-b border-border md:grid-cols-[192px_minmax(0,1fr)]"
+            className="relative grid grid-cols-1 border-b border-border md:grid-cols-[224px_minmax(0,1fr)]"
           >
-            <div className="hidden min-w-0 pt-1 pr-5 text-right font-mono text-xs uppercase tracking-wider md:block">
+            <div className="hidden min-w-0 pt-11 pr-8 text-right font-mono text-xs uppercase tracking-wider md:block">
               <span className="block text-lime">{e.date}</span>
-              {e.loc && <span className="mt-1 block normal-case tracking-normal text-amber">{e.loc}</span>}
+              {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
             </div>
-            <div className="relative min-w-0 md:pl-9">
+            <div className="relative min-w-0 md:pl-8">
               <Button
                 variant="disclosure"
                 type="button"
@@ -225,7 +225,7 @@ export function ExperienceTimeline() {
                 aria-controls={detailsId}
                 aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role}${e.org ? ` at ${e.org}` : ""}`}
                 onClick={() => setOpenRole(isOpen ? null : e.role)}
-                className="items-start gap-4"
+                className="items-start gap-4 md:py-9"
               >
                 <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
                   <span className="min-w-0">
@@ -242,7 +242,7 @@ export function ExperienceTimeline() {
                   </span>
                   <span className="shrink-0 font-mono text-xs uppercase tracking-wider sm:text-right md:hidden">
                     <span className="block text-lime">{e.date}</span>
-                    {e.loc && <span className="mt-1 block normal-case tracking-normal text-amber">{e.loc}</span>}
+                    {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
                   </span>
                 </span>
                 <DirectionalArrow expanded={isOpen} className="mt-1 text-neon" />
