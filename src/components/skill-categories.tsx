@@ -125,9 +125,10 @@ export function SkillCategories() {
             </div>
             <h3 className="skills-journey-title flex flex-wrap items-center gap-x-4 gap-y-2">
               {entry.tools.map((tool, toolIndex) => (
-                <span key={tool} className="inline-flex max-w-full items-center gap-2">
+                <span key={tool} className="skill-tool inline-flex max-w-full items-center gap-2">
                   <SkillMark tool={tool} />
-                  <span className="min-w-0">{tool}{toolIndex < entry.tools.length - 1 ? "," : ""}</span>
+                  <span className="min-w-0">{tool}</span>
+                  {toolIndex < entry.tools.length - 1 && <span aria-hidden="true" className="ml-2 shrink-0 text-xs text-muted-foreground">◆</span>}
                 </span>
               ))}
             </h3>

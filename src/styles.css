@@ -231,6 +231,40 @@
   .sagittarius-quote, .sagittarius-attribute svg { transition: none; }
 }
 .experience-timeline { --timeline-progress: 0%; }
+:root, .dark {
+  --skill-brand-orange: #f7941d;
+  --skill-brand-teal: #00979d;
+  --skill-brand-html: #e34f26;
+  --skill-brand-css: #663399;
+  --skill-brand-yellow: #f7df1e;
+  --skill-brand-blue: #00599c;
+  --skill-brand-red: #ed1c24;
+  --skill-brand-green: #00a651;
+  --skill-brand-cyan: #00b4d8;
+  --skill-brand-illustrator: #ff9a00;
+  --skill-brand-photoshop: #31a8ff;
+  --skill-brand-indesign: #ff3366;
+}
+.skill-mark { --skill-brand: var(--neon); }
+.skill-mark-mono { color: var(--foreground); opacity: 0.6; }
+.skill-mark-color { color: var(--skill-brand); opacity: 0; }
+.skill-mark-mono, .skill-mark-color { transition: opacity 500ms ease; }
+.skill-tool:hover .skill-mark-mono { opacity: 0; }
+.skill-tool:hover .skill-mark-color { opacity: 1; }
+.skill-mark:is([data-tool="Scratch"], [data-tool="Tinkercad"], [data-tool="Ansys Mechanical"]) { --skill-brand: var(--skill-brand-orange); }
+.skill-mark[data-tool="Arduino"] { --skill-brand: var(--skill-brand-teal); }
+.skill-mark[data-tool="HTML"] { --skill-brand: var(--skill-brand-html); }
+.skill-mark[data-tool="CSS"] { --skill-brand: var(--skill-brand-css); }
+.skill-mark[data-tool="JavaScript"] { --skill-brand: var(--skill-brand-yellow); }
+.skill-mark:is([data-tool="C++"], [data-tool="MakeCode"]) { --skill-brand: var(--skill-brand-blue); }
+.skill-mark:is([data-tool="SolidWorks"], [data-tool="Java"]) { --skill-brand: var(--skill-brand-red); }
+.skill-mark:is([data-tool="Onshape"], [data-tool="QuickBooks"], [data-tool="MIT App Inventor"], [data-tool="Excel"]) { --skill-brand: var(--skill-brand-green); }
+.skill-mark[data-tool="MediaPipe"] { --skill-brand: var(--skill-brand-cyan); }
+.skill-mark:is([data-tool="Adobe Illustrator"], [data-tool="Illustrator"]) { --skill-brand: var(--skill-brand-illustrator); }
+.skill-mark[data-tool="Photoshop"] { --skill-brand: var(--skill-brand-photoshop); }
+.skill-mark:is([data-tool="InDesign"], [data-tool="Micro:bit"]) { --skill-brand: var(--skill-brand-indesign); }
+.skill-mark:is([data-tool="GitHub"], [data-tool="Unity"], [data-tool="Cursor"], [data-tool="Framer"]) { --skill-brand: var(--foreground); }
+@media (prefers-reduced-motion: reduce) { .skill-mark-mono, .skill-mark-color { transition: none; } }
 .skills-journey { position: relative; isolation: isolate; padding-bottom: 2px; }
 .skills-journey-road { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: -1; }
 .skills-journey-road-base { stroke: var(--border); stroke-width: 1; stroke-linejoin: miter; }

@@ -55,8 +55,9 @@ const skillMarks: Record<string, ComponentType<{ className?: string }>> = {
 export function SkillMark({ tool }: { tool: string }) {
   const Mark = skillMarks[tool] ?? MonitorSmartphone;
   return (
-    <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center text-foreground sm:size-8">
-      <Mark className="h-full w-full" />
+    <span aria-hidden="true" data-tool={tool} className="skill-mark grid size-7 shrink-0 items-center justify-center sm:size-8">
+      <Mark className="skill-mark-mono col-start-1 row-start-1 h-full w-full" />
+      <Mark className="skill-mark-color col-start-1 row-start-1 h-full w-full" />
     </span>
   );
 }
