@@ -1,5 +1,6 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { Button } from "@/components/ui/button";
+import sylviaLogo from "@/assets/sylvia-logo.png.asset.json";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 
@@ -136,16 +137,20 @@ export function SiteNav() {
   const cls = (id: NavSection) => `transition-colors hover:text-neon ${onHome && active === id ? "text-neon" : ""}`;
   return (
     <nav className="fixed inset-x-0 top-0 z-50 bg-background/60 backdrop-blur-xl">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-center px-4 py-4 font-mono text-xs sm:px-6 sm:text-sm">
-        <div className="flex items-center gap-5 text-muted-foreground sm:gap-6 md:gap-8">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 font-mono text-[10px] min-[380px]:text-xs sm:px-6 sm:text-sm">
+        <Link to="/" aria-label="Sylvia Wang home" className="size-8 justify-self-start overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10">
+          <img src={sylviaLogo.url} alt="Sylvia Wang logo" width={40} height={40} className="h-full w-full object-contain" />
+        </Link>
+        <div className="flex items-center gap-3 text-muted-foreground min-[380px]:gap-5 sm:gap-6 md:gap-8">
           <Link to="/" className={cls("home")} aria-current={onHome && active === "home" ? "location" : undefined}>home</Link>
           {NAV_SECTIONS.map((id) => (
             <Link key={id} to="/" hash={id} className={cls(id)} aria-current={onHome && active === id ? "location" : undefined}>{id}</Link>
           ))}
         </div>
-        <Button asChild variant="outline" size="sm" className="absolute right-6 hidden md:inline-flex">
+        <Button asChild variant="outline" size="sm" className="hidden justify-self-end md:inline-flex">
           <Link to="/" hash="contact">Connect</Link>
         </Button>
+        <span className="md:hidden" aria-hidden="true" />
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border" aria-hidden="true">
         <div className="absolute inset-y-0 left-0 bg-linear-to-r from-neon/0 via-neon to-lime" style={{ width: `${progress * 100}%` }} />
