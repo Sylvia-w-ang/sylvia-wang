@@ -61,3 +61,6 @@
 - [x] Put the basketball photo in the athletics collage and present the Visual Arts artworks as a collage; verify desktop and mobile.
 - [x] Replace the résumé skills list with the supplied 12-step learning journey and verify desktop/mobile.
 - [x] Match the reference's S-shaped journey and font proportions; verify wrapping and path alignment on desktop/mobile.
+
+- [x] Make the header logo return to the top of Home.
+- [x] Add consistent skill marks and verify desktop/mobile rendering.

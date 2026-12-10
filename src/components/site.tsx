@@ -138,7 +138,7 @@ export function SiteNav() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 bg-background/60 backdrop-blur-xl">
       <div className="relative mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 font-mono text-[10px] min-[380px]:text-xs sm:px-6 sm:text-sm">
-        <Link to="/" aria-label="Sylvia Wang home" className="size-8 justify-self-start overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10">
+        <Link to="/" hash="top" aria-label="Sylvia Wang home" className="size-8 justify-self-start overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10">
           <img src={sylviaLogo.url} alt="Sylvia Wang logo" width={40} height={40} className="h-full w-full object-contain" />
         </Link>
         <div className="flex items-center gap-3 text-muted-foreground min-[380px]:gap-5 sm:gap-6 md:gap-8">

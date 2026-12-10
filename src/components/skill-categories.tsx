@@ -1,6 +1,7 @@
 import { skillJourney } from "@/data/skills";
 import { Reveal, SCROLL_STAR_PATH } from "@/components/site";
 import { useEffect, useRef, useState } from "react";
+import { SkillMark } from "@/components/skill-mark";
 
 // The road is drawn up to this fraction of the viewport height, so it tracks what is being read.
 const READER_LINE = 0.6;
@@ -122,7 +123,14 @@ export function SkillCategories() {
               <p className="skills-journey-date">{entry.date}</p>
               <p className="skills-journey-age">Age {entry.age}</p>
             </div>
-            <h3 className="skills-journey-title">{entry.tools.join(", ")}</h3>
+            <h3 className="skills-journey-title flex flex-wrap items-center gap-x-4 gap-y-2">
+              {entry.tools.map((tool, toolIndex) => (
+                <span key={tool} className="inline-flex max-w-full items-center gap-2">
+                  <SkillMark tool={tool} />
+                  <span className="min-w-0">{tool}{toolIndex < entry.tools.length - 1 ? "," : ""}</span>
+                </span>
+              ))}
+            </h3>
             <p className="skills-journey-description">{entry.description}</p>
           </Reveal>
         </li>
