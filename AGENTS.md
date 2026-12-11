@@ -39,3 +39,4 @@
 - Keep the home constellation in a standalone SVG component with projected star coordinates and semantic CSS tokens; its arcing quote stars use shared Buttons with hover, focus, and touch access so the artwork remains sharp and accessible at every width.
 - Use the shared section-heading utility and gradient-heading token for home section titles so typography and accent treatment stay consistent.
 - Store award-subject photos on their award group and render uncropped galleries only when expanded, so artwork and sport photos stay with their matching achievements without altering the athletics collage.
+

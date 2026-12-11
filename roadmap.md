@@ -65,3 +65,5 @@
 - [x] Make the header logo return to the top of Home.
 - [x] Add consistent skill marks and verify desktop/mobile rendering.
 - [x] Match skill marks to the company-logo hover treatment and replace commas with ticker diamonds; verify desktop/mobile.
+
+- [x] Link experience organizations to verified official websites and verify independent expansion on desktop/mobile.

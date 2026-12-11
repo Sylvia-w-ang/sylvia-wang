@@ -10,6 +10,7 @@ import cdlPhoto from "@/assets/cdl-apprentice.jpg.asset.json";
 type Experience = {
   role: string;
   org?: string;
+  website?: string;
   date: string;
   loc?: string;
   description?: string;
@@ -20,6 +21,7 @@ const experienceData: Experience[] = [
   {
     role: "Undergraduate Research Assistant",
     org: "University of British Columbia",
+    website: "https://www.ubc.ca/",
     date: "MAR 2026 — PRESENT",
     loc: "Vancouver, BC",
     description:
@@ -28,6 +30,7 @@ const experienceData: Experience[] = [
   {
     role: "Head of Student Advisory",
     org: "iPerform Education",
+    website: "https://iperform.com/en/",
     date: "MAR 2026 — PRESENT",
     description:
       "• Co-founded an educational consulting company supporting families worldwide with academic planning and global education pathways.\n• Lead student advisory operations, mentorship programs, and event planning.",
@@ -35,6 +38,7 @@ const experienceData: Experience[] = [
   {
     role: "Ambassador",
     org: "YELL Canada",
+    website: "https://yellcanada.org/",
     date: "APR 2026 — PRESENT",
     description:
       "• Write sponsorship and funding letters to support organizational initiatives.\n• Promote entrepreneurship through classroom visits and event facilitation.",
@@ -42,6 +46,7 @@ const experienceData: Experience[] = [
   {
     role: "Operations Director & Staff Instructor",
     org: "University of Toronto Taekwondo Organization",
+    website: "https://sop.utoronto.ca/group/taekwondo-organization/",
     date: "JULY 2026 — PRESENT",
     loc: "Toronto, ON",
     description:
@@ -50,6 +55,7 @@ const experienceData: Experience[] = [
   {
     role: "Sports and Wellness Director",
     org: "Materials Science and Engineering Club, University of Toronto",
+    website: "https://www.mse.skule.ca/",
     date: "JULY 2026 — PRESENT",
     loc: "Toronto, ON",
     description:
@@ -58,6 +64,7 @@ const experienceData: Experience[] = [
   {
     role: "Apprentice",
     org: "Creative Destruction Lab Vancouver",
+    website: "https://creativedestructionlab.com/locations/vancouver/",
 
     date: "JAN 2026 — APR 2026",
     loc: "Vancouver, BC",
@@ -67,6 +74,7 @@ const experienceData: Experience[] = [
   {
     role: "Co-Founder & Co-President",
     org: "Business Club, Burnaby Mountain Secondary School",
+    website: "https://mountain.burnabyschools.ca/",
     date: "SEPT 2025 — JUNE 2026",
     loc: "Burnaby, BC",
     description:
@@ -75,6 +83,7 @@ const experienceData: Experience[] = [
   {
     role: "Taekwondo Poomsae Coach",
     org: "East Vancouver Taekwondo",
+    website: "https://eastvancouvertaekwondo.com/",
     date: "MAY 2025 — JUNE 2026",
     loc: "Vancouver, BC",
     description: "• Coached 30+ athletes (ages 6–20) competing at provincial, national, and international levels.",
@@ -83,6 +92,7 @@ const experienceData: Experience[] = [
   {
     role: "Income Tax Preparer",
     org: "Tax Clinic, Burnaby Mountain Secondary School",
+    website: "https://mountain.burnabyschools.ca/",
     date: "FEB 2025 — APR 2026",
     loc: "Burnaby, BC",
     description:
@@ -96,6 +106,7 @@ const experienceData: Experience[] = [
   {
     role: "Social Media Marketing Intern",
     org: "Gogolook",
+    website: "https://www.gogolook.com/",
     date: "AUG 2025",
     loc: "Taipei, Taiwan",
     description:
@@ -104,6 +115,7 @@ const experienceData: Experience[] = [
   {
     role: "Summer Camp Leader",
     org: "SFU Camps",
+    website: "https://www.sfu.ca/camps.html",
     date: "JULY 2025 — AUG 2025",
     loc: "Burnaby, BC",
     description:
@@ -112,6 +124,7 @@ const experienceData: Experience[] = [
   {
     role: "Pharmacist Assistant",
     org: "Shoppers Drug Mart",
+    website: "https://www.shoppersdrugmart.ca/",
     date: "AUG 2024",
     loc: "Burnaby, BC",
     description:
@@ -218,6 +231,7 @@ export function ExperienceTimeline() {
               {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
             </div>
             <div className="relative min-w-0 md:pl-8">
+              <div className="py-7 md:py-9">
               <Button
                 variant="disclosure"
                 type="button"
@@ -225,7 +239,7 @@ export function ExperienceTimeline() {
                 aria-controls={detailsId}
                 aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role}${e.org ? ` at ${e.org}` : ""}`}
                 onClick={() => setOpenRole(isOpen ? null : e.role)}
-                className="items-start gap-4 md:py-9"
+                className="items-start gap-4 py-0 md:py-0"
               >
                 <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
                   <span className="min-w-0">
@@ -234,11 +248,7 @@ export function ExperienceTimeline() {
                     >
                       {e.role}
                     </span>
-                    {e.org && (
-                      <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground md:text-base">
-                        {e.org}
-                      </span>
-                    )}
+
                   </span>
                   <span className="shrink-0 font-mono text-xs uppercase tracking-wider sm:text-right md:hidden">
                     <span className="block text-lime">{e.date}</span>
@@ -247,6 +257,17 @@ export function ExperienceTimeline() {
                 </span>
                 <DirectionalArrow expanded={isOpen} className="mt-1 text-neon" />
               </Button>
+              {e.org && (e.website ? (
+                <Button asChild variant="link" className="group mt-2 h-auto max-w-full justify-start whitespace-normal p-0 text-left text-sm font-normal leading-relaxed text-muted-foreground hover:text-neon md:text-base">
+                  <a href={e.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${e.org} website (opens in a new tab)`}>
+                    <span>{e.org}</span>
+                    <DirectionalArrow direction="external" className="shrink-0 text-neon" />
+                  </a>
+                </Button>
+              ) : (
+                <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground md:text-base">{e.org}</span>
+              ))}
+              </div>
               {isOpen && (
                 <div
                   id={detailsId}
