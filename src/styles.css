@@ -426,3 +426,20 @@
   scrollbar-color: var(--border) transparent;
   scroll-padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
 }
+
+.project-card {
+  background: linear-gradient(145deg, color-mix(in oklch, var(--surface) 92%, var(--foreground) 8%), var(--surface));
+  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  box-shadow: 0 12px 30px -18px color-mix(in oklch, var(--background) 85%, transparent);
+  transition: transform 400ms ease, border-color 400ms ease, box-shadow 400ms ease;
+}
+.project-card:hover, .project-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: color-mix(in oklch, var(--neon) 40%, var(--border));
+  box-shadow: 0 22px 40px -22px color-mix(in oklch, var(--background) 90%, transparent), 0 0 24px -18px var(--neon);
+}
+.project-card-cover { border-bottom: 1px solid var(--border); }
+@media (prefers-reduced-motion: reduce) {
+  .project-card { transition: none; }
+  .project-card:hover, .project-card:focus-visible { transform: none; }
+}

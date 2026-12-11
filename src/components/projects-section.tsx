@@ -85,22 +85,24 @@ function ProjectCarousel() {
           <Button variant="outline" size="icon" aria-label="Next project" disabled={active === projects.length - 1} onClick={() => go(active + 1)}><DirectionalArrow /></Button>
         </div>
       </div>
-      <div ref={track} className="project-track mt-4 flex gap-6 overflow-x-hidden px-6 pb-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+      <div ref={track} className="project-track mt-4 flex gap-6 overflow-x-hidden px-6 pb-10 pt-3 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
         {projects.map((p, i) => {
           const cover = projectCovers[p.slug];
           return (
-            <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="group flex w-[82vw] shrink-0 snap-start flex-col rounded-none border border-border bg-surface/80 p-4 transition-colors duration-300 hover:border-neon/60 focus-visible:outline-2 focus-visible:outline-neon sm:w-[420px] md:p-5">
+            <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="project-card group flex w-[82vw] shrink-0 snap-start flex-col rounded-none focus-visible:outline-2 focus-visible:outline-neon sm:w-[420px]">
+              <div className="project-card-cover aspect-video overflow-hidden bg-background">
+                {cover && <img src={cover.src} alt={cover.alt} loading={i < 3 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none" />}
+              </div>
+              <div className="flex flex-1 flex-col p-5 md:p-6">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="min-w-0 text-xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-2xl">{p.title}</h2>
                 <span className="shrink-0 font-mono text-xs text-muted-foreground">{pad(i + 1)}</span>
               </div>
               {p.sub && <p className="mt-1 font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
-              <div className="mt-4 aspect-video overflow-hidden border border-border bg-background">
-                {cover && <img src={cover.src} alt={cover.alt} loading={i < 3 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />}
-              </div>
-              <p className="mt-4 text-base font-semibold leading-snug">{p.tagline}</p>
+              <p className="mt-4 text-base font-normal leading-relaxed text-muted-foreground">{p.tagline}</p>
               {p.award && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
-              <span className="mt-auto flex items-center gap-2 pt-5 font-mono text-xs text-neon">View case study <DirectionalArrow animate /></span>
+              <span className="mt-auto flex items-center justify-between gap-2 pt-7 font-mono text-xs text-neon">View case study <DirectionalArrow animate /></span>
+              </div>
             </Link>
           );
         })}
