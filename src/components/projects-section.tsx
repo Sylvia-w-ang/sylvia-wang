@@ -101,7 +101,7 @@ function ProjectCarousel() {
               {p.sub && <p className="mt-1 font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
               <p className="mt-4 text-base font-normal leading-relaxed text-muted-foreground">{p.tagline}</p>
               {p.award && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
-              <span className="mt-auto flex items-center justify-between gap-2 pt-7 font-mono text-xs text-neon">View case study <DirectionalArrow animate /></span>
+              <span className="mt-auto flex items-center justify-between gap-2 pt-7 font-mono text-xs text-neon"><DirectionalArrow animate /></span>
               </div>
             </Link>
           );
