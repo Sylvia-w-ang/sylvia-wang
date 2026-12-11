@@ -85,23 +85,23 @@ function ProjectCarousel() {
           <Button variant="outline" size="icon" aria-label="Next project" disabled={active === projects.length - 1} onClick={() => go(active + 1)}><DirectionalArrow /></Button>
         </div>
       </div>
-      <div ref={track} className="project-track mt-4 flex gap-6 overflow-x-hidden px-6 pb-10 pt-3 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+      <div ref={track} className="project-track mt-6 flex gap-8 overflow-x-hidden px-6 pb-12 pt-4 md:mt-8 md:gap-12 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
         {projects.map((p, i) => {
           const cover = projectCovers[p.slug];
           return (
-            <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="project-card group flex w-[82vw] shrink-0 snap-start flex-col rounded-none focus-visible:outline-2 focus-visible:outline-neon sm:w-[420px]">
+            <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="project-card group flex w-[82vw] shrink-0 snap-start flex-col rounded-none focus-visible:outline-2 focus-visible:outline-neon sm:w-[460px]">
               <div className="project-card-cover aspect-video overflow-hidden bg-background">
                 {cover && <img src={cover.src} alt={cover.alt} loading={i < 3 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none" />}
               </div>
-              <div className="flex flex-1 flex-col p-5 md:p-6">
+              <div className="flex flex-1 flex-col px-6 py-7 md:px-8 md:py-9">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="min-w-0 text-xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-2xl">{p.title}</h2>
                 <span className="shrink-0 font-mono text-xs text-muted-foreground">{pad(i + 1)}</span>
               </div>
-              {p.sub && <p className="mt-1 font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
-              <p className="mt-4 text-base font-normal leading-relaxed text-muted-foreground">{p.tagline}</p>
-              {p.award && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
-              <span className="mt-auto flex items-center justify-between gap-2 pt-7 font-mono text-xs text-neon"><DirectionalArrow animate /></span>
+              {p.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
+              <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">{p.tagline}</p>
+              {p.award && <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
+              <span className="mt-auto flex items-center justify-between gap-2 pt-8 font-mono text-xs text-neon"><DirectionalArrow animate /></span>
               </div>
             </Link>
           );
