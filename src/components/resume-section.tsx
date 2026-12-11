@@ -21,7 +21,7 @@ const experienceData: Experience[] = [
   {
     role: "Undergraduate Research Assistant",
     org: "University of British Columbia",
-    website: "https://www.ubc.ca/",
+    website: "https://barlab.psych.ubc.ca/lab-members/",
     date: "MAR 2026 — PRESENT",
     loc: "Vancouver, BC",
     description:
@@ -55,7 +55,7 @@ const experienceData: Experience[] = [
   {
     role: "Sports and Wellness Director",
     org: "Materials Science and Engineering Club, University of Toronto",
-    website: "https://www.mse.skule.ca/",
+    website: "https://sites.google.com/g.skule.ca/mse-club/home",
     date: "JULY 2026 — PRESENT",
     loc: "Toronto, ON",
     description:
@@ -92,7 +92,7 @@ const experienceData: Experience[] = [
   {
     role: "Income Tax Preparer",
     org: "Tax Clinic, Burnaby Mountain Secondary School",
-    website: "https://mountain.burnabyschools.ca/",
+    website: "https://burnabyschools.ca/students-help-peers-with-tax-clinic/",
     date: "FEB 2025 — APR 2026",
     loc: "Burnaby, BC",
     description:
