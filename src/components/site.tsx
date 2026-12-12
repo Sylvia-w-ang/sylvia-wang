@@ -10,40 +10,97 @@ import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "re
 export function Particles() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const c = ref.current!; const ctx = c.getContext("2d")!;
-    let w = 0, h = 0, raf = 0; const mouse = { x: -999, y: -999 };
-    let neon = getComputedStyle(document.documentElement).getPropertyValue("--neon").trim();
-    const themeObserver = new MutationObserver(() => {
-      neon = getComputedStyle(document.documentElement).getPropertyValue("--neon").trim();
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-    resize();
-    const pts = Array.from({ length: Math.min(110, Math.floor(innerWidth / 12)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
-    const move = (e: globalThis.MouseEvent) => { mouse.x = e.clientX; mouse.y = e.clientY; };
-    addEventListener("resize", resize); addEventListener("mousemove", move);
-    const tick = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-        if (d < 140) { p.x += dx / d * 1.5; p.y += dy / d * 1.5; }
-      }
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i]!;
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j]!; const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) { ctx.globalAlpha = 1 - d / 130; ctx.strokeStyle = neon; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-        }
-        ctx.globalAlpha = .9; ctx.fillStyle = neon; ctx.fillRect(a.x - 1, a.y - 1, 2, 2);
-      }
-      raf = requestAnimationFrame(tick);
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let width = 0, height = 0, raf = 0, previous = 0, time = 0;
+    let colors: string[] = [], morning = false;
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    let scroll = window.scrollY;
+    const stars = Array.from({ length: Math.min(150, Math.max(65, Math.floor(innerWidth / 9))) }, () => ({
+      x: (Math.random() - 0.5) * 2.8,
+      y: (Math.random() - 0.5) * 2.8,
+      z: 0.35 + Math.random() * 1.65,
+      size: 0.5 + Math.random() * 1.1,
+      phase: Math.random() * Math.PI * 2,
+      color: Math.floor(Math.random() * 4),
+      sparkle: Math.random() > 0.86,
+    }));
+    const palette = () => {
+      const style = getComputedStyle(document.documentElement);
+      colors = ["--foreground", "--lime", "--amber", "--neon"].map(token => style.getPropertyValue(token).trim());
+      morning = document.documentElement.dataset["theme"] === "morning";
     };
-    tick();
-    return () => { themeObserver.disconnect(); cancelAnimationFrame(raf); removeEventListener("resize", resize); removeEventListener("mousemove", move); };
+    const resize = () => {
+      width = innerWidth; height = innerHeight;
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    const move = (event: PointerEvent) => {
+      pointer.targetX = (event.clientX / width - 0.5) * 2;
+      pointer.targetY = (event.clientY / height - 0.5) * 2;
+    };
+    const leave = () => { pointer.targetX = 0; pointer.targetY = 0; };
+    const draw = (now: number) => {
+      const delta = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
+      previous = now;
+      if (!motion.matches) time += delta;
+      const ease = 1 - Math.exp(-delta * 3);
+      pointer.x += (pointer.targetX - pointer.x) * ease;
+      pointer.y += (pointer.targetY - pointer.y) * ease;
+      scroll += (window.scrollY - scroll) * ease;
+      ctx.clearRect(0, 0, width, height);
+      for (const star of stars) {
+        if (!motion.matches) {
+          star.z -= delta * 0.018;
+          if (star.z < 0.35) star.z = 2;
+        }
+        const depth = 1 / star.z;
+        const parallax = motion.matches ? 0 : depth;
+        const x = width / 2 + star.x * width * 0.48 * depth + pointer.x * 22 * parallax;
+        const y = height / 2 + star.y * height * 0.48 * depth + pointer.y * 18 * parallax - Math.sin(scroll / (height * 4)) * height * 0.1 * parallax;
+        if (x < -30 || x > width + 30 || y < -30 || y > height + 30) continue;
+        const radius = Math.min(3.2, star.size * depth);
+        const twinkle = 0.75 + Math.sin(time * 0.8 + star.phase) * 0.25;
+        const alpha = (morning ? 0.28 : 0.48) * twinkle * Math.min(1, depth);
+        const color = colors[star.color] ?? colors[0] ?? "transparent";
+        ctx.fillStyle = color; ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha * 0.12;
+        ctx.beginPath(); ctx.arc(x, y, radius * 5, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = alpha * 0.22;
+        ctx.beginPath(); ctx.arc(x, y, radius * 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+        if (star.sparkle && depth > 0.75) {
+          const reach = radius * (3 + twinkle);
+          ctx.globalAlpha = alpha * 0.6; ctx.lineWidth = 0.65;
+          ctx.beginPath(); ctx.moveTo(x - reach, y); ctx.lineTo(x + reach, y);
+          ctx.moveTo(x, y - reach); ctx.lineTo(x, y + reach); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (!motion.matches && !document.hidden) raf = requestAnimationFrame(draw);
+    };
+    const restart = () => { cancelAnimationFrame(raf); previous = 0; draw(performance.now()); };
+    const themeObserver = new MutationObserver(() => { palette(); if (motion.matches) restart(); });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const onResize = () => { resize(); if (motion.matches) restart(); };
+    palette(); resize(); restart();
+    addEventListener("resize", onResize); addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerleave", leave);
+    document.addEventListener("visibilitychange", restart);
+    motion.addEventListener("change", restart);
+    return () => {
+      themeObserver.disconnect(); cancelAnimationFrame(raf);
+      removeEventListener("resize", onResize); removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+      document.removeEventListener("visibilitychange", restart);
+      motion.removeEventListener("change", restart);
+    };
   }, []);
-  return <canvas ref={ref} className="pointer-events-none fixed inset-0 -z-10 opacity-25" />;
+  return <canvas ref={ref} aria-hidden="true" data-testid="ambient-stars" className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
 }
 
 export function CursorGlow() {
