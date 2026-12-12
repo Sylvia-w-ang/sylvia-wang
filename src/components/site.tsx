@@ -1,5 +1,6 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import sylviaLogo from "@/assets/sylvia-logo.png.asset.json";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
@@ -11,8 +12,11 @@ export function Particles() {
   useEffect(() => {
     const c = ref.current!; const ctx = c.getContext("2d")!;
     let w = 0, h = 0, raf = 0; const mouse = { x: -999, y: -999 };
-    const css = getComputedStyle(document.documentElement);
-    const neon = css.getPropertyValue("--neon").trim();
+    let neon = getComputedStyle(document.documentElement).getPropertyValue("--neon").trim();
+    const themeObserver = new MutationObserver(() => {
+      neon = getComputedStyle(document.documentElement).getPropertyValue("--neon").trim();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
     resize();
     const pts = Array.from({ length: Math.min(110, Math.floor(innerWidth / 12)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
@@ -37,7 +41,7 @@ export function Particles() {
       raf = requestAnimationFrame(tick);
     };
     tick();
-    return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); removeEventListener("mousemove", move); };
+    return () => { themeObserver.disconnect(); cancelAnimationFrame(raf); removeEventListener("resize", resize); removeEventListener("mousemove", move); };
   }, []);
   return <canvas ref={ref} className="pointer-events-none fixed inset-0 -z-10 opacity-25" />;
 }
@@ -147,10 +151,12 @@ export function SiteNav() {
             <Link key={id} to="/" hash={id} className={cls(id)} aria-current={onHome && active === id ? "location" : undefined}>{id}</Link>
           ))}
         </div>
-        <Button asChild variant="outline" size="sm" className="hidden justify-self-end md:inline-flex">
-          <Link to="/" hash="contact">Connect</Link>
-        </Button>
-        <span className="md:hidden" aria-hidden="true" />
+        <div className="flex items-center justify-self-end gap-2">
+          <ThemeToggle />
+          <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
+            <Link to="/" hash="contact">Connect</Link>
+          </Button>
+        </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border" aria-hidden="true">
         <div className="absolute inset-y-0 left-0 bg-linear-to-r from-neon/0 via-neon to-lime" style={{ width: `${progress * 100}%` }} />

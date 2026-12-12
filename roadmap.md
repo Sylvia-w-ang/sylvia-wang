@@ -67,3 +67,4 @@
 - [x] Match skill marks to the company-logo hover treatment and replace commas with ticker diamonds; verify desktop/mobile.
 
 - [x] Link experience organizations to verified official websites and verify independent expansion on desktop/mobile.
+- [x] Add a morning theme toggle and verify both palettes and header spacing on desktop/mobile.

@@ -190,6 +190,29 @@
   --shadow-constellation-sketch: 0 0 4px color-mix(in oklch, var(--amber) 45%, transparent);
   --gradient-heading: linear-gradient(90deg, var(--neon), var(--amber), var(--lime), var(--neon));
 }
+:root { color-scheme: dark; }
+:root[data-theme="morning"] {
+  color-scheme: light;
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.27 0.035 305);
+  --card: oklch(0.995 0.005 85 / 82%);
+  --popover: oklch(0.995 0.005 85);
+  --primary: oklch(0.54 0.15 45);
+  --primary-foreground: oklch(0.995 0.005 85);
+  --secondary: oklch(0.93 0.02 85);
+  --muted: oklch(0.94 0.012 305);
+  --muted-foreground: oklch(0.46 0.025 305);
+  --accent: oklch(0.92 0.035 65);
+  --destructive: oklch(0.52 0.2 22);
+  --destructive-foreground: var(--primary-foreground);
+  --border: oklch(0.52 0.035 305 / 25%);
+  --input: oklch(0.52 0.035 305 / 35%);
+  --lime: oklch(0.49 0.095 85);
+  --amber: oklch(0.51 0.16 350);
+  --surface: oklch(0.96 0.015 85);
+  --collage-shadow: 0 12px 24px oklch(0.27 0.035 305 / 15%);
+}
+:root[data-theme="morning"] .logo-track img:not([aria-hidden]) { filter: brightness(0); }
 .sagittarius-chart { color: var(--constellation-chart); }
 .sagittarius-field { color: var(--foreground); }
 .sagittarius-lines { color: var(--constellation-highlight); filter: drop-shadow(var(--shadow-constellation)); }
