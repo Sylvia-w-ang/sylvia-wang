@@ -16,7 +16,7 @@ export function Particles() {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let width = 0, height = 0, raf = 0, previous = 0, time = 0;
     let colors: string[] = [], morning = false;
-    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, clientX: 0, clientY: 0, active: false };
     let scroll = window.scrollY;
     const stars = Array.from({ length: Math.min(150, Math.max(65, Math.floor(innerWidth / 9))) }, () => ({
       x: (Math.random() - 0.5) * 2.8,
@@ -26,6 +26,9 @@ export function Particles() {
       phase: Math.random() * Math.PI * 2,
       color: Math.floor(Math.random() * 4),
       sparkle: Math.random() > 0.86,
+      offsetX: 0,
+      offsetY: 0,
+      highlight: 0,
     }));
     const palette = () => {
       const style = getComputedStyle(document.documentElement);
@@ -39,10 +42,13 @@ export function Particles() {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
     const move = (event: PointerEvent) => {
+      pointer.clientX = event.clientX;
+      pointer.clientY = event.clientY;
+      pointer.active = true;
       pointer.targetX = (event.clientX / width - 0.5) * 2;
       pointer.targetY = (event.clientY / height - 0.5) * 2;
     };
-    const leave = () => { pointer.targetX = 0; pointer.targetY = 0; };
+    const leave = () => { pointer.active = false; pointer.targetX = 0; pointer.targetY = 0; };
     const draw = (now: number) => {
       const delta = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
       previous = now;
@@ -59,12 +65,23 @@ export function Particles() {
         }
         const depth = 1 / star.z;
         const parallax = motion.matches ? 0 : depth;
-        const x = width / 2 + star.x * width * 0.48 * depth + pointer.x * 22 * parallax;
-        const y = height / 2 + star.y * height * 0.48 * depth + pointer.y * 18 * parallax - Math.sin(scroll / (height * 4)) * height * 0.1 * parallax;
+        let x = width / 2 + star.x * width * 0.48 * depth + pointer.x * 48 * parallax;
+        let y = height / 2 + star.y * height * 0.48 * depth + pointer.y * 38 * parallax - Math.sin(scroll / (height * 4)) * height * 0.1 * parallax;
+        const dx = x - pointer.clientX, dy = y - pointer.clientY;
+        const distance = Math.hypot(dx, dy);
+        const influence = pointer.active && !motion.matches ? Math.max(0, 1 - distance / 200) : 0;
+        const response = 1 - Math.exp(-delta * 8);
+        const push = influence * influence * 65 * Math.min(depth, 1.6);
+        star.offsetX += (dx / Math.max(distance, 1) * push - star.offsetX) * response;
+        star.offsetY += (dy / Math.max(distance, 1) * push - star.offsetY) * response;
+        star.highlight += (influence - star.highlight) * response;
+        x += motion.matches ? 0 : star.offsetX;
+        y += motion.matches ? 0 : star.offsetY;
         if (x < -30 || x > width + 30 || y < -30 || y > height + 30) continue;
-        const radius = Math.min(3.2, star.size * depth);
+        const highlight = motion.matches ? 0 : star.highlight;
+        const radius = Math.min(3.2, star.size * depth) * (1 + highlight * 0.35);
         const twinkle = 0.75 + Math.sin(time * 0.8 + star.phase) * 0.25;
-        const alpha = (morning ? 0.28 : 0.48) * twinkle * Math.min(1, depth);
+        const alpha = Math.min(1, (morning ? 0.28 : 0.48) * twinkle * Math.min(1, depth) * (1 + highlight * 1.5));
         const color = colors[star.color] ?? colors[0] ?? "transparent";
         ctx.fillStyle = color; ctx.strokeStyle = color;
         ctx.globalAlpha = alpha * 0.12;
