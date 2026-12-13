@@ -19,8 +19,8 @@ export function Particles() {
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, clientX: 0, clientY: 0, active: false };
     let scroll = window.scrollY;
     const stars = Array.from({ length: Math.min(150, Math.max(65, Math.floor(innerWidth / 9))) }, () => ({
-      x: (Math.random() - 0.5) * 2.8,
-      y: (Math.random() - 0.5) * 2.8,
+      x: (Math.random() - 0.5) * 2,
+      y: (Math.random() - 0.5) * 2,
       z: 0.35 + Math.random() * 1.65,
       size: 0.5 + Math.random() * 1.1,
       phase: Math.random() * Math.PI * 2,
@@ -47,13 +47,18 @@ export function Particles() {
       pointer.active = true;
       pointer.targetX = (event.clientX / width - 0.5) * 2;
       pointer.targetY = (event.clientY / height - 0.5) * 2;
+      if (motion.matches || !raf) restart();
     };
-    const leave = () => { pointer.active = false; pointer.targetX = 0; pointer.targetY = 0; };
+    const leave = () => {
+      pointer.active = false; pointer.targetX = 0; pointer.targetY = 0;
+      if (motion.matches || !raf) restart();
+    };
     const draw = (now: number) => {
-      const delta = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
+      raf = 0;
+      const delta = previous ? Math.min((now - previous) / 1000, 0.05) : 1 / 60;
       previous = now;
       if (!motion.matches) time += delta;
-      const ease = 1 - Math.exp(-delta * 3);
+      const ease = motion.matches ? 1 : 1 - Math.exp(-delta * 7);
       pointer.x += (pointer.targetX - pointer.x) * ease;
       pointer.y += (pointer.targetY - pointer.y) * ease;
       scroll += (window.scrollY - scroll) * ease;
@@ -64,24 +69,24 @@ export function Particles() {
           if (star.z < 0.35) star.z = 2;
         }
         const depth = 1 / star.z;
-        const parallax = motion.matches ? 0 : depth;
-        let x = width / 2 + star.x * width * 0.48 * depth + pointer.x * 48 * parallax;
-        let y = height / 2 + star.y * height * 0.48 * depth + pointer.y * 38 * parallax - Math.sin(scroll / (height * 4)) * height * 0.1 * parallax;
+        const parallax = depth * (motion.matches ? 0.2 : 1);
+        let x = width / 2 + star.x * width * 0.48 * depth + pointer.x * 100 * parallax;
+        let y = height / 2 + star.y * height * 0.48 * depth + pointer.y * 80 * parallax - Math.sin(scroll / (height * 4)) * height * 0.1 * parallax;
         const dx = x - pointer.clientX, dy = y - pointer.clientY;
         const distance = Math.hypot(dx, dy);
-        const influence = pointer.active && !motion.matches ? Math.max(0, 1 - distance / 200) : 0;
-        const response = 1 - Math.exp(-delta * 8);
-        const push = influence * influence * 65 * Math.min(depth, 1.6);
+        const influence = pointer.active ? Math.max(0, 1 - distance / 260) : 0;
+        const response = motion.matches ? 1 : 1 - Math.exp(-delta * 10);
+        const push = influence * influence * (motion.matches ? 12 : 110) * Math.min(depth, 1.6);
         star.offsetX += (dx / Math.max(distance, 1) * push - star.offsetX) * response;
         star.offsetY += (dy / Math.max(distance, 1) * push - star.offsetY) * response;
         star.highlight += (influence - star.highlight) * response;
-        x += motion.matches ? 0 : star.offsetX;
-        y += motion.matches ? 0 : star.offsetY;
+        x += star.offsetX;
+        y += star.offsetY;
         if (x < -30 || x > width + 30 || y < -30 || y > height + 30) continue;
-        const highlight = motion.matches ? 0 : star.highlight;
+        const highlight = star.highlight;
         const radius = Math.min(3.2, star.size * depth) * (1 + highlight * 0.35);
         const twinkle = 0.75 + Math.sin(time * 0.8 + star.phase) * 0.25;
-        const alpha = Math.min(1, (morning ? 0.28 : 0.48) * twinkle * Math.min(1, depth) * (1 + highlight * 1.5));
+        const alpha = Math.min(1, (morning ? 0.42 : 0.65) * twinkle * Math.min(1, depth) * (1 + highlight * 1.5));
         const color = colors[star.color] ?? colors[0] ?? "transparent";
         ctx.fillStyle = color; ctx.strokeStyle = color;
         ctx.globalAlpha = alpha * 0.12;
@@ -100,18 +105,22 @@ export function Particles() {
       ctx.globalAlpha = 1;
       if (!motion.matches && !document.hidden) raf = requestAnimationFrame(draw);
     };
-    const restart = () => { cancelAnimationFrame(raf); previous = 0; draw(performance.now()); };
+    const restart = () => { cancelAnimationFrame(raf); raf = 0; previous = 0; draw(performance.now()); };
     const themeObserver = new MutationObserver(() => { palette(); if (motion.matches) restart(); });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const onResize = () => { resize(); if (motion.matches) restart(); };
+    const onScroll = () => { if (motion.matches || !raf) restart(); };
     palette(); resize(); restart();
     addEventListener("resize", onResize); addEventListener("pointermove", move, { passive: true });
+    addEventListener("pointerdown", move, { passive: true });
+    addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerleave", leave);
     document.addEventListener("visibilitychange", restart);
     motion.addEventListener("change", restart);
     return () => {
       themeObserver.disconnect(); cancelAnimationFrame(raf);
       removeEventListener("resize", onResize); removeEventListener("pointermove", move);
+      removeEventListener("pointerdown", move); removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", restart);
       motion.removeEventListener("change", restart);
