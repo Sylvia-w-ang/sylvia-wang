@@ -296,9 +296,17 @@
 .skills-journey-stop-middle { stop-color: var(--neon); }
 .skills-journey-stop-end { stop-color: var(--lime); }
 .skills-journey-marker { fill: var(--lime); opacity: 0; filter: drop-shadow(0 0 6px var(--lime)); transition: opacity 200ms ease; }
-.skills-journey-step { padding: 28px 24px; min-height: 176px; display: flex; align-items: center; opacity: 0.45; transition: opacity 500ms ease; }
+.skills-journey-step { padding: 28px 24px; min-height: 176px; display: flex; align-items: center; }
 .skills-journey-step[data-reached] { opacity: 1; }
 .skills-journey-content { width: 100%; min-width: 0; }
+.reveal[data-reveal="fade"] { opacity: 0; transform: none; transition: opacity 850ms ease; }
+.reveal[data-reveal="fade"].in { opacity: 1; }
+.experience-reveal-row { overflow: clip; overflow-clip-margin: 4px; }
+.reveal[data-reveal="rise"] { opacity: 0; transform: translateY(64px); transition: opacity 700ms ease, transform 900ms cubic-bezier(.16,1,.3,1); }
+.reveal[data-reveal="rise"].in { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-reveal="fade"], .reveal[data-reveal="rise"] { opacity: 1; transform: none; transition: none; }
+}
 .skills-journey-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
 .skills-journey-date { color: var(--lime); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; }
 .skills-journey-age { color: var(--amber); font-family: var(--font-mono); font-size: 12px; line-height: 16px; }

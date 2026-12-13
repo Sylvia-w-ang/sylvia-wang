@@ -221,11 +221,11 @@ export function ExperienceTimeline() {
         const bullets = parts.filter((part) => part.startsWith("•")).map((part) => part.replace(/^•\s*/, ""));
 
         return (
-          <Reveal
+          <div
             key={e.role}
-            delay={i * 60}
-            className="relative grid grid-cols-1 border-b border-border md:grid-cols-[224px_minmax(0,1fr)]"
+            className="experience-reveal-row relative border-b border-border"
           >
+            <Reveal motion="rise" className="grid grid-cols-1 md:grid-cols-[224px_minmax(0,1fr)]">
             <div className="hidden min-w-0 pt-11 pr-8 text-right font-mono text-xs uppercase tracking-wider md:block">
               <span className="block text-lime">{e.date}</span>
               {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
@@ -311,6 +311,7 @@ export function ExperienceTimeline() {
               )}
             </div>
           </Reveal>
+          </div>
         );
       })}
     </div>

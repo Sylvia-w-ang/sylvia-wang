@@ -140,13 +140,18 @@ export function CursorGlow() {
 
 /* ---------- Scroll reveal ---------- */
 
-export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({ children, className = "", delay = 0, motion = "default" }: { children: ReactNode; className?: string; delay?: number; motion?: "default" | "fade" | "rise" }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const o = new IntersectionObserver(([e]) => e?.isIntersecting && ref.current?.classList.add("in"), { threshold: .15 });
+    const o = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting && ref.current) {
+        ref.current.classList.add("in");
+        o.unobserve(ref.current);
+      }
+    }, { threshold: motion === "default" ? .15 : .08, rootMargin: motion === "default" ? "0px" : "0px 0px -6% 0px" });
     o.observe(ref.current!); return () => o.disconnect();
-  }, []);
-  return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+  }, [motion]);
+  return <div ref={ref} data-reveal={motion} onFocusCapture={() => ref.current?.classList.add("in")} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
 }
 
 /* ---------- 3D tilt card ---------- */

@@ -118,7 +118,7 @@ export function SkillCategories() {
       )}
       {skillJourney.map((entry, index) => (
         <li key={entry.date} className="skills-journey-step">
-          <Reveal className={`skills-journey-content ${index % 2 === 1 ? "skills-journey-content-right" : ""}`}>
+          <Reveal motion="fade" className={`skills-journey-content ${index % 2 === 1 ? "skills-journey-content-right" : ""}`}>
             <div className="skills-journey-meta">
               <p className="skills-journey-date">{entry.date}</p>
               <p className="skills-journey-age">Age {entry.age}</p>
