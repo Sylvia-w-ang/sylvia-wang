@@ -303,7 +303,7 @@
 .experience-reveal-row { overflow: clip; overflow-clip-margin: 4px; }
 .reveal[data-reveal="rise"] { opacity: var(--reveal-progress, 0); transform: translateY(var(--reveal-offset, 64px)); transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal[data-reveal="fade"], .reveal[data-reveal="rise"] { opacity: 1; transform: none; transition: none; }
+  .reveal[data-reveal="fade"], .reveal[data-reveal="rise"] { opacity: var(--reveal-progress, 1); transform: none; transition: none; }
 }
 .skills-journey-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
 .skills-journey-date { color: var(--lime); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; }

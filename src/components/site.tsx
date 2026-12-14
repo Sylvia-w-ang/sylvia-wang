@@ -153,10 +153,11 @@ export function Reveal({ children, className = "", delay = 0, motion = "default"
       const sync = () => {
         raf = 0;
         const focused = el.contains(document.activeElement);
-        const progress = preference.matches || focused ? 1 : Math.min(1, Math.max(0,
+        const progress = focused ? 1 : Math.min(1, Math.max(0,
           (innerHeight * 0.9 - row.getBoundingClientRect().top) / (innerHeight * 0.32)));
         el.style.setProperty("--reveal-progress", String(progress));
-        el.style.setProperty("--reveal-offset", `${(1 - progress) * 64}px`);
+        // Reduced motion keeps the scroll-linked fade but never moves content.
+        el.style.setProperty("--reveal-offset", preference.matches ? "0px" : `${(1 - progress) * 64}px`);
       };
       const schedule = () => { if (!raf) raf = requestAnimationFrame(sync); };
       const resize = new ResizeObserver(schedule);
