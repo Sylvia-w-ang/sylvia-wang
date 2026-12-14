@@ -447,7 +447,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .text-gradient { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  /* Reduced motion: sections still fade in on scroll, but nothing slides. */
+  .reveal { transform: none; transition: opacity .9s ease; }
 }
 
 .project-track {
