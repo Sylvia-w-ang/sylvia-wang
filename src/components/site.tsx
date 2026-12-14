@@ -143,13 +143,48 @@ export function CursorGlow() {
 export function Reveal({ children, className = "", delay = 0, motion = "default" }: { children: ReactNode; className?: string; delay?: number; motion?: "default" | "fade" | "rise" }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (motion !== "default") {
+      // Measure the stationary row, never the translated content itself.
+      const row = el.parentElement ?? el;
+      const preference = matchMedia("(prefers-reduced-motion: reduce)");
+      let raf = 0;
+      const sync = () => {
+        raf = 0;
+        const focused = el.contains(document.activeElement);
+        const progress = preference.matches || focused ? 1 : Math.min(1, Math.max(0,
+          (innerHeight * 0.9 - row.getBoundingClientRect().top) / (innerHeight * 0.32)));
+        el.style.setProperty("--reveal-progress", String(progress));
+        el.style.setProperty("--reveal-offset", `${(1 - progress) * 64}px`);
+      };
+      const schedule = () => { if (!raf) raf = requestAnimationFrame(sync); };
+      const resize = new ResizeObserver(schedule);
+      resize.observe(row);
+      resize.observe(document.body);
+      sync();
+      addEventListener("scroll", schedule, { passive: true });
+      addEventListener("resize", schedule);
+      preference.addEventListener("change", schedule);
+      el.addEventListener("focusin", sync);
+      el.addEventListener("focusout", schedule);
+      return () => {
+        cancelAnimationFrame(raf);
+        resize.disconnect();
+        removeEventListener("scroll", schedule);
+        removeEventListener("resize", schedule);
+        preference.removeEventListener("change", schedule);
+        el.removeEventListener("focusin", sync);
+        el.removeEventListener("focusout", schedule);
+      };
+    }
     const o = new IntersectionObserver(([e]) => {
       if (e?.isIntersecting && ref.current) {
         ref.current.classList.add("in");
         o.unobserve(ref.current);
       }
     }, { threshold: motion === "default" ? .15 : .08, rootMargin: motion === "default" ? "0px" : "0px 0px -6% 0px" });
-    o.observe(ref.current!); return () => o.disconnect();
+    o.observe(el); return () => o.disconnect();
   }, [motion]);
   return <div ref={ref} data-reveal={motion} onFocusCapture={() => ref.current?.classList.add("in")} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
 }
