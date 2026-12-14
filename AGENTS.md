@@ -19,7 +19,7 @@
 - Keep resume awards in grouped data and reveal unboxed rows on pointer hover or keyboard focus, retaining click toggles for touch; track the whole row so visitors can reach awards and media without collapse.
 - Render résumé skills as a chronological winding journey with a resize-measured SVG road so wrapping text never crosses the path; keep ticker categories separate. Draw the road's progress overlay from frame-throttled scroll measurements mapped per row, so the line follows the reader at any wrap.
 - Render experience descriptions as separate prose and semantic bullet lists from existing text; preserve supplied wording while making accomplishments scannable.
-- Reveal the experience timeline's token-based gradient using frame-throttled scroll measurements and resize observation, so expanded descriptions keep progress aligned; disable smoothing for reduced motion.
+- Reveal the experience timeline's token-based gradient using frame-throttled scroll measurements and resize observation, so expanded descriptions keep progress aligned.
 - Keep event notes in structured data with an indexed overview and unnested detail routes; preserve the meaning while editing for clarity, and provide topic filtering, full-text search, and section navigation.
 - Use event names and dedicated topic phrases on the Notes overview while retaining full titles and summaries on detail pages; topic filter buttons use the topic variant so hover preserves selected states without inheriting ghost colors.
 - Show each event's hosting organization on its Notes detail page from the note's host field and keep hosts searchable; the overview stays limited to the event name and topic phrases.

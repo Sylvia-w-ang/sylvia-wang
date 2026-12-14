@@ -36,7 +36,7 @@ export function NoteSectionNav({ sections }: { sections: NoteSection[] }) {
   const navigate = (id: string) => {
     setActiveId(id);
     document.getElementById(id)?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      behavior: "smooth",
     });
   };
   const activeIndex = sections.findIndex((section) => section.id === activeId);

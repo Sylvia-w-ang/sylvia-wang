@@ -14,7 +14,7 @@ export function ProjectParagraphs({ sections }: { sections: ProjectSection[] }) 
     <section aria-label="Project details" className="min-w-0 border-b border-border pb-8">
       <div className="grid" aria-live="polite" aria-atomic="true">
         {sections.map((section, position) => (
-          <div key={section.heading} aria-hidden={position !== index} className={`col-start-1 row-start-1 min-w-0 transition-opacity duration-300 motion-reduce:transition-none ${position === index ? "visible opacity-100" : "invisible opacity-0"}`}>
+          <div key={section.heading} aria-hidden={position !== index} className={`col-start-1 row-start-1 min-w-0 transition-opacity duration-300 ${position === index ? "visible opacity-100" : "invisible opacity-0"}`}>
             <h2 className="break-words text-xl font-semibold md:text-2xl">{section.heading}</h2>
             <p className="mt-4 max-w-prose text-base leading-8 text-muted-foreground">{section.body}</p>
             {section.points && <ul className="mt-4 max-w-prose list-disc space-y-3 pl-5 text-base leading-8 text-muted-foreground marker:text-neon">

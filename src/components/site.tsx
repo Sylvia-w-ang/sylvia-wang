@@ -13,7 +13,6 @@ export function Particles() {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let width = 0, height = 0, raf = 0, previous = 0, time = 0;
     let colors: string[] = [], morning = false;
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, clientX: 0, clientY: 0, active: false };
@@ -47,36 +46,34 @@ export function Particles() {
       pointer.active = true;
       pointer.targetX = (event.clientX / width - 0.5) * 2;
       pointer.targetY = (event.clientY / height - 0.5) * 2;
-      if (motion.matches || !raf) restart();
+      if (!raf) restart();
     };
     const leave = () => {
       pointer.active = false; pointer.targetX = 0; pointer.targetY = 0;
-      if (motion.matches || !raf) restart();
+      if (!raf) restart();
     };
     const draw = (now: number) => {
       raf = 0;
       const delta = previous ? Math.min((now - previous) / 1000, 0.05) : 1 / 60;
       previous = now;
-      if (!motion.matches) time += delta;
-      const ease = motion.matches ? 1 : 1 - Math.exp(-delta * 7);
+      time += delta;
+      const ease = 1 - Math.exp(-delta * 7);
       pointer.x += (pointer.targetX - pointer.x) * ease;
       pointer.y += (pointer.targetY - pointer.y) * ease;
       scroll += (window.scrollY - scroll) * ease;
       ctx.clearRect(0, 0, width, height);
       for (const star of stars) {
-        if (!motion.matches) {
-          star.z -= delta * 0.018;
-          if (star.z < 0.35) star.z = 2;
-        }
+        star.z -= delta * 0.018;
+        if (star.z < 0.35) star.z = 2;
         const depth = 1 / star.z;
-        const parallax = depth * (motion.matches ? 0.2 : 1);
+        const parallax = depth;
         let x = width / 2 + star.x * width * 0.48 * depth + pointer.x * 100 * parallax;
         let y = height / 2 + star.y * height * 0.48 * depth + pointer.y * 80 * parallax - Math.sin(scroll / (height * 4)) * height * 0.1 * parallax;
         const dx = x - pointer.clientX, dy = y - pointer.clientY;
         const distance = Math.hypot(dx, dy);
         const influence = pointer.active ? Math.max(0, 1 - distance / 260) : 0;
-        const response = motion.matches ? 1 : 1 - Math.exp(-delta * 10);
-        const push = influence * influence * (motion.matches ? 12 : 110) * Math.min(depth, 1.6);
+        const response = 1 - Math.exp(-delta * 10);
+        const push = influence * influence * 110 * Math.min(depth, 1.6);
         star.offsetX += (dx / Math.max(distance, 1) * push - star.offsetX) * response;
         star.offsetY += (dy / Math.max(distance, 1) * push - star.offsetY) * response;
         star.highlight += (influence - star.highlight) * response;
@@ -103,27 +100,25 @@ export function Particles() {
         }
       }
       ctx.globalAlpha = 1;
-      if (!motion.matches && !document.hidden) raf = requestAnimationFrame(draw);
+      if (!document.hidden) raf = requestAnimationFrame(draw);
     };
     const restart = () => { cancelAnimationFrame(raf); raf = 0; previous = 0; draw(performance.now()); };
-    const themeObserver = new MutationObserver(() => { palette(); if (motion.matches) restart(); });
+    const themeObserver = new MutationObserver(palette);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const onResize = () => { resize(); if (motion.matches) restart(); };
-    const onScroll = () => { if (motion.matches || !raf) restart(); };
+    const onResize = resize;
+    const onScroll = () => { if (!raf) restart(); };
     palette(); resize(); restart();
     addEventListener("resize", onResize); addEventListener("pointermove", move, { passive: true });
     addEventListener("pointerdown", move, { passive: true });
     addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerleave", leave);
     document.addEventListener("visibilitychange", restart);
-    motion.addEventListener("change", restart);
     return () => {
       themeObserver.disconnect(); cancelAnimationFrame(raf);
       removeEventListener("resize", onResize); removeEventListener("pointermove", move);
       removeEventListener("pointerdown", move); removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", restart);
-      motion.removeEventListener("change", restart);
     };
   }, []);
   return <canvas ref={ref} aria-hidden="true" data-testid="ambient-stars" className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
@@ -148,7 +143,6 @@ export function Reveal({ children, className = "", delay = 0, motion = "default"
     if (motion !== "default") {
       // Measure the stationary row, never the translated content itself.
       const row = el.parentElement ?? el;
-      const preference = matchMedia("(prefers-reduced-motion: reduce)");
       let raf = 0;
       const sync = () => {
         raf = 0;
@@ -156,8 +150,7 @@ export function Reveal({ children, className = "", delay = 0, motion = "default"
         const progress = focused ? 1 : Math.min(1, Math.max(0,
           (innerHeight * 0.9 - row.getBoundingClientRect().top) / (innerHeight * 0.32)));
         el.style.setProperty("--reveal-progress", String(progress));
-        // Reduced motion keeps the scroll-linked fade but never moves content.
-        el.style.setProperty("--reveal-offset", preference.matches ? "0px" : `${(1 - progress) * 64}px`);
+        el.style.setProperty("--reveal-offset", `${(1 - progress) * 64}px`);
       };
       const schedule = () => { if (!raf) raf = requestAnimationFrame(sync); };
       const resize = new ResizeObserver(schedule);
@@ -166,7 +159,6 @@ export function Reveal({ children, className = "", delay = 0, motion = "default"
       sync();
       addEventListener("scroll", schedule, { passive: true });
       addEventListener("resize", schedule);
-      preference.addEventListener("change", schedule);
       el.addEventListener("focusin", sync);
       el.addEventListener("focusout", schedule);
       return () => {
@@ -174,7 +166,6 @@ export function Reveal({ children, className = "", delay = 0, motion = "default"
         resize.disconnect();
         removeEventListener("scroll", schedule);
         removeEventListener("resize", schedule);
-        preference.removeEventListener("change", schedule);
         el.removeEventListener("focusin", sync);
         el.removeEventListener("focusout", schedule);
       };

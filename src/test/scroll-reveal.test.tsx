@@ -27,7 +27,7 @@ describe("scroll-driven Skills and Experience reveals", () => {
     expect(el.style.getPropertyValue("--reveal-progress")).toBe("1");
     vi.restoreAllMocks();
   });
-  it("fades without moving content when reduced motion is requested", () => {
+  it("still rises when a device asks for reduced motion", () => {
     let top = 740;
     vi.stubGlobal("innerHeight", 1000);
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { callback(0); return 0; });
@@ -36,7 +36,7 @@ describe("scroll-driven Skills and Experience reveals", () => {
     render(<div><Reveal motion="rise"><button>Read milestone</button></Reveal></div>);
     const el = screen.getByRole("button").parentElement!;
     expect(el.style.getPropertyValue("--reveal-progress")).toBe("0.5");
-    expect(el.style.getPropertyValue("--reveal-offset")).toBe("0px");
+    expect(el.style.getPropertyValue("--reveal-offset")).toBe("32px");
     top = 580;
     act(() => window.dispatchEvent(new Event("scroll")));
     expect(el.style.getPropertyValue("--reveal-progress")).toBe("1");

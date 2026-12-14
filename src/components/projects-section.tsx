@@ -71,7 +71,7 @@ function ProjectCarousel() {
     const target = Math.max(0, Math.min(n - 1, i));
     const max = el.scrollWidth - el.clientWidth;
     const start = wrap.getBoundingClientRect().top + scrollY - 64;
-    window.scrollTo({ top: start + (n > 1 ? (target / (n - 1)) * max : 0), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    window.scrollTo({ top: start + (n > 1 ? (target / (n - 1)) * max : 0), behavior: "smooth" });
   };
 
   return (
@@ -91,7 +91,7 @@ function ProjectCarousel() {
           return (
             <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="project-card group flex w-[82vw] shrink-0 snap-start flex-col rounded-none focus-visible:outline-2 focus-visible:outline-neon sm:w-[460px]">
               <div className="project-card-cover aspect-video overflow-hidden bg-background">
-                {cover && <img src={cover.src} alt={cover.alt} loading={i < 3 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none" />}
+                {cover && <img src={cover.src} alt={cover.alt} loading={i < 3 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.035] group-focus-visible:scale-[1.035]" />}
               </div>
               <div className="flex flex-1 flex-col px-6 py-7 md:px-8 md:py-9">
               <div className="flex items-baseline justify-between gap-3">

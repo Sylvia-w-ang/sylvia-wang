@@ -249,10 +249,6 @@
 .sagittarius-twinkle-2 { animation-delay: -3.4s; }
 @keyframes constellation-trace { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
 @keyframes constellation-twinkle { 0%, 100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.5); } }
-@media (prefers-reduced-motion: reduce) {
-  .sagittarius-lines path, .sagittarius-twinkle, .sagittarius-quote blockquote { animation: none; }
-  .sagittarius-quote, .sagittarius-attribute svg { transition: none; }
-}
 .experience-timeline { --timeline-progress: 0%; }
 :root, .dark {
   --skill-brand-orange: #f7941d;
@@ -287,7 +283,6 @@
 .skill-mark[data-tool="Photoshop"] { --skill-brand: var(--skill-brand-photoshop); }
 .skill-mark:is([data-tool="InDesign"], [data-tool="Micro:bit"]) { --skill-brand: var(--skill-brand-indesign); }
 .skill-mark:is([data-tool="GitHub"], [data-tool="Unity"], [data-tool="Cursor"], [data-tool="Framer"]) { --skill-brand: var(--foreground); }
-@media (prefers-reduced-motion: reduce) { .skill-mark-mono, .skill-mark-color { transition: none; } }
 .skills-journey { position: relative; isolation: isolate; padding-bottom: 2px; }
 .skills-journey-road { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: -1; }
 .skills-journey-road-base { stroke: var(--border); stroke-width: 1; stroke-linejoin: miter; }
@@ -302,9 +297,6 @@
 .reveal[data-reveal="fade"] { opacity: var(--reveal-progress, 0); transform: none; transition: none; }
 .experience-reveal-row { overflow: clip; overflow-clip-margin: 4px; }
 .reveal[data-reveal="rise"] { opacity: var(--reveal-progress, 0); transform: translateY(var(--reveal-offset, 64px)); transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal[data-reveal="fade"], .reveal[data-reveal="rise"] { opacity: var(--reveal-progress, 1); transform: none; transition: none; }
-}
 .skills-journey-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
 .skills-journey-date { color: var(--lime); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; }
 .skills-journey-age { color: var(--amber); font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
@@ -317,7 +309,6 @@
   .skills-journey-title { font-size: 30px; line-height: 1.2; }
   .skills-journey-description { font-size: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .skills-journey-step, .skills-journey-title, .skills-journey-marker { transition: none; } }
 .experience-timeline-track {
   position: absolute;
   inset-block: 0;
@@ -346,9 +337,6 @@
   transition: top 120ms linear, opacity 200ms ease;
 }
 .experience-timeline[data-active] .experience-timeline-star { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .experience-timeline-fill, .experience-timeline-star { transition: none; }
-}
 /* Wide layout: the date/location column sits left of the rail, so the rail moves right. */
 @media (min-width: 768px) {
   .experience-timeline-track { left: 223px; }
@@ -445,11 +433,6 @@
     color: var(--color-foreground);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .text-gradient { animation: none; }
-  /* Reduced motion: sections still fade in on scroll, but nothing slides. */
-  .reveal { transform: none; transition: opacity .9s ease; }
-}
 
 .project-track {
   scrollbar-width: thin;
@@ -470,7 +453,3 @@
   box-shadow: 0 22px 40px -22px color-mix(in oklch, var(--background) 90%, transparent), 0 0 24px -8px var(--neon);
 }
 .project-card-cover { border-bottom: 1px solid var(--border); }
-@media (prefers-reduced-motion: reduce) {
-  .project-card { transition: none; }
-  .project-card:hover, .project-card:focus-visible { transform: none; }
-}

@@ -5,7 +5,7 @@ import { Particles } from "@/components/site";
 afterEach(() => vi.restoreAllMocks());
 
 describe("Interactive background stars", () => {
-  it("redraws on direct input with reduced motion without starting an automatic loop", () => {
+  it("keeps animating on its own when a device asks for reduced motion", () => {
     vi.spyOn(window, "matchMedia").mockReturnValue({
       matches: true,
       media: "(prefers-reduced-motion: reduce)",
@@ -25,15 +25,10 @@ describe("Interactive background stars", () => {
     const schedule = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
     const view = render(<Particles />);
     const initial = clearRect.mock.calls.length;
-    fireEvent(window, new MouseEvent("pointermove", { clientX: 200, clientY: 300 }));
-    expect(clearRect.mock.calls.length).toBe(initial + 1);
-    fireEvent(window, new MouseEvent("pointerdown", { clientX: 500, clientY: 400 }));
-    expect(clearRect.mock.calls.length).toBe(initial + 2);
-    fireEvent.scroll(window);
-    expect(clearRect.mock.calls.length).toBe(initial + 3);
-    expect(schedule).not.toHaveBeenCalled();
+    expect(initial).toBeGreaterThan(0);
+    expect(schedule).toHaveBeenCalled();
     view.unmount();
-    fireEvent(window, new MouseEvent("pointermove", { clientX: 100, clientY: 100 }));
-    expect(clearRect.mock.calls.length).toBe(initial + 3);
+    fireEvent.scroll(window);
+    expect(clearRect.mock.calls.length).toBe(initial);
   });
 });

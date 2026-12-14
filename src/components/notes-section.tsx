@@ -59,7 +59,7 @@ export function NotesSection() {
                 className="group grid grid-cols-[minmax(0,1fr)_20px] items-center gap-5 border-t border-border py-7 transition-colors hover:bg-surface/40 focus-visible:outline-2 focus-visible:outline-neon md:grid-cols-[minmax(0,1fr)_200px_20px] md:gap-7"
               >
                 {note.cover && <div className="col-span-2 row-start-1 overflow-hidden border-b-2 border-neon/40 md:col-span-1 md:col-start-2 md:row-start-1">
-                  <img src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} loading="lazy" className={`aspect-video w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 md:aspect-[4/3] ${note.cover.className}`} />
+                  <img src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} loading="lazy" className={`aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105 md:aspect-[4/3] ${note.cover.className}`} />
                 </div>}
                 <div className={`col-start-1 min-w-0 ${note.cover ? "row-start-2" : "row-start-1"} md:row-start-1`}>
                   <div className="mb-3 font-mono text-xs uppercase tracking-wider text-lime">{note.date}</div>
