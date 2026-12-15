@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const cities = [
-  { name: "Taipei", landmark: "Taipei 101 · mountain skyline" },
+  { name: "Taipei", landmark: "TAIPEI 101" },
   { name: "Vancouver", landmark: "Canada Place · North Shore mountains" },
   { name: "Toronto", landmark: "CN Tower · Lake Ontario" },
 ] as const;
