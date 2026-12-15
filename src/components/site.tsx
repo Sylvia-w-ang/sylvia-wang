@@ -23,6 +23,9 @@ export function Particles() {
       z: 0.35 + Math.random() * 1.65,
       size: 0.5 + Math.random() * 1.1,
       phase: Math.random() * Math.PI * 2,
+      cycle: 7 + Math.random() * 8,
+      cycleOffset: Math.random(),
+      pulse: 0.9 + Math.random() * 1.8,
       color: Math.floor(Math.random() * 4),
       sparkle: Math.random() > 0.86,
       offsetX: 0,
@@ -52,6 +55,10 @@ export function Particles() {
       pointer.active = false; pointer.targetX = 0; pointer.targetY = 0;
       if (!raf) restart();
     };
+    const smooth = (value: number) => {
+      const t = Math.min(1, Math.max(0, value));
+      return t * t * (3 - 2 * t);
+    };
     const draw = (now: number) => {
       raf = 0;
       const delta = previous ? Math.min((now - previous) / 1000, 0.05) : 1 / 60;
@@ -65,6 +72,12 @@ export function Particles() {
       for (const star of stars) {
         star.z -= delta * 0.018;
         if (star.z < 0.35) star.z = 2;
+        const cycle = (time / star.cycle + star.cycleOffset) % 1;
+        const visibility = cycle < 0.08 || cycle > 0.96 ? 0
+          : cycle < 0.28 ? smooth((cycle - 0.08) / 0.2)
+            : cycle > 0.76 ? smooth((0.96 - cycle) / 0.2) : 1;
+        const twinkle = 0.25 + 0.75 * (0.5 + Math.sin(time * star.pulse + star.phase) * 0.5);
+        const brightness = visibility * twinkle;
         const depth = 1 / star.z;
         const parallax = depth;
         let x = width / 2 + star.x * width * 0.48 * depth + pointer.x * 100 * parallax;
@@ -79,11 +92,10 @@ export function Particles() {
         star.highlight += (influence - star.highlight) * response;
         x += star.offsetX;
         y += star.offsetY;
-        if (x < -30 || x > width + 30 || y < -30 || y > height + 30) continue;
+        if (x < -30 || x > width + 30 || y < -30 || y > height + 30 || brightness < 0.001) continue;
         const highlight = star.highlight;
-        const radius = Math.min(3.2, star.size * depth) * (1 + highlight * 0.35);
-        const twinkle = 0.75 + Math.sin(time * 0.8 + star.phase) * 0.25;
-        const alpha = Math.min(1, (morning ? 0.42 : 0.65) * twinkle * Math.min(1, depth) * (1 + highlight * 1.5));
+        const radius = Math.min(3.2, star.size * depth) * (0.8 + brightness * 0.2) * (1 + highlight * 0.35);
+        const alpha = Math.min(1, (morning ? 0.42 : 0.65) * brightness * Math.min(1, depth) * (1 + highlight * 1.5));
         const color = colors[star.color] ?? colors[0] ?? "transparent";
         ctx.fillStyle = color; ctx.strokeStyle = color;
         ctx.globalAlpha = alpha * 0.12;
@@ -93,7 +105,7 @@ export function Particles() {
         ctx.globalAlpha = alpha;
         ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
         if (star.sparkle && depth > 0.75) {
-          const reach = radius * (3 + twinkle);
+          const reach = radius * (2 + brightness * 3);
           ctx.globalAlpha = alpha * 0.6; ctx.lineWidth = 0.65;
           ctx.beginPath(); ctx.moveTo(x - reach, y); ctx.lineTo(x + reach, y);
           ctx.moveTo(x, y - reach); ctx.lineTo(x, y + reach); ctx.stroke();

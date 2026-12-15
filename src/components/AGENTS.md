@@ -4,5 +4,5 @@
 - Keep the theme toggle in the shared header and apply its palette through root semantic tokens; navigation preserves the selection without changing page content.
 - Drive scoped Reveal variants from frame-throttled viewport scroll progress measured on stationary rows, so Skills fade and Experience rise again on every pass; keep borders still and reveal on focus.
 
-- Render ambient stars with depth-projected canvas points and root palette tokens, with eased pointer repulsion and brightening; cap pixel density and pause the loop only for hidden tabs.
+- Render ambient stars with depth-projected canvas points and root palette tokens, with eased pointer repulsion and brightening; give every star an independent pulse and lifecycle that fades fully out, rests, and reappears; cap pixel density and pause the loop only for hidden tabs.
 - Do not gate animations on prefers-reduced-motion anywhere in the site: the owner chose full animations for every visitor, so new effects must not add reduced-motion branches.

@@ -31,4 +31,43 @@ describe("Interactive background stars", () => {
     fireEvent.scroll(window);
     expect(clearRect.mock.calls.length).toBe(initial);
   });
+
+  it("fades stars completely out and brings them back without pointer input", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
+    const alphas: number[] = [];
+    let frame: FrameRequestCallback | undefined;
+    const context = {
+      globalAlpha: 1,
+      clearRect: vi.fn(), setTransform: vi.fn(), beginPath: vi.fn(), arc: vi.fn(),
+      fill: vi.fn(() => alphas.push(context.globalAlpha)),
+      moveTo: vi.fn(), lineTo: vi.fn(), stroke: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context);
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      frame = callback;
+      return 1;
+    });
+    const view = render(<Particles />);
+    expect(alphas.some((alpha) => alpha > 0)).toBe(true);
+
+    let now = performance.now();
+    const advance = (frames: number) => {
+      for (let index = 0; index < frames; index += 1) {
+        const callback = frame;
+        frame = undefined;
+        if (!callback) throw new Error("The star animation stopped scheduling frames");
+        now += 50;
+        callback(now);
+      }
+    };
+
+    advance(120);
+    const dormantFillCount = alphas.length;
+    advance(5);
+    expect(alphas.length).toBe(dormantFillCount);
+
+    advance(120);
+    expect(alphas.length).toBeGreaterThan(dormantFillCount);
+    view.unmount();
+  });
 });
