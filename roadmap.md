@@ -68,3 +68,4 @@
 
 - [x] Link experience organizations to verified official websites and verify independent expansion on desktop/mobile.
 - [x] Add a morning theme toggle and verify both palettes and header spacing on desktop/mobile.
+- [x] Replace the below-Connect clock with a Taipei / Vancouver / Toronto switch that changes famous scenic background views; verify both themes and mobile.

@@ -1,6 +1,7 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CityScenes } from "@/components/city-scenes";
 import sylviaLogo from "@/assets/sylvia-logo.png.asset.json";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
@@ -304,6 +305,7 @@ export function SiteFooter() {
 
 export function ContactSection() {
   return (
+    <>
     <Section id="contact" label="init_connection()" title="Let's build together.">
       <Reveal>
         <div className="text-center">
@@ -351,5 +353,7 @@ export function ContactSection() {
         </Reveal>
       </div>
     </Section>
+    <CityScenes />
+    </>
   );
 }
