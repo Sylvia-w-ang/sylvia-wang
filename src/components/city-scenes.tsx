@@ -8,40 +8,110 @@ const cities = [
 ] as const;
 type CityName = (typeof cities)[number]["name"];
 
-// Original vector silhouettes: transparent sky, shared horizon, theme-aware ink.
+// Deterministic architectural drawing, not a repeating row of rectangles.
+function CityBuildings({ city, distant = false }: { city: CityName; distant?: boolean }) {
+  const count = distant ? 48 : 36;
+  const seed = city === "Taipei" ? 7 : city === "Toronto" ? 13 : 19;
+  return (
+    <g className={distant ? "city-distant-buildings" : "city-buildings"}>
+      {Array.from({ length: count }, (_, i) => {
+        const x = i * (1440 / count) - 12;
+        const width = 22 + ((i * 17 + seed) % 24);
+        const central = x > 620 && x < 825;
+        const height = central ? 30 + (i % 3) * 12 : 44 + ((i * 37 + seed * 11) % (city === "Toronto" ? 155 : 116));
+        const y = (distant ? 382 : 400) - height;
+        const roof = (i + seed) % 5;
+        const shape = roof === 0
+          ? `M${x} 400V${y + 12}L${x + width / 2} ${y}L${x + width} ${y + 12}V400Z`
+          : roof === 1
+            ? `M${x} 400V${y + 12}h5V${y + 5}h5V${y}h${width - 20}v5h5v7h5V400Z`
+            : roof === 2
+              ? `M${x} 400V${y + 8}h${width * 0.15}V${y}h${width * 0.7}v8h${width * 0.15}V400Z`
+              : `M${x} 400V${y}h${width}V400Z`;
+        return <g key={i}>
+          <path d={shape} />
+          {!distant && <>
+            <path className="city-facade-shadow" d={`M${x + width * 0.77} ${y + 13}h${width * 0.23}V400h-${width * 0.23}Z`} />
+            <path className="city-building-lines" d={`M${x + width * 0.77} ${y + 13}V400M${x + 4} ${y + 16}h${width - 8}`} />
+            {roof === 2 && <path className="city-building-lines" d={`M${x + width / 2} ${y}v-9m-4 9v-4`} />}
+            {Array.from({ length: Math.max(0, Math.floor((height - 24) / 9)) }, (_, row) => (
+              <g key={row} className="city-windows">
+                {Array.from({ length: Math.floor((width - 8) / 7) }, (_, col) => (
+                  <path key={col} opacity={(row + col + i) % 4 === 0 ? 0.8 : 0.3} d={`M${x + 5 + col * 7} ${y + 23 + row * 9}h3v3h-3Z`} />
+                ))}
+              </g>
+            ))}
+          </>}
+        </g>;
+      })}
+    </g>
+  );
+}
+
 function Skyline({ city }: { city: CityName }) {
   return (
     <svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label={`${city} illustrated skyline`} className="city-skyline">
       <g className="city-mountains">
-        {city === "Vancouver" ? <path d="M0 310 90 260 140 280 250 170 300 215 410 115 485 200 570 150 650 225 745 125 845 230 920 195 1050 275 1140 220 1280 285 1360 245 1440 310V440H0Z" /> : city === "Taipei" ? <path d="M0 330 130 270 230 300 350 235 430 270 560 200 650 255 750 220 840 275 930 210 1060 285 1180 240 1300 310 1440 270V440H0Z" /> : <path d="M0 355H1440V440H0Z" />}
+        {city === "Vancouver" ? <>
+          <path d="M0 318 34 302 58 306 93 280 115 290 146 266 168 271 198 235 220 246 248 211 262 218 284 194 305 208 321 185 346 199 370 171 391 176 414 142 429 153 443 140 460 167 478 171 502 209 526 198 552 215 573 204 599 177 620 189 648 157 667 169 692 139 712 148 732 121 745 137 758 132 786 163 808 171 823 194 852 186 878 214 901 202 936 237 961 223 991 242 1016 231 1048 262 1070 254 1100 278 1134 260 1156 271 1185 252 1210 265 1244 288 1271 279 1302 303 1326 297 1355 318 1380 307 1440 327V440H0Z" />
+          <path className="city-mountain-ridges" d="M414 142l-22 69-36 35m58-104 17 49 33 27M732 121l-16 54-37 39m53-93 20 63 35 25M648 157l-27 71-35 24M284 194l-20 53-40 33" />
+        </> : city === "Taipei" ? <path d="M0 333Q45 301 91 314T179 298Q215 285 248 301Q292 315 325 285T404 278Q440 266 464 272Q493 245 518 261Q547 231 576 244Q619 251 647 273Q679 255 711 267Q751 249 789 276Q819 264 851 282Q887 253 916 265Q947 235 973 250Q1008 269 1040 278Q1084 264 1117 284Q1158 266 1197 295Q1231 288 1270 311Q1308 295 1340 319Q1383 306 1440 332V440H0Z" /> : null}
       </g>
-      <g className="city-distant-buildings">
-        {[40, 115, 195, 285, 380, 480, 590, 690, 810, 900, 995, 1085, 1180, 1300, 1380].map((x, i) => (
-          <path key={x} d={`M${x} 390V${280 - (i % 4) * 26}h${38 + (i % 3) * 12}V390Z`} />
-        ))}
-      </g>
-      <g className="city-buildings">
-        <path d="M0 400V355H65V320H108V370H165V285H213V350H265V310H310V365H355V265H398V345H450V320H492V380H545V340H595V400H865V340H910V285H956V350H1010V250H1060V330H1110V300H1155V355H1205V280H1250V350H1300V320H1355V375H1400V345H1440V440H0Z" />
-        <path className="city-building-lines" d="M178 300h22m-22 14h22m-22 14h22m170-47h28m-28 16h28m-28 16h28m642-45h28m-28 16h28m-28 16h28m172-5h25m-25 16h25" />
-      </g>
+      <CityBuildings city={city} distant />
+      <CityBuildings city={city} />
       <g className="city-landmark">
         {city === "Taipei" && <>
-          <path d="M686 400V331H679V313H684V284H676V266H682V237H674V219H680V190H672V172H679V145H686V130H694V104H704V79H708V48H712V79H716V104H726V130H734V145H741V172H748V190H740V219H746V237H738V266H744V284H736V313H741V331H734V400Z" />
-          <path className="city-landmark-lines" d="M686 145h48m-55 27h62m-61 47h60m-58 47h56m-54 47h52M704 104h12M697 350v50m26-50v50" />
+          <path d="M677 400V345H684V327H736V345H743V400Z" />
+          <path d="M694 143V126H701V111H706V88H711V55H713V88H718V111H723V126H730V143Z" />
+          {Array.from({ length: 8 }, (_, i) => {
+            const y = 143 + i * 23;
+            const left = 682 - i * 0.5;
+            const width = 56 + i;
+            return <g key={i}>
+              <path d={`M${left} ${y}h${width}l-5 19h-${width - 10}Z`} />
+              <path className="city-facade-shadow" d={`M${left + width * 0.72} ${y}h${width * 0.28}l-5 19h-${width * 0.28 - 1}Z`} />
+              <path className="city-landmark-lines" d={`M${left + 2} ${y + 4}h${width - 4}m-${width - 6} 4h${width - 8}m-${width - 10} 4h${width - 12}m-${width - 14} 4h${width - 16}M${left + width * 0.72} ${y}l-2 19`} />
+              <path className="city-landmark-lines" d={`M${left + width / 2} ${y + 2}v15m-10-15v15m20-15v15`} />
+            </g>;
+          })}
+          <path className="city-landmark-lines" d="M695 126h28m-22-15h17M682 351h56m-56 9h56m-56 9h56m-56 9h56M693 345v55m12-55v55m13-55v55m12-55v55" />
+          <circle cx="711" cy="340" r="5" className="city-landmark-lines" />
         </>}
         {city === "Toronto" && <>
-          <path d="M708 400 715 184H704L697 173V161L709 153H717L721 65 725 153H733L745 161V173L738 184H727L734 400Z" />
-          <path className="city-landmark-lines" d="M704 164h34m-34 8h34M721 184v208" />
-          <path d="M773 400v-26Q820 316 867 374v26Z" />
-          <path className="city-landmark-lines" d="M781 376q39-42 78 0" />
+          {/* CN Tower: flared concrete shaft, curved main pod, small sky pod and antenna. */}
+          <path d="M704 400Q714 352 717 240L720 116H725L728 240Q731 352 741 400Z" />
+          <path d="M721 116V78L722 43H724L725 78V116Z" />
+          <path d="M718 117Q722 112 727 117L729 123Q723 127 717 123Z" />
+          <path d="M718 220Q700 217 696 228L695 235Q701 243 717 246H729Q745 243 751 235L750 228Q746 217 728 220Z" />
+          <path className="city-landmark-lines" d="M698 228Q723 235 748 228m-51 7q26 9 52 0M720 248l-5 150m12-150 6 150M706 226v9m7-8v10m8-9v10m8-10v10m8-11v10m7-12v9" />
+          <path d="M772 400V374Q781 354 806 348Q843 336 875 350Q901 361 907 374V400Z" />
+          <path className="city-landmark-lines" d="M775 375Q841 333 904 375M788 368l5 20m13-29 4 29m16-33 2 33m18-34-1 34m19-29-3 29m19-20-5 20M777 388h125m-121 6h116" />
+          <path d="M855 332V225H861V214H888V225H895V332Z" />
+          <path className="city-landmark-lines" d="M861 235h27m-27 10h27m-27 10h27m-27 10h27m-27 10h27m-27 10h27m-27 10h27m-27 10h27M871 214v118m9-118v118" />
         </>}
         {city === "Vancouver" && <>
-          <path d="M575 393V362H585L620 268 642 362H663L698 245 720 362H741L776 257 798 362H819L854 278 876 362H897L932 297 950 362H966V393Z" />
-          <path className="city-landmark-lines" d="M585 362h365M620 268v94m78-117v117m78-105v105m78-84v84m78-65v65" />
-          <path d="M438 400V300H462V287H478V300H502V400Z" />
+          {/* Canada Place's five tensioned fabric sails, with curved seams and masts. */}
+          <path d="M571 400V365H970V400Z" />
+          {[0, 1, 2, 3, 4].map((i) => {
+            const x = 582 + i * 75;
+            const peak = 272 + Math.abs(i - 2) * 14;
+            return <g key={i}>
+              <path d={`M${x} 365Q${x + 27} 345 ${x + 43} ${peak}Q${x + 49} 340 ${x + 72} 365Z`} />
+              <path className="city-landmark-lines" d={`M${x + 43} ${peak - 7}V365M${x + 43} ${peak}Q${x + 24} 344 ${x + 8} 365M${x + 43} ${peak}Q${x + 53} 348 ${x + 66} 365`} />
+            </g>;
+          })}
+          <path className="city-landmark-lines" d="M574 372h392m-392 7h392m-392 10h392M585 380v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19m18-19v19" />
+          {/* Harbour Centre's cylindrical observation deck. */}
+          <path d="M453 400V299H475V400Z" />
+          <path d="M444 283Q464 274 484 283V293Q464 303 444 293Z" />
+          <path d="M457 279V270H471V279Z" />
+          <path className="city-landmark-lines" d="M445 286q19 9 38 0M459 302v95m9-95v95M449 287v7m7-5v8m8-7v8m8-9v8m7-9v7" />
         </>}
       </g>
-      <path className="city-waterline" d="M0 400H1440M160 416h150m180 8h145m140-9h180m130 10h200" />
+      <g className="city-shoreline">
+        <path d="M0 400H1440V405H0Z" />
+        {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${i * 64 + 8} ${410 + (i % 4) * 6}h${18 + (i * 13 % 54)}`} />)}
+      </g>
     </svg>
   );
 }
