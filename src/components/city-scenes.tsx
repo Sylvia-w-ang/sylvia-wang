@@ -122,7 +122,7 @@ export function CityScenes() {
   return (
     <section aria-label="City views" className="city-background">
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-5 px-6 pt-8 text-center">
-        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">// a little piece of home</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">PLACES I CALL HOME</p>
         <div role="group" aria-label="Choose a city view" className="flex flex-wrap justify-center gap-2">
           {cities.map((city) => (
             <Button key={city.name} type="button" size="sm" variant={selected === city.name ? "default" : "outline"} aria-pressed={selected === city.name} onClick={() => setSelected(city.name)} className="font-mono text-xs">
