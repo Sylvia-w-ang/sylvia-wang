@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 const cities = [
   { name: "Taipei", landmark: "TAIPEI 101" },
   { name: "Vancouver", landmark: "CANADA PLACE" },
-  { name: "Toronto", landmark: "CN Tower · Lake Ontario" },
+  { name: "Toronto", landmark: "CN TOWER" },
 ] as const;
 type CityName = (typeof cities)[number]["name"];
 
