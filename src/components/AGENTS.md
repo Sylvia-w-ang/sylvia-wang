@@ -6,3 +6,4 @@
 
 - Render ambient stars with depth-projected canvas points and root palette tokens, with eased pointer repulsion and brightening; give every star an independent pulse and lifecycle that fades fully out, rests, and reappears; cap pixel density and pause the loop only for hidden tabs.
 - Do not gate animations on prefers-reduced-motion anywhere in the site: the owner chose full animations for every visitor, so new effects must not add reduced-motion branches.
+- Render the city selector as original SVG skyline cutouts in an unboxed full-width closing background; keep the sky transparent and use semantic palette tokens so both themes retain ambient stars.
