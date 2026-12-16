@@ -9,7 +9,14 @@ import characterIllustration from "@/assets/character-illustration.jpg.asset.jso
 import basketballPhoto from "@/assets/basketball-match.jpg.asset.json";
 
 export type Award = { title: string; description?: string };
-export type AwardPhoto = { src: string; alt: string; width: number; height: number; label: string; slot: "a" | "b" | "c" | "d" };
+export type AwardPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  label: string;
+  slot: "a" | "b" | "c" | "d";
+};
 export type CollageLayout = "tall" | "gallery";
 export type AwardGroup = {
   heading?: string;
@@ -51,10 +58,38 @@ export const awardCategories: AwardCategory[] = [
       {
         heading: "Visual Arts",
         photos: [
-          { src: robotIllustration.url, alt: "Colorful hand-drawn robots and an iBox assembly line", width: 1324, height: 1843, label: "Robot illustration", slot: "a" },
-          { src: robotMixedMedia.url, alt: "Mixed-media collage combining a humanoid robot, machinery, and historical imagery", width: 960, height: 1227, label: "Mixed-media robot artwork", slot: "b" },
-          { src: metaverseArtwork.url, alt: "Metaverse artwork with a virtual-reality headset, illustrated gears, and paper collage", width: 1434, height: 1920, label: "Metaverse artwork", slot: "c" },
-          { src: characterIllustration.url, alt: "Colorful character illustration with a central yellow octopus and playful figures", width: 1405, height: 1920, label: "Character illustration", slot: "d" },
+          {
+            src: robotIllustration.url,
+            alt: "Colorful hand-drawn robots and an iBox assembly line",
+            width: 1324,
+            height: 1843,
+            label: "Robot illustration",
+            slot: "a",
+          },
+          {
+            src: robotMixedMedia.url,
+            alt: "Mixed-media collage combining a humanoid robot, machinery, and historical imagery",
+            width: 960,
+            height: 1227,
+            label: "Mixed-media robot artwork",
+            slot: "b",
+          },
+          {
+            src: metaverseArtwork.url,
+            alt: "Metaverse artwork with a virtual-reality headset, illustrated gears, and paper collage",
+            width: 1434,
+            height: 1920,
+            label: "Metaverse artwork",
+            slot: "c",
+          },
+          {
+            src: characterIllustration.url,
+            alt: "Colorful character illustration with a central yellow octopus and playful figures",
+            width: 1405,
+            height: 1920,
+            label: "Character illustration",
+            slot: "d",
+          },
         ],
         awards: [
           { title: "1st Place │ Graphic Design @ 2023 Fuhsing Art Exhibition" },
@@ -84,7 +119,16 @@ export const awardCategories: AwardCategory[] = [
       {
         heading: "Taekwondo (High-Performance Poomsae)",
         video: { src: poomsaeVideo.url, poster: poomsaePoster.url, caption: "" },
-        photos: [{ src: taekwondoPhoto.url, alt: "Sylvia Wang performing a high kick in Taekwondo competition", width: 756, height: 1439, label: "Taekwondo photo", slot: "a" }],
+        photos: [
+          {
+            src: taekwondoPhoto.url,
+            alt: "Sylvia Wang performing a high kick in Taekwondo competition",
+            width: 756,
+            height: 1439,
+            label: "Taekwondo photo",
+            slot: "a",
+          },
+        ],
         summary: "National Bronze Medalist; 5× Provincial Champion; 2× Provincial Team; 9× Provincial Medalist",
         awards: [
           { title: "3rd Place │ U30 Team @ 2026 Canadian National Championships" },
@@ -102,7 +146,16 @@ export const awardCategories: AwardCategory[] = [
       },
       {
         heading: "Tchoukball",
-        photos: [{ src: tchoukballPhoto.url, alt: "Sylvia Wang jumping to throw during a Tchoukball match", width: 464, height: 960, label: "Tchoukball photo", slot: "b" }],
+        photos: [
+          {
+            src: tchoukballPhoto.url,
+            alt: "Sylvia Wang jumping to throw during a Tchoukball match",
+            width: 464,
+            height: 960,
+            label: "Tchoukball photo",
+            slot: "b",
+          },
+        ],
         awards: [
           { title: "10× 1st Place & 3× MVP @ Taipei City Championships" },
           { title: "1× 5th Place & 3× Qualifier @ Taiwan National Championships" },
@@ -124,7 +177,16 @@ export const awardCategories: AwardCategory[] = [
 
       {
         heading: "Basketball",
-        photos: [{ src: basketballPhoto.url, alt: "Basketball game with players in red and white jerseys on an indoor court", width: 829, height: 1108, label: "Basketball photo", slot: "c" }],
+        photos: [
+          {
+            src: basketballPhoto.url,
+            alt: "Basketball game with players in red and white jerseys on an indoor court",
+            width: 829,
+            height: 1108,
+            label: "Basketball photo",
+            slot: "c",
+          },
+        ],
         awards: [
           {
             title: "Senior Girls “Heart of a Lion” Award (Burnaby Mountain Secondary School)",
@@ -173,9 +235,20 @@ export const awardCategories: AwardCategory[] = [
     groups: [
       {
         awards: [
-          { title: "$20k McGill University Excellence Entrance Scholarship" },
-          { title: "Burnaby Teachers’ Association Scholarship" },
-          { title: "University of Toronto Engineering Dean’s Merit Award" },
+          { title: "$20,000 CAD McGill University Excellence Entrance Scholarship" },
+          {
+            title: "$5,000 CAD University of Toronto Engineering Dean’s Merit Award",
+          },
+
+          {
+            title: "$3,000 CAD McGill University Entrance Scholarship",
+          },
+          {
+            title: "$1,250 CAD BC Achievement Scholarship",
+          },
+          {
+            title: "$1,000 CAD Burnaby Teachers' Association Scholarship",
+          },
         ],
       },
     ],
