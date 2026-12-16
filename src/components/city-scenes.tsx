@@ -2,11 +2,32 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const cities = [
-  { name: "Taipei", landmark: "TAIPEI 101" },
-  { name: "Vancouver", landmark: "CANADA PLACE" },
-  { name: "Toronto", landmark: "CN TOWER" },
+  { name: "Taipei", landmark: "TAIPEI 101", country: "TAIWAN", coordinates: "25.0330° N · 121.5654° E" },
+  { name: "Vancouver", landmark: "CANADA PLACE", country: "CANADA", coordinates: "49.2827° N · 123.1207° W" },
+  { name: "Toronto", landmark: "CN TOWER", country: "CANADA", coordinates: "43.6532° N · 79.3832° W" },
 ] as const;
 type CityName = (typeof cities)[number]["name"];
+
+function LandmarkLabel({ name, x, y, target, leader }: {
+  name: string;
+  x: number;
+  y: number;
+  target: readonly [number, number];
+  leader: string;
+}) {
+  return (
+    <g className="city-annotation">
+      <path className="city-annotation-leader" d={leader} />
+      <circle className="city-annotation-point" cx={target[0]} cy={target[1]} r="3" />
+      <path className="city-annotation-rays" d={`M${target[0] - 7} ${target[1]}h14M${target[0]} ${target[1] - 7}v14`} />
+      <g transform={`translate(${x} ${y})`}>
+        <path className="city-annotation-icon" d="M0 10 14-4M5-4h9v9M0 5l9 9" />
+        <text className="city-annotation-name" x="24" y="8">{name}</text>
+        <path className="city-annotation-underline" d={`M24 17h${name.length * 10}`} />
+      </g>
+    </g>
+  );
+}
 
 // Deterministic architectural drawing, not a repeating row of rectangles.
 function CityBuildings({ city, distant = false }: { city: CityName; distant?: boolean }) {
@@ -108,6 +129,22 @@ function Skyline({ city }: { city: CityName }) {
           <path className="city-landmark-lines" d="M445 286q19 9 38 0M459 302v95m9-95v95M449 287v7m7-5v8m8-7v8m8-9v8m7-9v7" />
         </>}
       </g>
+      <g className="city-annotations">
+        {city === "Taipei" && <>
+          <LandmarkLabel name="TAIPEI 101" x={790} y={100} target={[726, 143]} leader="M790 116H758L726 143" />
+          <LandmarkLabel name="ELEPHANT MOUNTAIN" x={350} y={200} target={[576, 244]} leader="M550 216H560L576 244" />
+        </>}
+        {city === "Vancouver" && <>
+          <LandmarkLabel name="NORTH SHORE MOUNTAINS" x={830} y={90} target={[732, 121]} leader="M830 106H780L732 121" />
+          <LandmarkLabel name="CANADA PLACE" x={790} y={220} target={[732, 272]} leader="M790 236H760L732 272" />
+          <LandmarkLabel name="HARBOUR CENTRE" x={335} y={220} target={[464, 283]} leader="M510 236H490L464 283" />
+        </>}
+        {city === "Toronto" && <>
+          <LandmarkLabel name="CN TOWER" x={470} y={75} target={[723, 78]} leader="M590 91H670L723 78" />
+          <LandmarkLabel name="FIRST CANADIAN PLACE" x={860} y={160} target={[878, 214]} leader="M875 176V194L878 214" />
+          <LandmarkLabel name="ROGERS CENTRE" x={930} y={290} target={[875, 350]} leader="M930 306H910L875 350" />
+        </>}
+      </g>
       <g className="city-shoreline">
         <path d="M0 400H1440V405H0Z" />
         {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${i * 64 + 8} ${410 + (i % 4) * 6}h${18 + (i * 13 % 54)}`} />)}
@@ -136,6 +173,17 @@ export function CityScenes() {
         {cities.map((city) => (
           <div key={city.name} className="city-layer" data-active={selected === city.name} aria-hidden={selected !== city.name}>
             <Skyline city={city.name} />
+            <div className="city-location">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="8" />
+                <path d="M16 2v8m0 12v8M2 16h8m12 0h8" />
+                <circle cx="16" cy="16" r="2" />
+              </svg>
+              <div>
+                <p className="city-location-name">{city.name.toUpperCase()}, {city.country}</p>
+                <p className="city-location-coordinates">{city.coordinates}</p>
+              </div>
+            </div>
           </div>
         ))}
       </div>

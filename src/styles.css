@@ -471,6 +471,23 @@
 .city-facade-shadow { fill: color-mix(in oklch, var(--neon) 7%, var(--background)); stroke: none; }
 .city-windows { fill: var(--lime); stroke: none; }
 .city-mountain-ridges { fill: none; stroke: color-mix(in oklch, var(--amber) 14%, transparent); stroke-width: 0.7; }
+.city-annotations { color: var(--lime); filter: drop-shadow(var(--shadow-constellation)); }
+.city-annotation-leader, .city-annotation-icon, .city-annotation-underline, .city-annotation-rays { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.city-annotation-leader { opacity: 0.6; }
+.city-annotation-point { fill: var(--foreground); stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.city-annotation-rays { opacity: 0.85; }
+.city-annotation-icon { opacity: 0.9; }
+.city-annotation-underline { opacity: 0.55; }
+.city-annotation-name { fill: currentColor; font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.08em; paint-order: stroke; stroke: var(--background); stroke-width: 3px; stroke-linejoin: round; }
+.city-location { position: absolute; left: clamp(16px, 4vw, 64px); bottom: 18px; display: flex; align-items: center; gap: 10px; color: var(--lime); filter: drop-shadow(var(--shadow-constellation)); }
+.city-location > svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 0.8; }
+.city-location > svg circle:last-child { fill: currentColor; stroke: none; }
+.city-location p { margin: 0; font-family: var(--font-mono); text-transform: uppercase; }
+.city-location-name { font-size: 10px; letter-spacing: 0.16em; }
+.city-location-coordinates { margin-top: 4px !important; color: var(--muted-foreground); font-size: 9px; letter-spacing: 0.08em; }
+@media (min-width: 768px) {
+  .city-annotation-name { font-size: 14px; }
+}
 @media (max-width: 640px) {
   .city-skyline { width: 180%; max-width: none; margin-left: -40%; }
 }
