@@ -21,8 +21,8 @@ function LandmarkLabel({ name, x, y, target, leader }: {
       <circle className="city-annotation-point" cx={target[0]} cy={target[1]} r="3" />
       <path className="city-annotation-rays" d={`M${target[0] - 7} ${target[1]}h14M${target[0]} ${target[1] - 7}v14`} />
       <g transform={`translate(${x} ${y})`}>
-        <text className="city-annotation-name" x="0" y="8">{name}</text>
-        <path className="city-annotation-underline" d={`M0 17h${name.length * 10}`} />
+        <text className="sagittarius-heading" x="0" y="8">{name}</text>
+        <path className="city-annotation-underline" d={`M0 17h${name.length * 7.2}`} />
       </g>
     </g>
   );
@@ -159,13 +159,6 @@ export function CityScenes() {
     <section aria-label="City views" className="city-background">
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-5 px-6 pt-8 text-center">
         <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">PLACES I CALL HOME</p>
-        <div role="group" aria-label="Choose a city view" className="flex flex-wrap justify-center gap-2">
-          {cities.map((city) => (
-            <Button key={city.name} type="button" size="sm" variant={selected === city.name ? "default" : "outline"} aria-pressed={selected === city.name} onClick={() => setSelected(city.name)} className="font-mono text-xs">
-              {city.name}
-            </Button>
-          ))}
-        </div>
         <p aria-live="polite" aria-atomic="true" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{active.landmark}</p>
       </div>
       <div className="city-panorama">
@@ -185,6 +178,13 @@ export function CityScenes() {
             </div>
           </div>
         ))}
+        <div role="group" aria-label="Choose a city view" className="city-switch">
+          {cities.map((city) => (
+            <Button key={city.name} type="button" size="sm" variant={selected === city.name ? "default" : "outline"} aria-pressed={selected === city.name} onClick={() => setSelected(city.name)} className="font-mono text-xs">
+              {city.name}
+            </Button>
+          ))}
+        </div>
       </div>
     </section>
   );
