@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 const cities = [
   { name: "Taipei", landmark: "TAIPEI 101", country: "TAIWAN", coordinates: "25.0330° N · 121.5654° E" },
-  { name: "Vancouver", landmark: "CANADA PLACE", country: "CANADA", coordinates: "49.2827° N · 123.1207° W" },
+  { name: "Vancouver", landmark: "\\n", country: "CANADA", coordinates: "49.2827° N · 123.1207° W" },
   { name: "Toronto", landmark: "\\n", country: "CANADA", coordinates: "43.6532° N · 79.3832° W" },
 ] as const;
 type CityName = (typeof cities)[number]["name"];
