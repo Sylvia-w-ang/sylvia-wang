@@ -21,9 +21,8 @@ function LandmarkLabel({ name, x, y, target, leader }: {
       <circle className="city-annotation-point" cx={target[0]} cy={target[1]} r="3" />
       <path className="city-annotation-rays" d={`M${target[0] - 7} ${target[1]}h14M${target[0]} ${target[1] - 7}v14`} />
       <g transform={`translate(${x} ${y})`}>
-        <path className="city-annotation-icon" d="M0 10 14-4M5-4h9v9M0 5l9 9" />
-        <text className="city-annotation-name" x="24" y="8">{name}</text>
-        <path className="city-annotation-underline" d={`M24 17h${name.length * 10}`} />
+        <text className="city-annotation-name" x="0" y="8">{name}</text>
+        <path className="city-annotation-underline" d={`M0 17h${name.length * 10}`} />
       </g>
     </g>
   );
