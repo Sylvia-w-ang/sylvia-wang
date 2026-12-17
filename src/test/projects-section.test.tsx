@@ -9,6 +9,18 @@ vi.mock("@tanstack/react-router", () => ({
   Link: ({ to: _to, params, children, ...props }: { to: string; params: { slug: string }; children: ReactNode }) => <a {...props} href={`/projects/${params.slug}`}>{children}</a>,
 }));
 vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
+
+// jsdom ships no PointerEvent, so testing-library would drop the pointerType field
+// that the orbit's hover handlers read.
+class TestPointerEvent extends window.MouseEvent {
+  pointerType: string;
+  constructor(type: string, params: MouseEventInit & { pointerType?: string } = {}) {
+    super(type, params);
+    this.pointerType = params.pointerType ?? "mouse";
+  }
+}
+window.PointerEvent = TestPointerEvent as unknown as typeof window.PointerEvent;
+
 afterEach(cleanup);
 
 describe("Project orbit controls", () => {
@@ -35,5 +47,23 @@ describe("Project orbit controls", () => {
     fireEvent.click(screen.getByRole("button", { name: "Play orbit rotation" }));
     fireEvent.click(screen.getByRole("button", { name: "Pause orbit rotation" }));
     expect(screen.getByRole("button", { name: "Play orbit rotation" })).toBeVisible();
+  });
+
+  it("holds rotation only while the pointer is directly on a card", () => {
+    const { container } = render(<ProjectsSection />);
+    const first = projects[0];
+    if (!first) throw new Error("Projects missing");
+    const stage = container.querySelector<HTMLElement>(".project-orbit-stage");
+    const card = screen.getByRole("link", { name: `Explore ${first.title}` });
+    if (!stage) throw new Error("Orbit stage missing");
+
+    expect(stage).toHaveAttribute("data-held", "false");
+    fireEvent.pointerOver(stage, { pointerType: "mouse" });
+    expect(stage).toHaveAttribute("data-held", "false");
+
+    fireEvent.pointerOver(card, { pointerType: "mouse" });
+    expect(stage).toHaveAttribute("data-held", "true");
+    fireEvent.pointerOut(card, { pointerType: "mouse" });
+    expect(stage).toHaveAttribute("data-held", "false");
   });
 });

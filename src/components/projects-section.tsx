@@ -68,8 +68,7 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      <div ref={stage} className="project-orbit-stage" data-dragging={Boolean(drag.current)}
-        onPointerEnter={(event) => { if (event.pointerType === "mouse") setHeld(true); }}
+      <div ref={stage} className="project-orbit-stage" data-dragging={Boolean(drag.current)} data-held={held ? "true" : "false"}
         onPointerLeave={() => { if (!drag.current) setHeld(false); }}
         onFocusCapture={() => setHeld(true)}
         onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false); }}
@@ -94,7 +93,12 @@ export function ProjectsSection() {
           drag.current = null;
           if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
           if (moved) setAngle((current) => Math.round(current / step) * step);
-          setHeld(event.pointerType === "mouse");
+          if (event.pointerType === "mouse") {
+            const under = document.elementFromPoint(event.clientX, event.clientY);
+            setHeld(Boolean(under?.closest(".project-orbit-card")));
+          } else {
+            setHeld(false);
+          }
         }}
         onPointerCancel={() => { drag.current = null; setHeld(false); }}
         onClickCapture={(event) => { if (dragged.current) { event.preventDefault(); event.stopPropagation(); dragged.current = false; } }}>
@@ -108,7 +112,9 @@ export function ProjectsSection() {
             return <div key={project.slug} className="project-orbit-slot" data-active={front}
               style={{ "--orbit-angle": `${rotation}deg`, zIndex: Math.round((depth + 1) * 50), opacity: 0.35 + (depth + 1) * 0.325, pointerEvents: depth > 0.2 ? "auto" : "none" } as CSSProperties}>
               <Link to="/projects/$slug" params={{ slug: project.slug }} aria-label={`Explore ${project.title}`} tabIndex={front ? 0 : -1}
-                draggable={false} className="project-orbit-card group">
+                draggable={false} className="project-orbit-card group"
+                onPointerEnter={(event) => { if (event.pointerType === "mouse") setHeld(true); }}
+                onPointerLeave={(event) => { if (event.pointerType === "mouse") setHeld(false); }}>
                 <div className="project-card-cover relative aspect-video overflow-hidden bg-background">
                   {cover && <img src={cover.src} alt={cover.alt} loading="lazy" draggable={false} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />}
                   <span className="project-orbit-number font-mono text-xs">PROJECT {pad(index + 1)}</span>
