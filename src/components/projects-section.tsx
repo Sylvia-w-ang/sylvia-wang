@@ -56,7 +56,7 @@ export function ProjectsSection() {
           <div>
             <Reveal><p className="font-mono text-sm text-lime">// projects.deploy()</p></Reveal>
             <Reveal delay={100}><h2 className="section-heading mt-4"><span className="text-gradient">Case Studies.</span></h2></Reveal>
-            <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">Explore the orbit. Drag to rotate, hover to pause, or choose a project below.</p>
+            <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">{"\n"}</p>
           </div>
           <div className="flex items-center gap-2" aria-label="Project orbit controls">
             <Button variant="outline" size="icon" aria-label="Previous project" onClick={() => select(active - 1)}><DirectionalArrow direction="left" /></Button>
