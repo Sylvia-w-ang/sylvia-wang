@@ -1,113 +1,138 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { Link } from "@tanstack/react-router";
-import { Award } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Award, Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { projectCovers } from "@/data/project-covers";
 import { Reveal } from "@/components/site";
 import { projects } from "@/data/projects";
 
+const pad = (n: number) => String(n).padStart(2, "0");
+const step = 360 / projects.length;
+const wrap = (n: number) => ((n % projects.length) + projects.length) % projects.length;
 
 export function ProjectsSection() {
-  return (
-    <div id="projects" className="relative scroll-mt-16 overflow-x-clip text-foreground">
-      <header className="relative">
-        <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto w-full max-w-6xl px-6 pb-4 pt-16 md:pb-6 md:pt-20">
-          <Reveal>
-            <p className="font-mono text-sm text-lime">// projects.deploy()</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h2 className="section-heading mt-4">
-              <span className="text-gradient">Case Studies.</span>
-            </h2>
-          </Reveal>
-        </div>
-      </header>
+  const [angle, setAngle] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [held, setHeld] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; angle: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
+  const active = wrap(Math.round(-angle / step));
 
-      <ProjectCarousel />
-
-    </div>
-  );
-}
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-function ProjectCarousel() {
-  const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-
-  const outer = useRef<HTMLDivElement>(null);
-  const [extra, setExtra] = useState(0);
-
-  // Vertical page scroll drives the horizontal track while the section is pinned.
   useEffect(() => {
-    const el = track.current, wrap = outer.current;
-    if (!el || !wrap) return;
-    let raf = 0;
-    const sync = () => {
-      raf = 0;
-      const max = el.scrollWidth - el.clientWidth;
-      const start = wrap.getBoundingClientRect().top + scrollY - 64;
-      const p = max > 0 ? Math.min(1, Math.max(0, (scrollY - start) / max)) : 0;
-      el.scrollLeft = p * max;
-      const items = Array.from(el.children) as HTMLElement[];
-      const step = items.length > 1 ? max / (items.length - 1) : 1;
-      setActive(Math.min(items.length - 1, Math.round((p * max) / step)));
-    };
-    const measure = () => { setExtra(Math.max(0, el.scrollWidth - el.clientWidth)); sync(); };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(sync); };
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    measure();
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); removeEventListener("scroll", onScroll); };
+    const el = stage.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(Boolean(entry?.isIntersecting)));
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
-  const go = (i: number) => {
-    const el = track.current, wrap = outer.current;
-    if (!el || !wrap) return;
-    const n = projects.length;
-    const target = Math.max(0, Math.min(n - 1, i));
-    const max = el.scrollWidth - el.clientWidth;
-    const start = wrap.getBoundingClientRect().top + scrollY - 64;
-    window.scrollTo({ top: start + (n > 1 ? (target / (n - 1)) * max : 0), behavior: "smooth" });
+  useEffect(() => {
+    if (!playing || held || !visible) return;
+    let frame = 0, last = 0;
+    const tick = (now: number) => {
+      if (last && !document.hidden) setAngle((current) => current - Math.min(now - last, 50) * 0.004);
+      last = now;
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, held, visible]);
+
+  const select = (index: number) => {
+    setPlaying(false);
+    setAngle((current) => {
+      const target = -wrap(index) * step;
+      return current + ((target - current + 540) % 360 + 360) % 360 - 180;
+    });
   };
 
   return (
-    <div ref={outer} style={{ height: `calc(100vh - 4rem + ${extra}px)` }} className="relative">
-    <section aria-label="Selected work" className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-start pt-6 md:pt-8">
-      <div className="mx-auto flex max-w-6xl items-end justify-between gap-4 px-6">
-        <p className="font-mono text-xs text-muted-foreground">{"\n"}</p>
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-sm" aria-live="polite"><span className="text-neon">{pad(active + 1)}</span> <span className="text-muted-foreground">/ {pad(projects.length)}</span></span>
-          <Button variant="outline" size="icon" aria-label="Previous project" disabled={active === 0} onClick={() => go(active - 1)}><DirectionalArrow direction="left" /></Button>
-          <Button variant="outline" size="icon" aria-label="Next project" disabled={active === projects.length - 1} onClick={() => go(active + 1)}><DirectionalArrow /></Button>
+    <section id="projects" aria-label="Selected work" className="project-exhibition relative scroll-mt-20 overflow-x-clip py-16 text-foreground md:py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Reveal><p className="font-mono text-sm text-lime">// projects.deploy()</p></Reveal>
+            <Reveal delay={100}><h2 className="section-heading mt-4"><span className="text-gradient">Case Studies.</span></h2></Reveal>
+            <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">Explore the orbit. Drag to rotate, hover to pause, or choose a project below.</p>
+          </div>
+          <div className="flex items-center gap-2" aria-label="Project orbit controls">
+            <Button variant="outline" size="icon" aria-label="Previous project" onClick={() => select(active - 1)}><DirectionalArrow direction="left" /></Button>
+            <Button variant="outline" aria-label={playing ? "Pause orbit rotation" : "Play orbit rotation"} onClick={() => setPlaying((current) => !current)}>
+              {playing ? <Pause className="size-4" /> : <Play className="size-4" />}<span className="font-mono text-xs">{playing ? "PAUSE" : "PLAY"}</span>
+            </Button>
+            <Button variant="outline" size="icon" aria-label="Next project" onClick={() => select(active + 1)}><DirectionalArrow /></Button>
+          </div>
         </div>
       </div>
-      <div ref={track} className="project-track mt-6 flex gap-8 overflow-x-hidden px-6 pb-12 pt-4 md:mt-8 md:gap-12 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
-        {projects.map((p, i) => {
-          const cover = projectCovers[p.slug];
-          return (
-            <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} aria-label={`Explore ${p.title}`} className="project-card group flex w-[82vw] shrink-0 snap-start flex-col rounded-none focus-visible:outline-2 focus-visible:outline-neon sm:w-[460px]">
-              <div className="project-card-cover aspect-video overflow-hidden bg-background">
-                {cover && <img src={cover.src} alt={cover.alt} loading={i < 3 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.035] group-focus-visible:scale-[1.035]" />}
-              </div>
-              <div className="flex flex-1 flex-col px-6 py-7 md:px-8 md:py-9">
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="min-w-0 text-xl font-semibold leading-tight transition-colors group-hover:text-neon md:text-2xl">{p.title}</h2>
-                <span className="shrink-0 font-mono text-xs text-muted-foreground">{pad(i + 1)}</span>
-              </div>
-              {p.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-lime">{p.sub}</p>}
-              <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">{p.tagline}</p>
-              {p.award && <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{p.award}</p>}
-              <span className="mt-auto flex items-center justify-between gap-2 pt-8 font-mono text-xs text-neon"><DirectionalArrow animate /></span>
-              </div>
-            </Link>
-          );
-        })}
+
+      <div ref={stage} className="project-orbit-stage" data-dragging={Boolean(drag.current)}
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") setHeld(true); }}
+        onPointerLeave={() => { if (!drag.current) setHeld(false); }}
+        onFocusCapture={() => setHeld(true)}
+        onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false); }}
+        onPointerDown={(event) => {
+          if (event.button !== 0) return;
+          dragged.current = false;
+          drag.current = { x: event.clientX, angle, moved: false };
+        }}
+        onPointerMove={(event) => {
+          const start = drag.current;
+          if (!start) return;
+          const delta = event.clientX - start.x;
+          if (!start.moved && Math.abs(delta) < 8) return;
+          start.moved = true;
+          dragged.current = true;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          setPlaying(false);
+          setAngle(start.angle + delta * 0.18);
+        }}
+        onPointerUp={(event) => {
+          const moved = drag.current?.moved;
+          drag.current = null;
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+          if (moved) setAngle((current) => Math.round(current / step) * step);
+          setHeld(event.pointerType === "mouse");
+        }}
+        onPointerCancel={() => { drag.current = null; setHeld(false); }}
+        onClickCapture={(event) => { if (dragged.current) { event.preventDefault(); event.stopPropagation(); dragged.current = false; } }}>
+        <div className="project-orbit-floor" aria-hidden="true"><span /><span /><span /></div>
+        <div className="project-orbit-ring">
+          {projects.map((project, index) => {
+            const rotation = angle + index * step;
+            const depth = Math.cos(rotation * Math.PI / 180);
+            const front = index === active;
+            const cover = projectCovers[project.slug];
+            return <div key={project.slug} className="project-orbit-slot" data-active={front}
+              style={{ "--orbit-angle": `${rotation}deg`, zIndex: Math.round((depth + 1) * 50), opacity: 0.35 + (depth + 1) * 0.325, pointerEvents: depth > 0.2 ? "auto" : "none" } as CSSProperties}>
+              <Link to="/projects/$slug" params={{ slug: project.slug }} aria-label={`Explore ${project.title}`} tabIndex={front ? 0 : -1}
+                draggable={false} className="project-orbit-card group">
+                <div className="project-card-cover relative aspect-video overflow-hidden bg-background">
+                  {cover && <img src={cover.src} alt={cover.alt} loading="lazy" draggable={false} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+                  <span className="project-orbit-number font-mono text-xs">PROJECT {pad(index + 1)}</span>
+                </div>
+                <div className="flex min-h-0 flex-1 flex-col p-5">
+                  <h3 className="text-xl font-semibold leading-tight group-hover:text-neon">{project.title}</h3>
+                  {project.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-lime">{project.sub}</p>}
+                  <p className="mt-4 text-sm leading-6 text-muted-foreground">{project.tagline}</p>
+                  {project.award && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{project.award}</p>}
+                  <span className="mt-auto flex items-center justify-between border-t border-border pt-3 font-mono text-xs text-neon">VIEW CASE STUDY<DirectionalArrow animate /></span>
+                </div>
+              </Link>
+            </div>;
+          })}
+        </div>
+      </div>
+      <div className="relative mx-auto max-w-6xl px-6">
+        <div className="mb-5 text-center font-mono text-xs text-muted-foreground" aria-live={playing ? "off" : "polite"}>{pad(active + 1)} / {pad(projects.length)}</div>
+        <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Choose a project">
+          {projects.map((project, index) => <Button key={project.slug} variant="outline" size="sm" className="project-orbit-choice" aria-label={`Show ${project.title}`} aria-pressed={active === index} onClick={() => select(index)}>
+            <span className="font-mono text-xs opacity-60">{pad(index + 1)}</span><span>{project.title}</span>
+          </Button>)}
+        </div>
       </div>
     </section>
-    </div>
   );
 }
