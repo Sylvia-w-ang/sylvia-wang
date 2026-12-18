@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Plane } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const cities = [
@@ -154,6 +155,36 @@ function Skyline({ city }: { city: CityName }) {
 
 export function CityScenes() {
   const [selected, setSelected] = useState<CityName>("Toronto");
+  const airplane = useRef<HTMLSpanElement>(null);
+  const flightPosition = useRef((0.82 - 0.06) / 0.88);
+  useEffect(() => {
+    const element = airplane.current;
+    if (!element) return;
+    const destination = ((selected === "Taipei" ? 0.18 : selected === "Vancouver" ? 0.5 : 0.82) - 0.06) / 0.88;
+    const origin = flightPosition.current;
+    const direction = destination < origin ? -1 : 1;
+    const duration = Math.abs(destination - origin) * 1500;
+    let started: number | undefined;
+    let frame = 0;
+    const fly = (now: number) => {
+      started ??= now;
+      const progress = duration === 0 ? 1 : Math.min(1, (now - started) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      const t = origin + (destination - origin) * eased;
+      flightPosition.current = t;
+      element.style.left = `${6 + 88 * t}%`;
+      element.style.top = `${(130 - 400 * t + 400 * t * t) / 180 * 100}%`;
+      const width = element.parentElement?.clientWidth ?? 1000;
+      const height = element.parentElement?.clientHeight ?? 180;
+      const tangent = Math.atan2((800 * t - 400) * height / 180, 880 * width / 1000) * 180 / Math.PI;
+      // Lucide's airplane points diagonally up-right before rotation.
+      element.style.transform = `translate(-50%, -50%) rotate(${tangent + 45 + (direction < 0 ? 180 : 0)}deg)`;
+      element.dataset["flying"] = String(progress < 1);
+      if (progress < 1) frame = requestAnimationFrame(fly);
+    };
+    frame = requestAnimationFrame(fly);
+    return () => cancelAnimationFrame(frame);
+  }, [selected]);
   const active = cities.find((city) => city.name === selected) ?? cities[2];
   return (
     <section aria-label="City views" className="city-background">
@@ -182,6 +213,9 @@ export function CityScenes() {
           <svg className="city-switch-arc" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
             <path d="M60 130Q500 -70 940 130" />
           </svg>
+          <span ref={airplane} className="city-airplane" data-testid="city-airplane" aria-hidden="true">
+            <Plane size={18} strokeWidth={1.4} />
+          </span>
           {cities.map((city) => (
             <Button key={city.name} type="button" size="sm" variant={selected === city.name ? "default" : "outline"} aria-pressed={selected === city.name} onClick={() => setSelected(city.name)} className="font-mono text-xs">
               {city.name}

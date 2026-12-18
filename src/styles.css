@@ -491,6 +491,7 @@
 .city-switch { position: absolute; inset: -130px clamp(16px, 4vw, 64px) auto; z-index: 2; height: 140px; pointer-events: none; }
 .city-switch-arc { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--constellation-highlight); stroke-width: 0.8; opacity: 0.6; filter: drop-shadow(var(--shadow-constellation)); }
 .city-switch-arc path { vector-effect: non-scaling-stroke; }
+.city-airplane { position: absolute; left: 82%; top: 46%; width: 18px; height: 18px; color: var(--lime); filter: drop-shadow(var(--shadow-constellation)); transform: translate(-50%, -50%); pointer-events: none; z-index: 3; }
 .city-switch > button { position: absolute; left: 18%; top: 30%; transform: translate(-50%, -50%); min-height: 40px; padding-inline: 12px; border-radius: 0; border-color: transparent; background: transparent; color: var(--muted-foreground); box-shadow: none; pointer-events: auto; transition: color 250ms ease, text-shadow 250ms ease; }
 .city-switch > button::after { content: ""; position: absolute; left: calc(50% - 2px); bottom: -4px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; box-shadow: var(--shadow-constellation); }
 .city-switch > button:nth-of-type(2) { left: 50%; top: 0; }
