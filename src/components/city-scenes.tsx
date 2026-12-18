@@ -179,6 +179,9 @@ export function CityScenes() {
           </div>
         ))}
         <div role="group" aria-label="Choose a city view" className="city-switch">
+          <svg className="city-switch-arc" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M60 130Q500 -70 940 130" />
+          </svg>
           {cities.map((city) => (
             <Button key={city.name} type="button" size="sm" variant={selected === city.name ? "default" : "outline"} aria-pressed={selected === city.name} onClick={() => setSelected(city.name)} className="font-mono text-xs">
               {city.name}
