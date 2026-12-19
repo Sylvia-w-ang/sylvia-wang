@@ -7,12 +7,14 @@ import {
   HeadContent,
   Scripts,
   type ErrorComponentProps,
+  useHydrated,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Particles, CursorGlow, SiteNav, SiteFooter } from "@/components/site";
+import { StarIntro } from "@/components/star-intro";
 
 function NotFoundComponent() {
   return (
@@ -114,15 +116,22 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const hydrated = useHydrated();
+  const [introDone, setIntroDone] = useState(false);
+  const finishIntro = useCallback(() => setIntroDone(true), []);
+  const introActive = hydrated && !introDone;
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Particles />
       <CursorGlow />
-      <SiteNav />
-      <Outlet />
-      <SiteFooter />
+      {introActive && <StarIntro onComplete={finishIntro} />}
+      <div inert={introActive}>
+        <SiteNav />
+        <Outlet />
+        <SiteFooter />
+      </div>
     </QueryClientProvider>
   );
 }

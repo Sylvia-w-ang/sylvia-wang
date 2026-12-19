@@ -4,6 +4,25 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.star-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  isolation: isolate;
+  background: var(--background);
+}
+.star-intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.star-intro-halo {
+  position: absolute;
+  left: 50%; top: 48%;
+  width: min(65vw, 760px); height: min(45vw, 440px);
+  transform: translate(-50%, -50%) rotate(-16deg);
+  background: radial-gradient(ellipse, color-mix(in oklab, var(--neon) 13%, transparent), color-mix(in oklab, var(--primary) 6%, transparent) 40%, transparent 70%);
+  filter: blur(30px);
+}
+.star-intro-caption { position: absolute; inset: auto 20px 16%; text-align: center; z-index: 2; }
+.star-intro-skip { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 3; }
+
 /*
  * Design system definition.
  *
