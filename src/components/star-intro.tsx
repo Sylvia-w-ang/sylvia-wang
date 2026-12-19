@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { sagittariusStars, sagittariusConnections, sagittariusPosition } from "@/data/sagittarius";
 
-const FLIGHT_MS = 3200;
+const FLIGHT_MS = 5600;
 const FADE_MS = 650;
 
 /** A tilted spiral in world space, projected through a moving perspective camera. */
@@ -47,13 +48,24 @@ export function StarIntro({ onComplete }: { onComplete: () => void }) {
     const draw = (now: number) => {
       const elapsed = now - start;
       const time = elapsed / 1000;
-      const burst = Math.pow(Math.max(0, (elapsed - 2100) / 1100), 2);
+      const gatherProgress = Math.min(1, Math.max(0, (elapsed - 1800) / 1400));
+      const gather = gatherProgress * gatherProgress * (3 - 2 * gatherProgress);
+      const trace = Math.min(1, Math.max(0, (elapsed - 3200) / 1500));
+      const chartSize = Math.min(width * 0.88, height * 0.58, 680);
+      const chartScale = chartSize / 480;
+      const chartX = width / 2 - chartSize / 2;
+      const chartY = height * 0.45 - chartSize / 2;
+      const target = (index: number) => {
+        const star = sagittariusStars[index % sagittariusStars.length]!;
+        const point = sagittariusPosition(star);
+        return { x: chartX + point.x * chartScale, y: chartY + point.y * chartScale };
+      };
       const entrance = Math.min(1, elapsed / 450);
       const focal = Math.min(width, height) * 0.7;
       ctx.clearRect(0, 0, width, height);
-      const projected = stars.map(star => {
+      const projected = stars.map((star, index) => {
         const angle = star.angle + time * (0.55 + 0.22 / (star.radius + 0.4));
-        const radius = star.radius * (1 + burst * 2.5);
+        const radius = star.radius;
         const x = Math.cos(angle) * radius;
         const flatY = Math.sin(angle) * radius;
         const tilt = 0.85 + Math.sin(time * 0.5) * 0.17;
@@ -61,30 +73,40 @@ export function StarIntro({ onComplete }: { onComplete: () => void }) {
         const z = flatY * Math.sin(tilt) + star.height * Math.cos(tilt);
         const depth = Math.max(0.35, 5.8 - time * 0.22 + z);
         const scale = focal / depth;
-        return { star, x: width / 2 + x * scale, y: height * 0.48 + y * scale, depth, scale };
+        const destination = target(index);
+        const orbitX = width / 2 + x * scale;
+        const orbitY = height * 0.48 + y * scale;
+        return { star, index, x: orbitX + (destination.x - orbitX) * gather, y: orbitY + (destination.y - orbitY) * gather, depth, scale };
       }).sort((a, b) => b.depth - a.depth);
       for (const point of projected) {
         if (point.x < -30 || point.x > width + 30 || point.y < -30 || point.y > height + 30) continue;
         const { star, x, y, depth, scale } = point;
         const size = Math.min(4, star.size * scale / 100);
-        const alpha = entrance * (0.45 + 0.55 * Math.pow(Math.sin(time * 1.8 + star.phase), 2)) * Math.min(1, 5 / depth);
+        const alpha = entrance * (0.45 + 0.55 * Math.pow(Math.sin(time * 1.8 + star.phase), 2)) * Math.min(1, 5 / depth) * (point.index < sagittariusStars.length ? 1 : 1 - gather * 0.96);
         ctx.fillStyle = colors[star.color] ?? "transparent";
         ctx.strokeStyle = ctx.fillStyle;
         ctx.globalAlpha = alpha * 0.1;
         ctx.beginPath(); ctx.arc(x, y, size * 4, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = alpha;
         ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill();
-        if (burst > 0) {
-          ctx.globalAlpha = alpha * 0.5;
-          ctx.lineWidth = Math.max(0.5, size * 0.6);
-          ctx.beginPath(); ctx.moveTo(x, y);
-          ctx.lineTo(x + (x - width / 2) * burst * 0.1, y + (y - height * 0.48) * burst * 0.1);
-          ctx.stroke();
-        }
       }
+      if (trace > 0) {
+        ctx.strokeStyle = colors[1] ?? "transparent";
+        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = 0.8;
+        sagittariusConnections.forEach(([from, to], index) => {
+          const progress = Math.min(1, Math.max(0, trace * sagittariusConnections.length - index));
+          if (!progress) return;
+          const a = target(sagittariusStars.findIndex(star => star.id === from));
+          const b = target(sagittariusStars.findIndex(star => star.id === to));
+          ctx.beginPath(); ctx.moveTo(a.x, a.y);
+          ctx.lineTo(a.x + (b.x - a.x) * progress, a.y + (b.y - a.y) * progress); ctx.stroke();
+        });
+      }
+      layer.style.setProperty("--intro-sign-trace", String(1 - Math.min(1, Math.max(0, (elapsed - 4700) / 650))));
       ctx.globalAlpha = 1;
       layer.style.opacity = String(1 - Math.min(1, Math.max(0, (elapsed - FLIGHT_MS) / FADE_MS)));
-      layer.dataset["phase"] = elapsed < 2100 ? "swirl" : elapsed < FLIGHT_MS ? "flight" : "reveal";
+      layer.dataset["phase"] = elapsed < 1800 ? "swirl" : elapsed < 3200 ? "align" : elapsed < 4700 ? "trace" : elapsed < FLIGHT_MS ? "sign" : "reveal";
       frame = requestAnimationFrame(draw);
     };
     palette(); resize(); frame = requestAnimationFrame(draw);
@@ -104,6 +126,9 @@ export function StarIntro({ onComplete }: { onComplete: () => void }) {
     <div ref={layerRef} className="star-intro" data-testid="star-intro" data-phase="swirl">
       <canvas ref={canvasRef} className="star-intro-canvas" aria-hidden="true" />
       <div className="star-intro-halo" aria-hidden="true" />
+      <svg className="star-intro-sign" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M22 78 78 22 M43 22H78V57 M28 42 58 72" pathLength="1" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
       <div className="star-intro-caption" role="status">
         <span className="font-mono text-xs uppercase tracking-[0.35em] text-lime">Sylvia Wang</span>
         <span className="mt-3 block font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Entering my universe</span>

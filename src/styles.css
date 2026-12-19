@@ -22,6 +22,8 @@
 }
 .star-intro-caption { position: absolute; inset: auto 20px 16%; text-align: center; z-index: 2; }
 .star-intro-skip { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 3; }
+.star-intro-sign { position: absolute; left: calc(50% - 36px); top: 66%; width: 72px; height: 72px; z-index: 2; color: var(--lime); filter: drop-shadow(var(--shadow-constellation)); }
+.star-intro-sign path { stroke-dasharray: 1; stroke-dashoffset: var(--intro-sign-trace, 1); }
 
 /*
  * Design system definition.
