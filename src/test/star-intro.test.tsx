@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { StarIntro } from "@/components/star-intro";
+import { sagittariusStars, sagittariusPosition } from "@/data/sagittarius";
 
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
@@ -60,5 +61,24 @@ describe("Star entrance", () => {
     expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "sign");
     expect(Number(screen.getByTestId("star-intro").style.getPropertyValue("--intro-sign-trace"))).toBeLessThan(1);
     view.unmount();
+  });
+
+  it("lands at the rendered Sagittarius transform rather than the screen center", () => {
+    const ctx = prepare();
+    let callback: FrameRequestCallback | undefined;
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation(next => { callback = next; return 1; });
+    const start = performance.now();
+    const chart = document.createElement("div");
+    chart.className = "sagittarius-art";
+    chart.innerHTML = '<svg><g class="sagittarius-lines"></g></svg>';
+    const lines = chart.querySelector("g")!;
+    Object.defineProperty(lines, "getScreenCTM", { value: () => ({ a: 0.6, b: 0, c: 0, d: 0.6, e: 700, f: 200 }) });
+    document.body.append(chart);
+    const view = render(<StarIntro onComplete={vi.fn()} />);
+    try {
+      act(() => callback?.(start + 4600));
+      const point = sagittariusPosition(sagittariusStars[0]!);
+      expect(ctx.moveTo).toHaveBeenCalledWith(point.x * 0.6 + 700, point.y * 0.6 + 200);
+    } finally { view.unmount(); chart.remove(); }
   });
 });

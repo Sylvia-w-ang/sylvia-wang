@@ -9,6 +9,7 @@ const FADE_MS = 650;
 export function StarIntro({ onComplete }: { onComplete: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
+  const signRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -55,10 +56,22 @@ export function StarIntro({ onComplete }: { onComplete: () => void }) {
       const chartScale = chartSize / 480;
       const chartX = width / 2 - chartSize / 2;
       const chartY = height * 0.45 - chartSize / 2;
+      // Read the rendered SVG transform, including its responsive size and Reveal offset.
+      const chart = document.querySelector<SVGSVGElement>(".sagittarius-art > svg");
+      const matrix = chart?.querySelector<SVGGElement>(".sagittarius-lines")?.getScreenCTM?.();
+      if (chart && signRef.current) {
+        const bounds = chart.getBoundingClientRect();
+        Object.assign(signRef.current.style, {
+          left: `${bounds.left}px`, top: `${bounds.top}px`,
+          width: `${bounds.width}px`, height: `${bounds.height}px`,
+        });
+      }
       const target = (index: number) => {
         const star = sagittariusStars[index % sagittariusStars.length]!;
         const point = sagittariusPosition(star);
-        return { x: chartX + point.x * chartScale, y: chartY + point.y * chartScale };
+        return matrix
+          ? { x: matrix.a * point.x + matrix.c * point.y + matrix.e, y: matrix.b * point.x + matrix.d * point.y + matrix.f }
+          : { x: chartX + point.x * chartScale, y: chartY + point.y * chartScale };
       };
       const entrance = Math.min(1, elapsed / 450);
       const focal = Math.min(width, height) * 0.7;
@@ -126,8 +139,8 @@ export function StarIntro({ onComplete }: { onComplete: () => void }) {
     <div ref={layerRef} className="star-intro" data-testid="star-intro" data-phase="swirl">
       <canvas ref={canvasRef} className="star-intro-canvas" aria-hidden="true" />
       <div className="star-intro-halo" aria-hidden="true" />
-      <svg className="star-intro-sign" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M22 78 78 22 M43 22H78V57 M28 42 58 72" pathLength="1" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <svg ref={signRef} className="star-intro-sign" viewBox="0 0 480 480" aria-hidden="true">
+        <path d="M311 420 327 404 M315 404h12v12 M311 408l12 12" pathLength="1" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <div className="star-intro-caption" role="status">
         <span className="font-mono text-xs uppercase tracking-[0.35em] text-lime">Sylvia Wang</span>
