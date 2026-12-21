@@ -1,84 +1,72 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AwardCategories } from "@/components/award-categories";
 import { awardCategories } from "@/data/awards";
 
-describe("Award category navigation", () => {
-  it.each(awardCategories)("opens $id on hover without a click and stays open over its awards", category => {
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+function prepareScroll() {
+  let current = 0;
+  vi.stubGlobal("innerHeight", 1000);
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { callback(0); return 0; });
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+    const index = awardCategories.findIndex(category => this.id === `awards-${category.id}`);
+    return { top: index < 0 ? 0 : (index - current) * 1200 + 100, left: 0, right: 500, bottom: 600, width: 500, height: 500 } as DOMRect;
+  });
+  return (index: number) => { current = index; act(() => window.dispatchEvent(new Event("scroll"))); };
+}
+
+describe("Planetary achievement navigation", () => {
+  it.each(awardCategories)("keeps every $id award readable without opening a disclosure", category => {
     render(<AwardCategories />);
-    const trigger = screen.getByRole("button", { name: category.title });
-    const row = trigger.closest("h3")?.parentElement;
-    if (!row) throw new Error("Award row is missing");
-    fireEvent.pointerEnter(row, { pointerType: "mouse" });
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
     const region = screen.getByRole("region", { name: `${category.title} awards` });
-    fireEvent.pointerEnter(region, { pointerType: "mouse" });
-    expect(region).toBeVisible();
-    fireEvent.pointerLeave(row, { pointerType: "mouse" });
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    for (const group of category.groups) for (const award of group.awards) {
+      expect(within(region).getByText(award.title)).toBeVisible();
+    }
   });
 
-  it("opens awards for keyboard focus without a click", () => {
+  it("tracks exactly one category as the reader scrolls forward and backward", () => {
+    const scroll = prepareScroll();
     render(<AwardCategories />);
-    const trigger = screen.getByRole("button", { name: "Academic" });
-    fireEvent.focus(trigger);
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
-    fireEvent.blur(trigger, { relatedTarget: document.body });
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-  });
-  it.each(awardCategories)("opens and closes the $id award list", category => {
-    render(<AwardCategories />);
-    const trigger = screen.getByRole("button", { name: category.title });
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(trigger);
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("region", { name: `${category.title} awards` })).toBeVisible();
-    fireEvent.click(trigger);
-    expect(screen.queryByRole("region", { name: `${category.title} awards` })).not.toBeInTheDocument();
+    for (const index of [0, 1, 2, 3, 4, 5, 2, 0]) {
+      scroll(index);
+      const category = awardCategories[index]!;
+      expect(screen.getByTestId("achievement-universe")).toHaveAttribute("data-active-category", category.id);
+      expect(screen.getByTestId("achievement-current")).toHaveTextContent(category.title);
+      expect(screen.getByRole("button", { name: `Go to ${category.title} awards` })).toHaveAttribute("aria-current", "step");
+      expect(document.querySelectorAll('[aria-current="step"]')).toHaveLength(1);
+    }
   });
 
-  it("keeps an open category expanded when another category opens", () => {
+  it("offers direct category navigation without hiding other awards", () => {
+    const scrollIntoView = vi.fn();
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
     render(<AwardCategories />);
-    const first = screen.getByRole("button", { name: "Academic" });
-    const second = screen.getByRole("button", { name: "Arts" });
-    fireEvent.click(first);
-    fireEvent.click(second);
-    expect(first).toHaveAttribute("aria-expanded", "true");
-    expect(second).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Go to STEM awards" }));
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+    expect(screen.getByText("AP Scholar with Distinction")).toBeVisible();
   });
 
-  it("autoplays the performance clip on repeat", () => {
+  it("preserves the athletics media and looping performance when its category is current", () => {
+    const scroll = prepareScroll();
     render(<AwardCategories />);
-    fireEvent.click(screen.getByRole("button", { name: "Athletics" }));
-    const video = screen.getByLabelText("Taekwondo Poomsae performance");
-    expect(video).toHaveAttribute("autoplay");
-    expect(video).toHaveAttribute("loop");
-    expect((video as HTMLVideoElement).muted).toBe(true);
-  });
-
-  it("places the performance clip beside the Taekwondo awards text", () => {
-    render(<AwardCategories />);
-    fireEvent.click(screen.getByRole("button", { name: "Athletics" }));
-    const clip = screen.getByLabelText("Taekwondo Poomsae performance").closest("aside");
-    const awardsText = clip?.previousElementSibling;
-    expect(awardsText).toHaveTextContent("3rd Place │ U30 Team @ 2026 Canadian National Championships");
-    expect(awardsText?.querySelector("ul")).toBeTruthy();
-    expect(awardsText?.parentElement).toBe(clip?.parentElement);
-  });
-
-  it("shows the basketball photo in the athletics collage with the other sport photos", () => {
-    render(<AwardCategories />);
-    fireEvent.click(screen.getByRole("button", { name: "Athletics" }));
+    scroll(2);
     const collage = screen.getByRole("complementary", { name: "Athletics photo and performance collage" });
     expect(within(collage).getByAltText(/Basketball game/)).toBeInTheDocument();
     expect(within(collage).getByAltText(/Taekwondo competition/)).toBeInTheDocument();
     expect(within(collage).getByAltText(/Tchoukball match/)).toBeInTheDocument();
+    const video = within(collage).getByLabelText("Taekwondo Poomsae performance");
+    expect(video).toHaveAttribute("autoplay");
+    expect(video).toHaveAttribute("loop");
+    expect((video as HTMLVideoElement).muted).toBe(true);
+    scroll(3);
+    expect(screen.queryByLabelText("Taekwondo Poomsae performance")).not.toBeInTheDocument();
   });
 
-  it("presents the four visual artworks as a collage", () => {
+  it("preserves all four artwork photos in the Arts collage", () => {
+    const scroll = prepareScroll();
     render(<AwardCategories />);
-    fireEvent.click(screen.getByRole("button", { name: "Arts" }));
-    const collage = screen.getByRole("complementary", { name: "Arts photo collage" });
-    expect(within(collage).getAllByRole("img")).toHaveLength(4);
+    scroll(1);
+    expect(within(screen.getByRole("complementary", { name: "Arts photo collage" })).getAllByRole("img")).toHaveLength(4);
   });
 });

@@ -523,3 +523,44 @@
   .city-skyline { width: 180%; max-width: none; margin-left: -40%; }
   .city-switch > button { padding-inline: 8px; font-size: 11px; }
 }
+
+/* Achievements: a scroll-led planetary catalogue, never a nested scroll area. */
+.achievement-universe { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; isolation: isolate; }
+.achievement-spokes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1; }
+.achievement-spokes path { fill: none; stroke: var(--lime); stroke-width: 0.7; opacity: 0.3; }
+.achievement-chapters { min-width: 0; }
+.achievement-category { min-height: 85svh; padding: 64px 0 100px; scroll-margin-top: 96px; }
+.achievement-awards { display: flex; flex-direction: column; gap: 28px; }
+.achievement-award { position: relative; padding: 0 18px 0 0; margin-right: 20px; }
+.achievement-award:nth-child(3n + 2) { margin-right: 0; margin-left: 18px; }
+.achievement-award:nth-child(3n) { margin-right: 38px; }
+.achievement-award::after { content: ""; position: absolute; right: -14px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px color-mix(in oklab, var(--lime) 50%, transparent); }
+.achievement-orbit { min-width: 0; }
+.achievement-observatory { position: sticky; top: max(100px, 20svh); padding: 50px 0 24px; text-align: center; }
+.achievement-planet { position: relative; width: 100%; aspect-ratio: 1; }
+.achievement-globe { position: absolute; inset: 16%; border-radius: 50%; overflow: hidden; border: 1px solid color-mix(in oklab, var(--amber) 65%, transparent); background: radial-gradient(circle at 30% 25%, color-mix(in oklab, var(--amber) 45%, var(--background)), color-mix(in oklab, var(--neon) 38%, var(--background)) 40%, var(--background) 78%); box-shadow: inset -22px -15px 35px color-mix(in oklab, var(--background) 90%, transparent), inset 4px 3px 14px color-mix(in oklab, var(--amber) 45%, transparent), 0 0 70px color-mix(in oklab, var(--neon) 14%, transparent); }
+.achievement-latitudes { position: absolute; inset: -35%; border-radius: 50%; background: repeating-linear-gradient(12deg, transparent 0 15px, color-mix(in oklab, var(--amber) 20%, transparent) 16px 17px, transparent 18px 31px); transform: rotate(var(--achievement-turn, 0deg)); }
+.achievement-orbit-ring { position: absolute; inset: 27% -5%; border: 1px solid color-mix(in oklab, var(--lime) 65%, transparent); border-radius: 50%; transform: rotate(-28deg); box-shadow: 0 0 18px color-mix(in oklab, var(--lime) 10%, transparent); }
+.achievement-orbit-ring-secondary { inset: 23% -9%; opacity: 0.28; transform: rotate(-28deg); }
+.achievement-moon { position: absolute; top: 12%; right: 12%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--lime), var(--background) 85%); box-shadow: 0 0 20px color-mix(in oklab, var(--lime) 15%, transparent); }
+.achievement-navigation { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.achievement-nav-dot { width: 6px; height: 6px; border: 1px solid var(--muted-foreground); border-radius: 50%; transition: background 200ms, box-shadow 200ms; }
+.achievement-navigation [aria-current="step"] .achievement-nav-dot { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 14px var(--lime); }
+@media (max-width: 767px) {
+  .achievement-universe { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .achievement-orbit { grid-row: 1; position: sticky; top: 64px; z-index: 4; pointer-events: none; }
+  .achievement-observatory { position: relative; top: 0; display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: center; padding: 8px 0; text-align: left; background: color-mix(in oklab, var(--background) 95%, transparent); backdrop-filter: blur(12px); }
+  .achievement-planet { grid-column: 1; grid-row: 1 / 4; width: 76px; }
+  .achievement-observatory > p { margin: 0; font-size: 11px; }
+  .achievement-observatory > p + p { margin-top: 4px; font-size: 14px; }
+  .achievement-navigation { grid-column: 2; justify-content: flex-start; margin-top: 2px; pointer-events: auto; }
+  .achievement-navigation button { width: 32px; height: 28px; }
+  .achievement-category { min-height: 80svh; padding: 48px 0 80px; scroll-margin-top: 185px; }
+  .achievement-spokes { display: none; }
+  .achievement-award { padding-left: 16px; padding-right: 0; margin-right: 0; border-left: 1px solid color-mix(in oklab, var(--lime) 25%, transparent); }
+  .achievement-award:nth-child(n) { margin-left: 0; margin-right: 0; }
+  .achievement-award::after { left: -3px; right: auto; }
+}
+.achievement-media-placeholder { width: 100%; max-width: 420px; margin-inline: auto; border-top: 48px solid transparent; box-sizing: content-box; }
+.achievement-media-placeholder--tall { aspect-ratio: 1 / 2; }
+.achievement-media-placeholder--gallery { aspect-ratio: 10 / 17; }

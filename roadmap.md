@@ -71,3 +71,6 @@
 - [x] Replace the below-Connect clock with a Taipei / Vancouver / Toronto switch that changes famous scenic background views; verify both themes and mobile.
 
 - [x] Replace only the Projects presentation with the reference’s 3D orbit and verify controls, links, and both themes on desktop and phone.
+
+- [x] Replace achievement disclosures with a scroll-through planetary presentation, preserving all awards and collages.
+- [x] Verify category tracking, media, desktop/phone layouts, and both themes.

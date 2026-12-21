@@ -320,7 +320,7 @@ export function ExperienceTimeline() {
 
 export function ResumeSection() {
   return (
-    <div id="resume" className="relative scroll-mt-16 overflow-x-hidden text-foreground">
+    <div id="resume" className="relative scroll-mt-16 overflow-x-clip text-foreground">
       <header className="relative">
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-6xl px-6 pb-8 pt-20 md:pt-24">
