@@ -1,40 +1,34 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { awardCategories } from "@/data/awards";
 import { MediaCollage } from "@/components/media-collage";
 
+// Long categories get several readable passes, without leaving the pinned scene.
+export const achievementPasses = awardCategories.flatMap((category, categoryIndex) => {
+  const awards = category.groups.flatMap(group => group.awards.map(award => ({ ...award, heading: group.heading, summary: group.summary })));
+  return Array.from({ length: Math.ceil(awards.length / 3) }, (_, page) => ({ categoryIndex, page, pages: Math.ceil(awards.length / 3), awards: awards.slice(page * 3, page * 3 + 3) }));
+});
+
 export function AwardCategories() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const planetRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const [spokes, setSpokes] = useState<string[]>([]);
-  const category = awardCategories[active] ?? awardCategories[0]!;
+  const [activePass, setActivePass] = useState(0);
+  const [showMedia, setShowMedia] = useState(false);
+  const pass = achievementPasses[activePass] ?? achievementPasses[0]!;
+  const category = awardCategories[pass.categoryIndex]!;
+  const video = category.groups.find(group => group.video)?.video;
+  const photos = category.groups.flatMap(group => group.photos ?? []);
 
   useEffect(() => {
     const root = rootRef.current;
-    const planet = planetRef.current;
-    if (!root || !planet) return;
+    if (!root) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const panels = [...root.querySelectorAll<HTMLElement>(".achievement-category")];
-      const readingLine = innerHeight * 0.42;
-      let index = 0;
-      panels.forEach((panel, i) => { if (panel.getBoundingClientRect().top <= readingLine) index = i; });
-      setActive(index);
-      const bounds = root.getBoundingClientRect();
-      const globe = planet.getBoundingClientRect();
-      const x = globe.left + globe.width * 0.22 - bounds.left;
-      const y = globe.top + globe.height * 0.5 - bounds.top;
-      const awards = panels[index]?.querySelectorAll<HTMLElement>(".achievement-award") ?? [];
-      setSpokes([...awards].flatMap(award => {
-        const rect = award.getBoundingClientRect();
-        if (rect.bottom < 80 || rect.top > innerHeight) return [];
-        const endX = rect.right - bounds.left + 12;
-        const endY = rect.top - bounds.top + 12;
-        return [`M ${x} ${y} Q ${x - 45} ${endY} ${endX} ${endY}`];
-      }));
-      root.style.setProperty("--achievement-turn", `${index * 38 + Math.max(0, readingLine - (panels[index]?.getBoundingClientRect().top ?? 0)) * 0.04}deg`);
+      const rect = root.getBoundingClientRect();
+      const distance = Math.max(1, rect.height - (innerHeight - 80));
+      const progress = Math.max(0, Math.min(0.99999, (80 - rect.top) / distance));
+      setActivePass(Math.floor(progress * achievementPasses.length));
+      root.style.setProperty("--achievement-turn", `${progress * 540}deg`);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const observer = new ResizeObserver(schedule);
@@ -49,62 +43,57 @@ export function AwardCategories() {
       window.removeEventListener("resize", schedule);
     };
   }, []);
+  useEffect(() => setShowMedia(false), [activePass]);
+
+  function goTo(index: number) {
+    const root = rootRef.current;
+    if (!root) return;
+    const rect = root.getBoundingClientRect();
+    const distance = rect.height - (innerHeight - 80);
+    window.scrollTo({ top: scrollY + rect.top - 80 + (index + 0.15) / achievementPasses.length * distance, behavior: "smooth" });
+  }
 
   return (
-    <div ref={rootRef} className="achievement-universe" data-testid="achievement-universe" data-active-category={category.id}>
-      <svg className="achievement-spokes" aria-hidden="true">{spokes.map((d, i) => <path key={i} d={d} />)}</svg>
-      <div className="achievement-chapters">
-        {awardCategories.map((item, index) => {
-          const video = item.groups.find(group => group.video)?.video;
-          const photos = item.groups.flatMap(group => group.photos ?? []);
-          return (
-            <section key={item.id} id={`awards-${item.id}`} className="achievement-category" aria-label={`${item.title} awards`} data-current={active === index}>
-              <p className="mb-4 font-mono text-xs tracking-[0.2em] text-lime">{String(index + 1).padStart(2, "0")} / {String(awardCategories.length).padStart(2, "0")}</p>
-              <h3 className="mb-10 text-3xl font-semibold tracking-tight text-gradient md:text-4xl">{item.title}</h3>
-              <div className="space-y-9">
-                {item.groups.map((group, i) => (
-                  <div key={group.heading ?? i}>
-                    {group.heading && <h4 className="mb-4 font-mono text-sm text-lime">{group.heading}</h4>}
-                    {group.summary && <p className="mb-6 text-sm leading-6 text-amber">{group.summary}</p>}
-                    <ul className="achievement-awards">
-                      {group.awards.map(award => (
-                        <li key={award.title} className="achievement-award">
-                          <p className="text-sm leading-6 text-foreground md:text-base">{award.title}</p>
-                          {award.description && <p className="mt-2 text-sm leading-6 text-muted-foreground">{award.description}</p>}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              {(video || photos.length > 0) && (
-                <aside aria-label={`${item.title} ${video ? "photo and performance" : "photo"} collage`} className="mt-12 min-w-0">
-                  {active === index ? <MediaCollage video={video} photos={photos} layout={item.collage ?? "gallery"} /> : <div aria-hidden="true" className={`achievement-media-placeholder achievement-media-placeholder--${item.collage ?? "gallery"}`} />}
-                </aside>
-              )}
-            </section>
-          );
-        })}
-      </div>
-      <div className="achievement-orbit">
-        <div className="achievement-observatory">
-          <div ref={planetRef} className="achievement-planet" aria-hidden="true">
-            <span className="achievement-orbit-ring" />
-            <span className="achievement-orbit-ring achievement-orbit-ring-secondary" />
-            <div className="achievement-globe"><span className="achievement-latitudes" /></div>
-            <span className="achievement-moon" />
-          </div>
-          <p className="mt-5 font-mono text-xs tracking-[0.2em] text-lime">ACHIEVEMENT ORBIT</p>
-          <p className="mt-3 text-lg font-medium text-foreground" data-testid="achievement-current">{category.title}</p>
+    <div ref={rootRef} className="achievement-universe" style={{ "--achievement-passes": achievementPasses.length } as CSSProperties} data-testid="achievement-universe" data-active-category={category.id}>
+      <div className="achievement-scene" data-testid="achievement-scene">
+        <div className="achievement-planet" aria-hidden="true">
+          <span className="achievement-orbit-ring" />
+          <span className="achievement-orbit-ring achievement-orbit-ring-secondary" />
+          <div className="achievement-globe"><span className="achievement-latitudes" /></div>
+          <span className="achievement-moon" />
+        </div>
+        <header className="achievement-scene-heading">
+          <p className="font-mono text-xs tracking-[0.2em] text-lime">{String(pass.categoryIndex + 1).padStart(2, "0")} / {String(awardCategories.length).padStart(2, "0")}</p>
+          <h3 className="mt-3 text-2xl font-semibold text-gradient md:text-3xl" data-testid="achievement-current">{category.title}</h3>
+          <p className="mt-3 font-mono text-xs text-muted-foreground">{pass.page + 1} / {pass.pages} · Scroll to explore</p>
+        </header>
+        <section key={activePass} className="achievement-category" aria-label={`${category.title} awards`}>
+          <ul className="achievement-awards">
+            {pass.awards.map((award, index) => {
+              const angle = pass.awards.length === 1 ? 0 : -28 + index * 56 / (pass.awards.length - 1);
+              const radians = angle * Math.PI / 180;
+              return (
+                <li key={award.title} className="achievement-award" style={{ "--award-angle": `${angle}deg`, "--award-x": Math.cos(radians), "--award-y": Math.sin(radians), "--award-index": index } as CSSProperties}>
+                  {award.heading && <p className="mb-2 font-mono text-xs text-lime">{award.heading}</p>}
+                  <p className="text-sm leading-6 text-foreground md:text-base">{award.title}</p>
+                  {award.description && <p className="mt-2 text-xs leading-5 text-muted-foreground md:text-sm">{award.description}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+        <footer className="achievement-scene-controls">
           <nav aria-label="Achievement categories" className="achievement-navigation">
             {awardCategories.map((item, index) => (
-              <Button key={item.id} variant="ghost" size="icon" aria-label={`Go to ${item.title} awards`} aria-current={index === active ? "step" : undefined}
-                onClick={() => document.getElementById(`awards-${item.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+              <Button key={item.id} variant="ghost" size="icon" aria-label={`Go to ${item.title} awards`} aria-current={index === pass.categoryIndex ? "step" : undefined}
+                onClick={() => goTo(achievementPasses.findIndex(step => step.categoryIndex === index))}>
                 <span aria-hidden="true" className="achievement-nav-dot" />
               </Button>
             ))}
           </nav>
-        </div>
+          {(video || photos.length > 0) && <Button variant="outline" size="sm" aria-expanded={showMedia} onClick={() => setShowMedia(current => !current)}>{showMedia ? "Close media" : `View ${category.title} media`}</Button>}
+        </footer>
+        {showMedia && <aside aria-label={`${category.title} ${video ? "photo and performance" : "photo"} collage`} className="achievement-scene-media">{category.groups.map(group => group.summary && <p key={group.summary} className="mb-5 text-sm leading-6 text-amber">{group.summary}</p>)}<MediaCollage video={video} photos={photos} layout={category.collage ?? "gallery"} /></aside>}
       </div>
     </div>
   );

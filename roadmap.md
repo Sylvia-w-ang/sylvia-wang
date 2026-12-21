@@ -74,3 +74,6 @@
 
 - [x] Replace achievement disclosures with a scroll-through planetary presentation, preserving all awards and collages.
 - [x] Verify category tracking, media, desktop/phone layouts, and both themes.
+
+- [x] Move the planet left, remove connectors, and angle awards radially in a pinned replacement scene.
+- [x] Verify pinned scrolling, complete award passes, category selection, media, and both themes on desktop and phone.
