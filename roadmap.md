@@ -77,3 +77,6 @@
 
 - [x] Move the planet left, remove connectors, and angle awards radially in a pinned replacement scene.
 - [x] Verify pinned scrolling, complete award passes, category selection, media, and both themes on desktop and phone.
+
+- [x] Add reference-inspired running Athletics and Arts photo galleries directly beneath Achievements.
+- [x] Verify gallery motion, pause, original-photo viewing, and desktop/phone layouts in both themes.

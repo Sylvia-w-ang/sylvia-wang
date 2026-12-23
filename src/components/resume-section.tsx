@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal, SCROLL_STAR_PATH, Section } from "@/components/site";
 import { SkillCategories } from "@/components/skill-categories";
 import { AwardCategories } from "@/components/award-categories";
+import { AchievementGallery } from "@/components/achievement-gallery";
 import { Button } from "@/components/ui/button";
 import cdlPhoto from "@/assets/cdl-apprentice.jpg.asset.json";
 
@@ -351,6 +352,7 @@ export function ResumeSection() {
 
       <Section id="awards" label="achievements.log" title="Achievements">
         <AwardCategories />
+        <AchievementGallery />
       </Section>
     </div>
   );

@@ -559,6 +559,31 @@
 .achievement-nav-dot { width: 6px; height: 6px; border: 1px solid var(--muted-foreground); border-radius: 50%; transition: background 200ms, box-shadow 200ms; }
 .achievement-navigation [aria-current="step"] .achievement-nav-dot { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 14px var(--lime); }
 .achievement-scene-media { position: absolute; inset: 12% 0 60px 34%; z-index: 5; overflow-y: auto; padding: 12px; background: color-mix(in oklab, var(--background) 96%, transparent); backdrop-filter: blur(16px); }
+.achievement-gallery { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border); }
+.achievement-gallery-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 32px; }
+.achievement-gallery-row + .achievement-gallery-row { margin-top: 28px; }
+.achievement-gallery-label { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.achievement-gallery-window { overflow: hidden; padding: 8px 0; }
+.achievement-gallery-track { display: flex; width: max-content; animation: achievement-gallery-drift 64s linear infinite; }
+.achievement-gallery-row[data-collection="arts"] .achievement-gallery-track { animation-duration: 82s; }
+.achievement-gallery-group { display: flex; flex: none; gap: 20px; padding-right: 20px; }
+.achievement-gallery-photo { position: relative; flex: none; width: 280px; height: 340px; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 8px 24px color-mix(in oklab, var(--background) 45%, transparent); }
+button.achievement-gallery-photo { cursor: pointer; transition: border-color 220ms, box-shadow 220ms; }
+button.achievement-gallery-photo:hover, button.achievement-gallery-photo:focus-visible { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: 3px; box-shadow: 0 0 24px color-mix(in oklab, var(--primary) 18%, transparent); }
+.achievement-gallery-photo img { display: block; width: 100%; height: calc(100% - 44px); object-fit: contain; }
+.achievement-gallery-caption { position: absolute; inset: auto 0 0; height: 44px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--foreground); background: color-mix(in oklab, var(--surface) 92%, transparent); border-top: 1px solid var(--border); }
+.achievement-gallery[data-paused="true"] .achievement-gallery-track,
+.achievement-gallery-row:hover .achievement-gallery-track { animation-play-state: paused; }
+.achievement-gallery-row:focus-within .achievement-gallery-track { animation: none; transform: none; }
+@keyframes achievement-gallery-drift { to { transform: translateX(-50%); } }
+.achievement-gallery-dialog { width: calc(100vw - 32px); max-width: 900px; max-height: 92dvh; padding: 24px; overflow: auto; border-color: var(--border); }
+.achievement-gallery-original { display: block; width: 100%; height: min(72dvh, 900px); object-fit: contain; }
+@media (max-width: 767px) {
+ .achievement-gallery-header { align-items: flex-start; }
+ .achievement-gallery-photo { width: 220px; height: 290px; }
+ .achievement-gallery-group { gap: 14px; padding-right: 14px; }
+ .achievement-gallery-dialog { padding: 20px; }
+}
 @media (max-width: 767px) {
  .achievement-scene { min-height: 620px; }
  .achievement-scene-heading { width: auto; right: 0; top: 4px; }
