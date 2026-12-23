@@ -160,7 +160,7 @@ export function AwardCategories() {
         <header className="achievement-scene-heading">
           <p className="font-mono text-xs tracking-[0.2em] text-lime">{String(active + 1).padStart(2, "0")} / {String(awardCategories.length).padStart(2, "0")}</p>
           <h3 className="mt-2 text-xl font-semibold text-gradient md:text-2xl" data-testid="achievement-current">{category.title}</h3>
-          <p className="mt-2 font-mono text-xs text-muted-foreground">Scroll to explore</p>
+          <p className="mt-2 font-mono text-xs text-muted-foreground">{"\n"}</p>
         </header>
         <section key={active} className="achievement-category" aria-label={`${category.title} awards`}>
           <ul ref={listRef} className="achievement-awards" data-density={density}>
