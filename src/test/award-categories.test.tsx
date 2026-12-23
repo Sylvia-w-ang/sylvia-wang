@@ -49,6 +49,22 @@ describe("Pinned achievement scene", () => {
     fireEvent.click(screen.getByRole("button", { name: "Go to STEM awards" }));
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth", top: expect.any(Number) }));
   });
+  it("moves the moon with scroll position, holds when unchanged, and reverses on scrolling back", () => {
+    const scroll = prepareScroll();
+    render(<AwardCategories />);
+    const planet = screen.getByTestId("achievement-moon").parentElement!.parentElement!;
+    const angle = () => planet.style.getPropertyValue("--moon-angle");
+    const start = angle();
+    scroll(1);
+    const moved = angle();
+    expect(parseFloat(moved)).toBeGreaterThan(parseFloat(start));
+    act(() => { window.dispatchEvent(new Event("resize")); });
+    expect(angle()).toBe(moved);
+    scroll(1);
+    expect(angle()).toBe(moved);
+    scroll(0);
+    expect(angle()).toBe(start);
+  });
   it("retains category media and closes it when scrolling to another category", () => {
     const scroll = prepareScroll();
     render(<AwardCategories />);

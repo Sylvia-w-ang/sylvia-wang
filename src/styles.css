@@ -539,10 +539,8 @@
 .achievement-globe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 78% 82%, color-mix(in oklab, var(--lime) 22%, transparent), transparent 38%); mix-blend-mode: screen; }
 .achievement-orbit-ring { position: absolute; inset: 29% -5%; z-index: 1; border: 1px solid color-mix(in oklab, var(--lime) 70%, transparent); border-radius: 50%; transform: rotate(-28deg); box-shadow: 0 0 10px color-mix(in oklab, var(--lime) 28%, transparent); }
 .achievement-orbit-ring-front { z-index: 3; clip-path: inset(50% -12px -12px -12px); }
-.achievement-moon-orbit { position: absolute; inset: 29% -5%; z-index: 4; transform: rotate(-28deg); pointer-events: none; animation: achievement-moon-orbit 16s linear infinite, achievement-moon-depth 16s step-end infinite; }
+.achievement-moon-orbit { position: absolute; inset: 29% -5%; z-index: var(--moon-depth, 4); transform: rotate(-28deg); pointer-events: none; }
 .achievement-moon { position: absolute; left: calc(50% + cos(var(--moon-angle)) * 50%); top: calc(50% + sin(var(--moon-angle)) * 50%); width: 7%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(calc(0.95 + sin(var(--moon-angle)) * 0.3)); background: radial-gradient(circle at 32% 28%, var(--foreground), var(--lime) 38%, color-mix(in oklab, var(--lime) 25%, var(--background)) 100%); box-shadow: 0 0 14px color-mix(in oklab, var(--lime) 70%, transparent), 0 0 34px color-mix(in oklab, var(--lime) 28%, transparent); }
-@keyframes achievement-moon-orbit { to { --moon-angle: 360deg; } }
-@keyframes achievement-moon-depth { 0% { z-index: 4; } 50% { z-index: 1; } 100% { z-index: 4; } }
 @keyframes achievement-halo { from { opacity: 0.65; transform: scale(0.98); } to { opacity: 1; transform: scale(1.04); } }
 .achievement-awards { position: absolute; inset: 0 0 52px; margin: 0; animation: achievement-arrive 450ms ease both; }
 .achievement-award { position: absolute; left: 0; top: 0; width: fit-content; max-width: var(--award-max, 60%); transform-origin: left center; will-change: transform; }

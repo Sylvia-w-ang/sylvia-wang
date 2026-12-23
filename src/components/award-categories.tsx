@@ -111,7 +111,11 @@ export function AwardCategories() {
       frame = 0;
       const rect = root.getBoundingClientRect();
       const distance = Math.max(1, rect.height - (innerHeight - 80));
-      let remaining = clamp((80 - rect.top) / distance, 0, 0.99999) * totalWeight;
+      const progress = clamp((80 - rect.top) / distance, 0, 1);
+      const moonAngle = progress * 1080;
+      planetRef.current?.style.setProperty("--moon-angle", `${moonAngle}deg`);
+      planetRef.current?.style.setProperty("--moon-depth", moonAngle % 360 < 180 ? "4" : "1");
+      let remaining = Math.min(progress, 0.99999) * totalWeight;
       let index = 0;
       while (index < achievementStops.length - 1 && remaining >= achievementStops[index]!.weight) {
         remaining -= achievementStops[index]!.weight;
@@ -158,7 +162,7 @@ export function AwardCategories() {
           <span className="achievement-moon-orbit"><span className="achievement-moon" data-testid="achievement-moon" /></span>
         </div>
         <header className="achievement-scene-heading">
-          <p className="font-mono text-xs tracking-[0.2em] text-lime">{String(active + 1).padStart(2, "0")} / {String(awardCategories.length).padStart(2, "0")}</p>
+          <p className="font-mono text-xs text-muted-foreground">{String(active + 1).padStart(2, "0")} / {String(awardCategories.length).padStart(2, "0")}</p>
           <h3 className="mt-2 text-xl font-semibold text-gradient md:text-2xl" data-testid="achievement-current">{category.title}</h3>
           <p className="mt-2 font-mono text-xs text-muted-foreground">{"\n"}</p>
         </header>
