@@ -562,10 +562,10 @@
 .achievement-gallery { margin-top: 32px; }
 .achievement-gallery-header { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .achievement-gallery-row + .achievement-gallery-row { margin-top: 28px; }
-.achievement-gallery-window { overflow: hidden; padding: 8px 0; }
-.achievement-gallery-track { display: flex; width: max-content; animation: achievement-gallery-drift 64s linear infinite; }
+.achievement-gallery-window { overflow: hidden; padding: 8px 0; container-type: inline-size; }
+.achievement-gallery-track { display: flex; width: max-content; animation: achievement-gallery-drift 64s linear infinite alternate; }
 .achievement-gallery-row[data-collection="arts"] .achievement-gallery-track { animation-duration: 82s; }
-.achievement-gallery-group { display: flex; flex: none; gap: 20px; padding-right: 20px; }
+.achievement-gallery-group { display: flex; flex: none; gap: 20px; }
 .achievement-gallery-photo { position: relative; flex: none; width: auto; height: 340px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 button.achievement-gallery-photo { cursor: pointer; }
 button.achievement-gallery-photo:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
@@ -573,12 +573,13 @@ button.achievement-gallery-photo:focus-visible { outline: 2px solid var(--primar
 .achievement-gallery[data-paused="true"] .achievement-gallery-track,
 .achievement-gallery-row:hover .achievement-gallery-track { animation-play-state: paused; }
 .achievement-gallery-row:focus-within .achievement-gallery-track { animation: none; transform: none; }
-@keyframes achievement-gallery-drift { to { transform: translateX(-50%); } }
+.achievement-gallery-window:focus-within { overflow-x: auto; }
+@keyframes achievement-gallery-drift { to { transform: translateX(min(0px, calc(100cqw - 100%))); } }
 .achievement-gallery-dialog { width: calc(100vw - 32px); max-width: 900px; max-height: 92dvh; padding: 24px; overflow: auto; border-color: var(--border); }
 .achievement-gallery-original { display: block; width: 100%; height: min(72dvh, 900px); object-fit: contain; }
 @media (max-width: 767px) {
  .achievement-gallery-photo { height: 290px; }
- .achievement-gallery-group { gap: 14px; padding-right: 14px; }
+ .achievement-gallery-group { gap: 14px; }
  .achievement-gallery-dialog { padding: 20px; }
 }
 @media (max-width: 767px) {
