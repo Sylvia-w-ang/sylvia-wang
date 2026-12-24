@@ -6,17 +6,29 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import stancePhoto from "@/assets/taekwondo-poomsae-stance.jpg.asset.json";
 import pairPhoto from "@/assets/taekwondo-pair-high-kicks.jpg.asset.json";
 import sideKickPhoto from "@/assets/taekwondo-poomsae-side-kick.jpg.asset.json";
+import frontKickPhoto from "@/assets/taekwondo-front-high-kick.jpg.asset.json";
+import portraitPhoto from "@/assets/taekwondo-competition-portrait.jpg.asset.json";
+import bowPhoto from "@/assets/taekwondo-competition-bow.jpg.asset.json";
 
 const additionalPhotos: AwardPhoto[] = [
   { src: stancePhoto.url, alt: "Taekwondo competitor balancing on one leg during Poomsae", width: 960, height: 960, label: "Taekwondo Poomsae stance", slot: "a" },
   { src: pairPhoto.url, alt: "Two Taekwondo competitors performing synchronized high kicks", width: 1920, height: 1282, label: "Taekwondo pair high kicks", slot: "a" },
   { src: sideKickPhoto.url, alt: "Taekwondo competitor performing a high side kick", width: 1495, height: 1920, label: "Taekwondo Poomsae side kick", slot: "a" },
+  { src: frontKickPhoto.url, alt: "Taekwondo competitor performing a high front kick", width: 1282, height: 1920, label: "Taekwondo front high kick", slot: "a" },
+  { src: portraitPhoto.url, alt: "Taekwondo competitor standing in uniform at a competition", width: 1398, height: 1920, label: "Taekwondo competition portrait", slot: "a" },
+  { src: bowPhoto.url, alt: "Taekwondo competitor bowing on the competition mat", width: 1282, height: 1920, label: "Taekwondo competition bow", slot: "a" },
 ];
 
-const collections = ["athletics", "arts"].map((id) => {
-  const category = awardCategories.find((item) => item.id === id)!;
-  const photos = [...category.groups.flatMap((group) => group.photos ?? []), ...(id === "athletics" ? additionalPhotos : [])];
-  return { id, title: category.title, photos: photos.filter((photo, index) => photos.findIndex((item) => item.src === photo.src) === index) };
+const athletics = awardCategories.find((item) => item.id === "athletics")!;
+const arts = awardCategories.find((item) => item.id === "arts")!.groups.flatMap((group) => group.photos ?? []);
+const taekwondo = [...(athletics.groups[0]?.photos ?? []), ...additionalPhotos];
+const otherSports = athletics.groups.slice(1).flatMap((group) => group.photos ?? []);
+const contrasts = arts.flatMap((photo, index) => otherSports[index] ? [photo, otherSports[index]!] : [photo]);
+const mixedPhotos = taekwondo.flatMap((photo, index) => contrasts[index] ? [photo, contrasts[index]!] : [photo]);
+const uniquePhotos = mixedPhotos.filter((photo, index) => mixedPhotos.findIndex((item) => item.src === photo.src) === index);
+const split = Math.ceil(uniquePhotos.length / 2);
+const collections = [uniquePhotos.slice(0, split), uniquePhotos.slice(split)].map((photos, index) => {
+  return { id: index === 0 ? "athletics" : "arts", photos };
 });
 
 export function AchievementGallery() {
