@@ -198,14 +198,14 @@ export const projects: Project[] = [
     slug: "aerospace-aerobody",
     tag: "Design Team Member · September 2026 — Now",
     title: "UTAT Rocketry",
-    tagline: "Designing rocket components and manufacturing avionics tubes.",
-    sub: "Parametric sustainer fins, struts & bulkheads",
-    body: "Parametric sustainer fin, strut, and bulkhead design and assembly, plus avionics tube manufacturing.",
+    tagline: "Building the outershell of rockets.",
+    sub: "Non-structural composite aerobody",
+    body: "",
     mediaLayout: "collage",
     media: [
-      { type: "image", src: utatFins.url, alt: "UTAT parametric sustainer fin design in Onshape", caption: "", width: 1304, height: 624 },
-      { type: "image", src: utatAssembly.url, alt: "UTAT rocket strut and bulkhead assembly in SOLIDWORKS", caption: "", width: 4032, height: 3024 },
-      { type: "image", src: utatTube.url, alt: "UTAT avionics tube manufacturing in the workshop", caption: "", width: 3024, height: 4032 },
+      { type: "image", src: utatFins.url, alt: "UTAT parametric sustainer fin design in Onshape", caption: "Parametric sustainer fins design", width: 1304, height: 624 },
+      { type: "image", src: utatAssembly.url, alt: "UTAT rocket strut and bulkhead assembly in SOLIDWORKS", caption: "Struts and bulkheads design and assembly", width: 4032, height: 3024 },
+      { type: "image", src: utatTube.url, alt: "UTAT avionics tube manufacturing in the workshop", caption: "Avionics tube manufacturing", width: 3024, height: 4032 },
     ],
     links: [
       {
@@ -215,15 +215,13 @@ export const projects: Project[] = [
     ],
     details: [
       {
-        heading: "Component design & assembly",
+        heading: "",
         body: "",
         points: [
-          "Designing and assembling parametric sustainer fins, struts, and bulkheads.",
           "Redesigning the Non-Structural Composite Aerobody for rockets, including struts, panels, quick-disconnect holes, and bulkheads.",
           "Optimizing material selection, component design, design for assembly (DFA) and design for manufacturing (DFM) to improve quality, prevent deformation, and facilitate internal adjustments.",
         ],
       },
-      { heading: "Avionics tube manufacturing", body: "Manufacturing avionics tubes for UTAT Rocketry." },
     ],
     stack: ["CAD", "Component Testing", "Material Selection", "Design for Assembly", "Design for Manufacturing"],
   },
