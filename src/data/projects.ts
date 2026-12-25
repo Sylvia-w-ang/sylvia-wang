@@ -102,7 +102,7 @@ export const projects: Project[] = [
         type: "image",
         src: dentsteinPhoto.url,
         alt: "DENTSTEIN team receiving the Grand Unicorn and Acer Medical awards at the 2026 WCA competition",
-        caption: "2026 WCA competition · Grand Unicorn Award and Acer Medical Corporate Special Award.",
+        caption: "\n",
         width: 2000,
         height: 1333,
       },
