@@ -4,6 +4,10 @@ import type { NoteSection } from "@/data/notes";
 import type { ProjectMediaItem } from "@/components/project-media";
 import bridgePhoto from "@/assets/utek-bridge-prototype.jpg.asset.json";
 import dentsteinPhoto from "@/assets/dentstein-award.jpg.asset.json";
+import dentsteinSelfie from "@/assets/dentstein-team-selfie.jpg.asset.json";
+import dentsteinTrophies from "@/assets/dentstein-team-trophies.jpg.asset.json";
+import dentsteinCelebration from "@/assets/dentstein-award-celebration.jpg.asset.json";
+import dentsteinCorporateAward from "@/assets/dentstein-corporate-award.jpg.asset.json";
 import poombotVideo from "@/assets/poombot-motion.mp4.asset.json";
 import poombotPoster from "@/assets/poombot-poster.jpg.asset.json";
 import bridgeVideo from "@/assets/utek-bridge-demonstration.mp4.asset.json";
@@ -97,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dentstein",
+    mediaLayout: "collage",
     media: [
       {
         type: "image",
@@ -105,6 +110,38 @@ export const projects: Project[] = [
         caption: "\n",
         width: 2000,
         height: 1333,
+      },
+      {
+        type: "image",
+        src: dentsteinCelebration.url,
+        alt: "DENTSTEIN team celebrating on stage during the WCA award ceremony",
+        caption: "",
+        width: 1920,
+        height: 1281,
+      },
+      {
+        type: "image",
+        src: dentsteinCorporateAward.url,
+        alt: "DENTSTEIN team receiving the Acer Medical Corporate Special Award",
+        caption: "",
+        width: 1920,
+        height: 1281,
+      },
+      {
+        type: "image",
+        src: dentsteinSelfie.url,
+        alt: "DENTSTEIN team taking a selfie together at the WCA event",
+        caption: "",
+        width: 4032,
+        height: 3024,
+      },
+      {
+        type: "image",
+        src: dentsteinTrophies.url,
+        alt: "DENTSTEIN's Grand Unicorn and Corporate Special Award trophies",
+        caption: "",
+        width: 3024,
+        height: 4032,
       },
     ],
     bilingualNotebook: dentsteinNotebook,

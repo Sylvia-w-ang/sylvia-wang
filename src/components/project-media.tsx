@@ -11,7 +11,7 @@ export type ProjectMediaItem = {
 export function ProjectMedia({ items, layout }: { items: ProjectMediaItem[]; layout?: "collage" | undefined }) {
   const collage = layout === "collage";
   return <section aria-label="Project photos and demonstrations" className="mt-12 border-t border-border pt-8">
-    <div className={collage ? "project-media-collage" : "grid gap-8"}>
+    <div className={collage ? "project-media-collage" : "grid gap-8"} data-count={items.length}>
       {items.map((item) => <figure key={item.src} className="min-w-0">
         {item.type === "video" ? <video
           src={item.src} poster={item.poster} aria-label={item.alt}
