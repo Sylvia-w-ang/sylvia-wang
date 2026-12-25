@@ -37,7 +37,7 @@ export const projects: Project[] = [
         src: poombotVideo.url,
         poster: poombotPoster.url,
         alt: "PoomBot skeletal landmark motion analysis demonstration",
-        caption: "Skeletal tracking and movement analysis prototype.",
+        caption: "\n",
         width: 1050,
         height: 1878,
       },
