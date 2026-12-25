@@ -8,6 +8,8 @@ import poombotVideo from "@/assets/poombot-motion.mp4.asset.json";
 import poombotPoster from "@/assets/poombot-poster.jpg.asset.json";
 import bridgeVideo from "@/assets/utek-bridge-demonstration.mp4.asset.json";
 import bridgePoster from "@/assets/utek-bridge-demonstration-poster.jpg.asset.json";
+import bridgeConstruction from "@/assets/utek-bridge-construction.jpg.asset.json";
+import bridgeTeam from "@/assets/utek-bridge-team.webp.asset.json";
 
 export type Project = {
   slug: string;
@@ -23,6 +25,7 @@ export type Project = {
   notebook?: NoteSection[];
   bilingualNotebook?: BilingualNotebook;
   media?: ProjectMediaItem[];
+  mediaLayout?: "collage";
 };
 
 export const projects: Project[] = [
@@ -178,7 +181,24 @@ export const projects: Project[] = [
   },
   {
     slug: "utek-bridge",
+    mediaLayout: "collage",
     media: [
+      {
+        type: "image",
+        src: bridgeTeam.url,
+        alt: "UTEK team holding their hydraulic movable bridge prototype",
+        caption: "",
+        width: 1920,
+        height: 1280,
+      },
+      {
+        type: "image",
+        src: bridgeConstruction.url,
+        alt: "UTEK team assembling and testing the wooden bridge's hydraulic mechanism",
+        caption: "",
+        width: 1920,
+        height: 1280,
+      },
       {
         type: "image",
         src: bridgePhoto.url,

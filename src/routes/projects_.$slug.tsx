@@ -101,7 +101,7 @@ function ProjectDetailPage() {
             </section>}
           </aside>
         </div>
-        {project.media && <ProjectMedia key={project.slug} items={project.media} />}
+        {project.media && <ProjectMedia key={project.slug} items={project.media} layout={project.mediaLayout} />}
         {project.notebook && <ProjectNotebook key={project.slug} sections={project.notebook} />}
         {project.bilingualNotebook && <BilingualProjectNotebook key={project.slug} notebook={project.bilingualNotebook} />}
         <div className="mt-12 border-t border-border pt-6"><ProjectNavigation slug={project.slug} /></div>

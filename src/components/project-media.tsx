@@ -8,18 +8,19 @@ export type ProjectMediaItem = {
   poster?: string;
 };
 
-export function ProjectMedia({ items }: { items: ProjectMediaItem[] }) {
+export function ProjectMedia({ items, layout }: { items: ProjectMediaItem[]; layout?: "collage" | undefined }) {
+  const collage = layout === "collage";
   return <section aria-label="Project photos and demonstrations" className="mt-12 border-t border-border pt-8">
-    <div className="grid gap-8">
+    <div className={collage ? "project-media-collage" : "grid gap-8"}>
       {items.map((item) => <figure key={item.src} className="min-w-0">
         {item.type === "video" ? <video
           src={item.src} poster={item.poster} aria-label={item.alt}
           width={item.width} height={item.height}
           autoPlay muted loop playsInline controls preload="metadata"
-          className="mx-auto max-h-[560px] w-full border border-border bg-surface object-contain"
+          className={collage ? "project-media-collage-content" : "mx-auto max-h-[560px] w-full border border-border bg-surface object-contain"}
         /> : <img src={item.src} alt={item.alt} width={item.width} height={item.height}
-          loading="lazy" className="max-h-[640px] w-full border border-border bg-surface object-contain" />}
-        <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.caption}</figcaption>
+          loading="lazy" className={collage ? "project-media-collage-content" : "max-h-[640px] w-full border border-border bg-surface object-contain"} />}
+        {item.caption && <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.caption}</figcaption>}
       </figure>)}
     </div>
   </section>;
