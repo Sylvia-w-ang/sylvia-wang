@@ -1,4 +1,5 @@
 import { biomedicalDesignNotes } from "@/data/biomedical-design-notes";
+import { tnavReadme } from "@/data/t-nav-readme";
 import { dentsteinNotebook, type BilingualNotebook } from "@/data/dentstein-notes";
 import type { NoteSection } from "@/data/notes";
 import type { ProjectMediaItem } from "@/components/project-media";
@@ -30,6 +31,7 @@ export type Project = {
   links?: { href: string; label: string }[];
   details?: { heading: string; body: string; points?: string[] }[];
   notebook?: NoteSection[];
+  notebookTitle?: string;
   bilingualNotebook?: BilingualNotebook;
   media?: ProjectMediaItem[];
   mediaLayout?: "collage";
@@ -44,24 +46,8 @@ export const projects: Project[] = [
     body: "A 3D walking map of the University of Toronto’s St. George, Mississauga and Scarborough campuses. Search for a building, plan a walking route, then fly along it or walk it yourself.",
     stack: ["JavaScript", "Three.js", "Dijkstra’s Algorithm", "OpenStreetMap", "Overture Maps", "Python"],
     links: [{ href: "https://sylvia-w-ang.github.io/T-nav/", label: "Open live map" }],
-    details: [
-      {
-        heading: "Route planning across three campuses",
-        body: "Search by building code, name, nickname, address or room across St. George, Mississauga and Scarborough. Plan trips with up to eight destinations, drag stops into another order, and choose the shortest route, more indoors, or fewest steps. Routes can start from a visitor’s current location on campus and be shared with a copied link.",
-      },
-      {
-        heading: "Explore the walk in 2D or 3D",
-        body: "Switch between a 2D and 3D map, fly along the route with Show me, or explore it directly with Walk it. Food and Coffee list nearby places by walking time, while Indoor links highlights tunnels, bridges and covered passages. Walking speed is adjustable, and keyboard and touch controls support different ways to explore.",
-      },
-      {
-        heading: "Routing and map data",
-        body: "Python scripts collect buildings, paths, doors and places to eat from OpenStreetMap and Overture Maps, then prepare one data file per campus. In the browser, Dijkstra’s algorithm finds the best route across a path network, with different weights for covered paths and stairs. Three.js draws both map views from the same campus data.",
-      },
-      {
-        heading: "Privacy and known limits",
-        body: "Location stays on the visitor’s device and is never included in a shared link. T-nav is an independent project and is not affiliated with or endorsed by the University of Toronto. Routes come from open map data and can be wrong or out of date; fewest steps is not an accessibility guarantee.",
-      },
-    ],
+    notebook: tnavReadme,
+    notebookTitle: "README",
   },
   {
     slug: "poombot",

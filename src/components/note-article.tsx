@@ -21,8 +21,22 @@ export function NoteBlockContent({ block }: { block: NoteBlock }) {
     return <Button asChild variant="link" className="h-auto max-w-full justify-start whitespace-normal p-0 text-left text-sm leading-6 text-neon"><a href={block.url} target="_blank" rel="noopener noreferrer">{block.label}<DirectionalArrow direction="external" /></a></Button>;
   }
 
+  if (block.type === "subheading") {
+    return <h4 className="max-w-3xl text-lg font-semibold text-foreground">{block.text}</h4>;
+  }
+
   if (block.type === "paragraph") {
     return <p className="max-w-3xl text-base leading-8 text-muted-foreground">{block.text}</p>;
+  }
+
+  if (block.type === "numbered") {
+    return <ol className="max-w-3xl list-decimal space-y-4 pl-6 text-base leading-8 text-muted-foreground marker:font-mono marker:text-neon">
+      {block.items.map((item) => <li key={item} className="pl-2">{item}</li>)}
+    </ol>;
+  }
+
+  if (block.type === "code") {
+    return <pre className="max-w-3xl overflow-x-auto border border-border bg-surface p-5 font-mono text-sm leading-7 text-foreground" tabIndex={0} role="region" aria-label={block.language ? `${block.language} code` : "Code"}><code>{block.code}</code></pre>;
   }
 
   if (block.type === "bullets") {

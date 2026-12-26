@@ -62,7 +62,7 @@ function ProjectNavigation({ slug }: { slug: string }) {
 function ProjectDetailPage() {
   const project = Route.useLoaderData();
   const [role, date] = (project.tag ?? "").split(" · ");
-  const sections = project.details ?? (project.body ? [{ heading: "Project overview", body: project.body }] : []);
+  const sections = project.details ?? (project.body && !project.notebook ? [{ heading: "Project overview", body: project.body }] : []);
   return (
     <main className="min-h-screen text-foreground">
       <header className="relative border-b border-border">
@@ -102,7 +102,7 @@ function ProjectDetailPage() {
           </aside>
         </div>
         {project.media && <ProjectMedia key={project.slug} items={project.media} layout={project.mediaLayout} />}
-        {project.notebook && <ProjectNotebook key={project.slug} sections={project.notebook} />}
+        {project.notebook && <ProjectNotebook key={project.slug} sections={project.notebook} title={project.notebookTitle ?? "Design notebook"} />}
         {project.bilingualNotebook && <BilingualProjectNotebook key={project.slug} notebook={project.bilingualNotebook} />}
         <div className="mt-12 border-t border-border pt-6"><ProjectNavigation slug={project.slug} /></div>
       </div>

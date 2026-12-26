@@ -84,3 +84,4 @@
 - [x] Add tactile spotlight, restrained tilt, and specular depth to key visuals without altering orbit or gallery behavior.
 - [x] Verify pointer reset, navigation, both themes, and touch layouts.
 - [x] Add T-nav as the first case study with README details, a route-map cover, and its live map link; verify project order, navigation, and responsive layouts.
+- [x] Replace T-nav summaries with the exact README content in a continuous one-page project section; verify all sections, tables, commands, and responsive layouts.

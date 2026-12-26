@@ -3,7 +3,10 @@ import { noteCovers, type NoteCover } from "@/data/note-covers";
 
 export type NoteBlock =
   | { type: "paragraph"; text: string }
+  | { type: "subheading"; text: string }
   | { type: "bullets"; items: string[] }
+  | { type: "numbered"; items: string[] }
+  | { type: "code"; code: string; language?: string }
   | { type: "image"; src: string; alt: string; width: number; height: number }
   | { type: "link"; label: string; url: string }
   | { type: "table"; headers: string[]; rows: string[][] };
@@ -752,8 +755,9 @@ export function getEventNote(slug: string) {
 function sectionText(section: NoteSection) {
   return section.blocks
     .map((block) => {
-      if (block.type === "paragraph") return block.text;
-      if (block.type === "bullets") return block.items.join(" ");
+      if (block.type === "paragraph" || block.type === "subheading") return block.text;
+      if (block.type === "bullets" || block.type === "numbered") return block.items.join(" ");
+      if (block.type === "code") return block.code;
       if (block.type === "image") return block.alt;
       if (block.type === "link") return block.label;
       return [block.headers.join(" "), ...block.rows.map((row) => row.join(" "))].join(" ");
