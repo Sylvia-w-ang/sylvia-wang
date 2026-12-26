@@ -24,6 +24,11 @@ window.PointerEvent = TestPointerEvent as unknown as typeof window.PointerEvent;
 afterEach(cleanup);
 
 describe("Project orbit controls", () => {
+  it("opens with T-nav first and links only to its live map", () => {
+    expect(projects[0]?.slug).toBe("t-nav");
+    expect(projects[0]?.links).toEqual([{ href: "https://sylvia-w-ang.github.io/T-nav/", label: "Open live map" }]);
+  });
+
   it("wraps previous/next around the full project catalog and pauses on selection", () => {
     render(<ProjectsSection />);
     const first = projects[0];

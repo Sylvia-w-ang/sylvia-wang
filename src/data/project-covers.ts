@@ -1,3 +1,4 @@
+import tnavCover from "@/assets/t-nav-cover.jpg.asset.json";
 import poombotCover from "@/assets/poombot-cover.png.asset.json";
 import handy from "@/assets/handy-cover.jpg.asset.json";
 import dentstein from "@/assets/dentstein-award.jpg.asset.json";
@@ -13,6 +14,7 @@ export type ProjectCover = { src: string; alt: string };
 
 /** Cover images for overview cards: an existing project photo, or the first slide of the linked deck. */
 export const projectCovers: Record<string, ProjectCover> = {
+  "t-nav": { src: tnavCover.url, alt: "T-nav 3D route from the Bahen Centre to Robarts Library and Hart House" },
   poombot: { src: poombotCover.url, alt: "PoomBot title graphic beside a skeletal pose-estimation figure" },
   handy: { src: handy.url, alt: "HandY pitch deck cover slide" },
   dentstein: { src: dentstein.url, alt: "DENTSTEIN team receiving awards at the 2026 WCA competition" },
