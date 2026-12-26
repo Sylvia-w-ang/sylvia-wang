@@ -1,6 +1,7 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { TactileAtmosphere } from "@/components/tactile-atmosphere";
 import { CityScenes } from "@/components/city-scenes";
 import sylviaLogo from "@/assets/sylvia-logo.png.asset.json";
 import { Link, useRouterState } from "@tanstack/react-router";
@@ -138,12 +139,7 @@ export function Particles() {
 }
 
 export function CursorGlow() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const m = (e: globalThis.MouseEvent) => { if (ref.current) ref.current.style.transform = `translate(${e.clientX - 250}px, ${e.clientY - 250}px)`; };
-    addEventListener("mousemove", m); return () => removeEventListener("mousemove", m);
-  }, []);
-  return <div ref={ref} className="pointer-events-none fixed left-0 top-0 -z-10 size-[500px] rounded-full bg-neon/10 blur-3xl transition-transform duration-300 ease-out" />;
+  return <TactileAtmosphere />;
 }
 
 /* ---------- Scroll reveal ---------- */

@@ -455,6 +455,19 @@
   }
 }
 
+/* Tactile light is decorative and never captures a click or replaces the cursor. */
+.tactile-spotlight { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 45; pointer-events: none; opacity: 0; transition: opacity 450ms; }
+.tactile-spotlight[data-active="true"] { opacity: 1; }
+.tactile-spotlight > span { position: absolute; width: 520px; height: 520px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--neon) 6%, transparent), color-mix(in oklab, var(--primary) 3%, transparent) 38%, transparent 70%); }
+.tactile-surface { position: relative; }
+.tactile-surface::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at var(--tactile-light-x, 50%) var(--tactile-light-y, 50%), color-mix(in oklab, var(--foreground) 10%, transparent), color-mix(in oklab, var(--neon) 5%, transparent) 30%, transparent 68%); transition: opacity 300ms; }
+.tactile-surface[data-tactile-active="true"]::after, .tactile-surface:focus-visible::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .tactile-surface { translate: var(--tactile-x, 0px) var(--tactile-y, 0px); rotate: 1 0 0 var(--tactile-rx, 0deg); transform: perspective(1000px) rotateY(var(--tactile-ry, 0deg)); transition: translate 180ms ease-out, rotate 180ms ease-out, transform 180ms ease-out, border-color 300ms, box-shadow 300ms; }
+  img.tactile-surface { transform: perspective(1000px) rotateY(var(--tactile-ry, 0deg)) rotate(-3deg); }
+  img.tactile-surface:hover { transform: perspective(1000px) rotateY(var(--tactile-ry, 0deg)); }
+}
+
 /* The project exhibition alone uses an orbital perspective stage. */
 .project-exhibition { --orbit-width: 350px; --orbit-height: 470px; --orbit-radius: 570px; }
 .project-orbit-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 620px; perspective: 1700px; touch-action: pan-y; cursor: grab; }

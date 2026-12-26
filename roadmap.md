@@ -80,3 +80,6 @@
 
 - [x] Add reference-inspired running Athletics and Arts photo galleries directly beneath Achievements.
 - [x] Verify gallery motion, pause, original-photo viewing, and desktop/phone layouts in both themes.
+
+- [x] Add tactile spotlight, restrained tilt, and specular depth to key visuals without altering orbit or gallery behavior.
+- [x] Verify pointer reset, navigation, both themes, and touch layouts.

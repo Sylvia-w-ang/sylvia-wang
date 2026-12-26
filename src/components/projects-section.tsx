@@ -112,7 +112,7 @@ export function ProjectsSection() {
             return <div key={project.slug} className="project-orbit-slot" data-active={front}
               style={{ "--orbit-angle": `${rotation}deg`, zIndex: Math.round((depth + 1) * 50), opacity: 0.35 + (depth + 1) * 0.325, pointerEvents: depth > 0.2 ? "auto" : "none" } as CSSProperties}>
               <Link to="/projects/$slug" params={{ slug: project.slug }} aria-label={`Explore ${project.title}`} tabIndex={front ? 0 : -1}
-                draggable={false} className="project-orbit-card group"
+                draggable={false} data-tactile className="project-orbit-card tactile-surface group"
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") setHeld(true); }}
                 onPointerLeave={(event) => { if (event.pointerType === "mouse") setHeld(false); }}>
                 <div className="project-card-cover relative aspect-video overflow-hidden bg-background">

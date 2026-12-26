@@ -102,7 +102,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 function Stat({ prefix = "", n, suffix = "", label, logo, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; logo?: { src: string; alt: string }; delay?: number }) {
   return (
     <Reveal delay={delay} className="h-full">
-      <div className="group relative flex h-full min-h-[220px] flex-col justify-between border-l border-t bg-transparent p-7 transition-colors duration-300 hover:bg-neon/5 md:p-8">
+      <div data-tactile className="tactile-surface group relative flex h-full min-h-[220px] flex-col justify-between border-l border-t bg-transparent p-7 transition-colors duration-300 hover:bg-neon/5 md:p-8">
         <span className="pointer-events-none absolute right-0 top-0 size-6 border-r-2 border-t-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
         <span className="pointer-events-none absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
         <p className="text-5xl font-bold leading-none text-foreground transition-colors duration-300 group-hover:text-neon md:text-6xl">
@@ -185,7 +185,8 @@ function Home() {
               width={543}
               height={614}
               loading="lazy"
-              className="relative h-auto w-full -rotate-3 drop-shadow-[0_18px_30px_color-mix(in_oklab,var(--primary)_35%,transparent)] transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]"
+              data-tactile
+              className="tactile-surface relative h-auto w-full -rotate-3 drop-shadow-[0_18px_30px_color-mix(in_oklab,var(--primary)_35%,transparent)] transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]"
             />
           </Reveal>
           <div className="grid border-b border-r border-border/60 sm:grid-cols-2 md:ml-6">
