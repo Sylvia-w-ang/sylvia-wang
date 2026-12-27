@@ -633,8 +633,8 @@ button.achievement-gallery-photo:focus-visible { outline: 2px solid var(--primar
 /* A single editorial opening: quiet quotes, oversized name, and an unboxed portrait. */
 .professional-intro { position: relative; isolation: isolate; padding: 110px 24px 0; max-width: 1440px; margin-inline: auto; background: color-mix(in oklab, var(--background) 88%, transparent); }
 .intro-composition { position: relative; max-width: 1152px; margin-inline: auto; height: clamp(430px, 52vw, 560px); }
-.intro-name { position: absolute; z-index: 1; top: 18%; left: 0; width: 100%; margin: 0; font-size: clamp(72px, 13.8vw, 172px); font-weight: 700; line-height: 1; letter-spacing: -0.075em; text-align: center; white-space: nowrap; color: var(--foreground); }
-.intro-portrait { position: absolute; z-index: 2; bottom: 64px; left: 50%; transform: translateX(-50%); width: auto; height: 85%; max-width: 50%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 14px 24px color-mix(in oklab, var(--background) 65%, transparent)); }
+.intro-name { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; margin: 0; font-size: clamp(72px, 13.8vw, 172px); font-weight: 700; line-height: 1; letter-spacing: -0.075em; text-align: center; white-space: nowrap; background: var(--gradient-heading); background-size: 300% 100%; background-clip: text; color: transparent; animation: marquee-bg 6s linear infinite; }
+.intro-portrait { position: absolute; z-index: 2; top: clamp(90px, 15vw, 190px); left: 50%; transform: translateX(-50%); width: auto; height: calc(100% - clamp(90px, 15vw, 190px) - 64px); max-width: 50%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 14px 24px color-mix(in oklab, var(--background) 65%, transparent)); }
 .intro-role { position: absolute; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 760px); min-height: 48px; text-align: center; font-size: clamp(13px, 1.5vw, 18px); }
 .intro-role .text-neon { color: var(--muted-foreground); }
 .intro-quotes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -654,8 +654,8 @@ button.achievement-gallery-photo:focus-visible { outline: 2px solid var(--primar
 @media (max-width: 767px) {
   .professional-intro { padding: 104px 20px 0; }
   .intro-composition { height: 520px; }
-  .intro-name { top: 6%; font-size: clamp(48px, 14vw, 100px); letter-spacing: -0.075em; }
-  .intro-portrait { bottom: 170px; height: 60%; max-width: 84%; }
+  .intro-name { top: 0; font-size: clamp(48px, 14vw, 100px); letter-spacing: -0.075em; }
+  .intro-portrait { top: clamp(76px, 17vw, 130px); height: calc(100% - clamp(76px, 17vw, 130px) - 170px); max-width: 84%; }
   .intro-role { bottom: 104px; min-height: 56px; }
   .intro-quotes { inset: auto 0 0; height: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .intro-quote { position: static; width: auto; transform: none; }
