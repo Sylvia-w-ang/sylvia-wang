@@ -215,7 +215,7 @@ export function Section({ id, label, title, children }: { id: string; label: str
   return (
     <section id={id} className="mx-auto max-w-6xl px-6 py-20 md:py-24">
       <Reveal>
-        <p className="font-mono text-sm text-lime">// {label}</p>
+        <p className="font-mono text-sm text-lime">{label}</p>
         <h2 className="section-heading text-gradient mt-4">{title}</h2>
       </Reveal>
       <div className="mt-14">{children}</div>
