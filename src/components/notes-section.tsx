@@ -18,7 +18,7 @@ export function NotesSection() {
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto max-w-6xl px-6 pb-12 pt-20 md:pb-14 md:pt-24">
           <Reveal>
-            <p className="font-mono text-sm text-lime">// learning.log</p>
+            <p className="font-mono text-sm text-lime">{"\n"}</p>
           </Reveal>
           <Reveal delay={100}>
             <h2 className="section-heading mt-4 max-w-4xl">

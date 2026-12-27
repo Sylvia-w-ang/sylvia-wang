@@ -54,7 +54,7 @@ export function ProjectsSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Reveal><p className="font-mono text-sm text-lime">// projects.deploy()</p></Reveal>
+            <Reveal><p className="font-mono text-sm text-lime">{"\n"}</p></Reveal>
             <Reveal delay={100}><h2 className="section-heading mt-4"><span className="text-gradient">Case Studies.</span></h2></Reveal>
             <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">{"\n"}</p>
           </div>

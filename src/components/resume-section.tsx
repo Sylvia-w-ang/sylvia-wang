@@ -326,11 +326,11 @@ export function ResumeSection() {
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-6xl px-6 pb-8 pt-20 md:pt-24">
           <Reveal>
-            <p className="font-mono text-sm text-lime">// resume.log</p>
+            <p className="font-mono text-sm text-lime">{"\n"}</p>
           </Reveal>
           <Reveal delay={100}>
             <h2 className="section-heading mt-4">
-              The <span className="text-gradient">résumé.</span>
+              {"\n"}
             </h2>
           </Reveal>
         </div>
@@ -338,19 +338,19 @@ export function ResumeSection() {
 
       <section id="skills" className="mx-auto max-w-6xl px-6 pb-8 pt-8">
         <Reveal>
-          <p className="font-mono text-sm text-lime">// skills.list()</p>
-          <h2 className="section-heading text-gradient mt-4">Skills</h2>
+          <p className="font-mono text-sm text-lime">{"\n"}</p>
+          <h2 className="section-heading text-gradient mt-4">Engineering Journey</h2>
         </Reveal>
         <div className="mt-8">
           <SkillCategories />
         </div>
       </section>
 
-      <Section id="experience" label="experience.log" title="Experience">
+      <Section id="experience" label={"\n"} title="Experience">
         <ExperienceTimeline />
       </Section>
 
-      <Section id="awards" label="achievements.log" title="Achievements">
+      <Section id="awards" label={"\n"} title="Achievements">
         <AwardCategories />
         <AchievementGallery />
       </Section>
