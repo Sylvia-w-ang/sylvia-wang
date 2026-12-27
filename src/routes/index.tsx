@@ -7,12 +7,9 @@ import gogoLogo from "@/assets/gogolook.svg.asset.json";
 import sfuLogo from "@/assets/sfu.png.asset.json";
 import sfuMonoLogo from "@/assets/sfu-mono-clean.png.asset.json";
 import sdmMonoLogo from "@/assets/sdm-mono.png.asset.json";
-import bebrasLogo from "@/assets/bebras-taiwan.png.asset.json";
-import bcTaekwondoLogo from "@/assets/bc-taekwondo-crest.png.asset.json";
-import mcgillLogo from "@/assets/mcgill.svg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { Reveal, ContactSection } from "@/components/site";
+import { useEffect, useState } from "react";
+import { ContactSection } from "@/components/site";
 import { SingleLineText } from "@/components/single-line-text";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeSection } from "@/components/resume-section";
@@ -34,13 +31,6 @@ export const Route = createFileRoute("/")({
 });
 
 const roles = ["Materials Engineering @ University of Toronto", "Research @ University of British Columbia"];
-
-const stats = [
-  { prefix: "Top", n: 1, suffix: "%", label: "BEBRAS INTERNATIONAL CHALLENGE ON INFORMATICS & COMPUTATIONAL THINKING", logo: { src: bebrasLogo.url, alt: "Bebras Taiwan logo" } },
-  { prefix: "", n: 5, suffix: "×", label: "TAEKWONDO PROVINCIAL CHAMPION", logo: { src: bcTaekwondoLogo.url, alt: "BC Taekwondo Federation logo" } },
-  { prefix: "", n: 20, suffix: "K CAD", label: "McGill University Entrance Scholarship", logo: { src: mcgillLogo.url, alt: "McGill University logo" } },
-  { prefix: "", n: 10, suffix: "+", label: "Illustrated Books Published" },
-];
 
 const orgs = [
   { name: "University of Toronto", src: uoftLogo.url, darkBrand: true },
@@ -65,38 +55,6 @@ function Typer() {
     return () => clearTimeout(id);
   }, [t, del, i]);
   return <span className="block font-mono text-neon"><SingleLineText text={`> ${roles.reduce((longest, role) => role.length > longest.length ? role : longest, "")}▋`}>{"> "}{t}<span className="animate-blink">▋</span></SingleLineText></span>;
-}
-
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const [n, setN] = useState(0); const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const o = new IntersectionObserver(([e]) => {
-      if (!e?.isIntersecting) return; o.disconnect(); const s = performance.now();
-      const f = (t: number) => { const p = Math.min(1, (t - s) / 1500); setN(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f); };
-      requestAnimationFrame(f);
-    });
-    o.observe(ref.current!); return () => o.disconnect();
-  }, [to]);
-  return <span ref={ref}>{n}{suffix}</span>;
-}
-
-function Stat({ prefix = "", n, suffix = "", label, logo, delay = 0 }: { prefix?: string; n: number; suffix?: string; label: string; logo?: { src: string; alt: string }; delay?: number }) {
-  return (
-    <Reveal delay={delay} className="h-full">
-      <div data-tactile className="tactile-surface group relative flex h-full min-h-[220px] flex-col justify-between border-l border-t bg-transparent p-7 transition-colors duration-300 hover:bg-neon/5 md:p-8">
-        <span className="pointer-events-none absolute right-0 top-0 size-6 border-r-2 border-t-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
-        <span className="pointer-events-none absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-transparent transition-colors duration-300 group-hover:border-neon/70" />
-        <p className="text-5xl font-bold leading-none text-foreground transition-colors duration-300 group-hover:text-neon md:text-6xl">
-          {prefix && <span className="mr-3 align-middle font-mono text-lg font-semibold text-muted-foreground">{prefix}</span>}
-          <Counter to={n} suffix={suffix} />
-        </p>
-        <div className="mt-6 flex items-center justify-between gap-5">
-          <p className="min-w-0 font-mono text-xs uppercase leading-relaxed tracking-wide text-muted-foreground">{label}</p>
-          {logo && <img src={logo.src} alt={logo.alt} loading="lazy" className="h-16 w-24 shrink-0 object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100" />}
-        </div>
-      </div>
-    </Reveal>
-  );
 }
 
 function LogoTicker() {
@@ -150,9 +108,6 @@ function Home() {
           <IntroQuotes />
           <img src={sylviaCutout.url} alt="Portrait of Sylvia Wang" width={543} height={614} fetchPriority="high" className="intro-portrait" />
           <div className="intro-role"><Typer /></div>
-        </div>
-        <div className="intro-stats">
-          {stats.map((s, i) => <Stat key={s.label} {...s} delay={i * 80} />)}
         </div>
         <LogoTicker />
       </header>
