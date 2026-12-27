@@ -99,6 +99,7 @@ export function SkillCategories() {
   }, [geometry]);
 
   return (
+    <>
     <ol ref={journeyRef} aria-label="Skills learning journey" className="skills-journey">
       {geometry.width > 0 && (
         <svg aria-hidden="true" className="skills-journey-road" width={geometry.width} height={geometry.height} viewBox={`0 0 ${geometry.width} ${geometry.height}`}>
@@ -137,5 +138,9 @@ export function SkillCategories() {
         </li>
       ))}
     </ol>
+    <Reveal motion="fade" className="skills-journey-ending">
+      <p className="skills-journey-signoff">To be continued...</p>
+    </Reveal>
+    </>
   );
 }

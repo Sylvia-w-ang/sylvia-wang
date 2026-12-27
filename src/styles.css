@@ -40,6 +40,7 @@
  */
 
 @theme inline {
+  --font-handwritten: "Caveat", cursive;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -323,6 +324,8 @@
 .skills-journey-age { color: var(--amber); font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
 .skills-journey-title { font-size: 22px; font-weight: 600; line-height: 1.25; text-wrap: balance; overflow-wrap: break-word; transition: color 500ms ease; }
 .skills-journey-description { margin-top: 10px; color: var(--muted-foreground); font-size: 16px; line-height: 1.6; }
+.skills-journey-ending { min-height: 280px; display: flex; align-items: center; justify-content: center; padding: 48px 12px; }
+.skills-journey-signoff { font-family: var(--font-handwritten); font-size: clamp(42px, 7vw, 96px); font-weight: 500; line-height: 1.2; text-align: center; color: var(--foreground); }
 @media (min-width: 768px) {
   .skills-journey-step { min-height: 210px; padding: 36px 48px; }
   .skills-journey-content { width: 68%; }
