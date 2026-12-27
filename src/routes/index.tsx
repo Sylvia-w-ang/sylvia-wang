@@ -1,5 +1,3 @@
-import { DirectionalArrow } from "@/components/ui/directional-arrow";
-import { Button } from "@/components/ui/button";
 import sdmLogo from "@/assets/shoppers-drug-mart.png.asset.json";
 import uoftLogo from "@/assets/uoft.png.asset.json";
 import ubcLogo from "@/assets/ubc.png.asset.json";
@@ -12,16 +10,14 @@ import sdmMonoLogo from "@/assets/sdm-mono.png.asset.json";
 import bebrasLogo from "@/assets/bebras-taiwan.png.asset.json";
 import bcTaekwondoLogo from "@/assets/bc-taekwondo-crest.png.asset.json";
 import mcgillLogo from "@/assets/mcgill.svg.asset.json";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, ContactSection } from "@/components/site";
-import { flatSkills } from "@/data/skills";
 import { SingleLineText } from "@/components/single-line-text";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeSection } from "@/components/resume-section";
 import { NotesSection } from "@/components/notes-section";
 import sylviaCutout from "@/assets/sylvia-cutout.png.asset.json";
-import { SagittariusConstellation } from "@/components/sagittarius-constellation";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,21 +67,6 @@ function Typer() {
   return <span className="block font-mono text-neon"><SingleLineText text={`> ${roles.reduce((longest, role) => role.length > longest.length ? role : longest, "")}▋`}>{"> "}{t}<span className="animate-blink">▋</span></SingleLineText></span>;
 }
 
-function SkillTicker() {
-  return (
-    <div className="ticker-fade relative w-full overflow-hidden border-y border-border bg-surface/80 py-5">
-      <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
-        {[...flatSkills, ...flatSkills, ...flatSkills, ...flatSkills].map((s, i) => (
-          <span key={i} className="flex items-center gap-8">
-            <span className={`font-mono text-xl font-bold tracking-tight md:text-3xl ${i % 3 === 0 ? "text-neon" : i % 3 === 1 ? "text-lime" : "text-amber"}`}>{s}</span>
-            <span className="text-xs text-muted-foreground">◆</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const [n, setN] = useState(0); const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -120,8 +101,7 @@ function Stat({ prefix = "", n, suffix = "", label, logo, delay = 0 }: { prefix?
 
 function LogoTicker() {
   return (
-    <div className="mt-16">
-      <p className="mb-8 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">{"\n"}</p>
+    <div className="intro-organizations" role="region" aria-label="Organizations I have been part of">
       <div className="ticker-fade relative w-full overflow-hidden py-4">
         <div className="logo-track flex w-max animate-marquee items-center gap-20 whitespace-nowrap">
           {[...orgs, ...orgs, ...orgs].map((o, i) => (
@@ -148,55 +128,34 @@ function LogoTicker() {
 }
 
 
+function IntroQuotes() {
+  const quotes = [
+    { quote: "Do not conform to the pattern of this world, but be transformed by the renewing of your mind.", author: "Romans 12:2" },
+    { quote: "Nightmares are still dreams, and all dreams carry a message.", author: "Alan Walker, A World I Don't Know" },
+    { quote: "I spend a lot of time in my head. It's not a bad place to be.", author: "Eileen Gu" },
+  ];
+  return <div className="intro-quotes" aria-label="Quotes that inspire me">
+    {quotes.map((item, index) => <blockquote key={item.author} className={`intro-quote intro-quote--${index}`}>
+      <p>“{item.quote}”</p><cite>{item.author}</cite>
+    </blockquote>)}
+  </div>;
+}
+
 function Home() {
   return (
     <div className="relative min-h-screen overflow-x-clip text-foreground">
-      <header id="top" className="relative flex min-h-screen flex-col">
-        <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 pb-8 pt-24">
-          <div className="grid w-full items-center gap-12 md:grid-cols-[1.4fr_1fr]">
-            <div className="min-w-0">
-              <Reveal><p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-lime"><span className="size-1.5 rounded-full bg-lime" />TORONTO, CANADA</p></Reveal>
-              <Reveal delay={100}><h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl"><span className="animate-glitch inline-block">Sylvia</span><br /><span className="text-gradient">Wang.</span></h1></Reveal>
-              <Reveal delay={200}><p className="mt-6 min-h-8 text-xl md:text-2xl"><Typer /></p></Reveal>
-              <Reveal delay={300}><p className="mt-6 text-lg text-muted-foreground">{"\n"}</p></Reveal>
-              <Reveal delay={400}>
-                <div className="mt-10 flex flex-wrap gap-4">
-                  <Button asChild size="lg" className="group hover:glow"><Link to="/" hash="projects">Explore my work <DirectionalArrow animate /></Link></Button>
-                  <Button asChild variant="outline" size="lg"><Link to="/" hash="resume">View resume</Link></Button>
-                </div>
-              </Reveal>
-            </div>
-            <Reveal delay={300} className="relative mx-auto -mt-6 w-full max-w-[300px] md:mt-0 md:max-w-[480px]">
-              <SagittariusConstellation />
-            </Reveal>
-          </div>
+      <header id="top" className="professional-intro">
+        <div className="intro-composition">
+          <h1 className="intro-name">Sylvia Wang</h1>
+          <IntroQuotes />
+          <img src={sylviaCutout.url} alt="Portrait of Sylvia Wang" width={543} height={614} fetchPriority="high" className="intro-portrait" />
+          <div className="intro-role"><Typer /></div>
         </div>
-        <SkillTicker />
-      </header>
-
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid items-end gap-8 md:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)] md:gap-6">
-          <Reveal className="relative mx-auto w-56 sm:w-64 md:mx-0 md:w-full md:-mr-10 md:translate-y-4">
-            <div aria-hidden className="absolute inset-x-6 bottom-0 top-1/4 -z-10 rounded-full bg-primary/20 blur-3xl" />
-            <img
-              src={sylviaCutout.url}
-              alt="Portrait of Sylvia Wang"
-              width={543}
-              height={614}
-              loading="lazy"
-              data-tactile
-              className="tactile-surface relative h-auto w-full -rotate-3 drop-shadow-[0_18px_30px_color-mix(in_oklab,var(--primary)_35%,transparent)] transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]"
-            />
-          </Reveal>
-          <div className="grid border-b border-r border-border/60 sm:grid-cols-2 md:ml-6">
-            {stats.map((s, i) => (
-              <Stat key={s.label} {...s} delay={i * 100} />
-            ))}
-          </div>
+        <div className="intro-stats">
+          {stats.map((s, i) => <Stat key={s.label} {...s} delay={i * 80} />)}
         </div>
         <LogoTicker />
-      </section>
+      </header>
 
       <ProjectsSection />
       <ResumeSection />

@@ -22,8 +22,7 @@
 }
 .star-intro-caption { position: absolute; inset: auto 20px 16%; text-align: center; z-index: 2; }
 .star-intro-skip { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 3; }
-.star-intro-sign { position: absolute; left: calc(50% - 36px); top: 66%; width: 72px; height: 72px; z-index: 2; color: var(--lime); filter: drop-shadow(var(--shadow-constellation)); }
-.star-intro-sign path { stroke-dasharray: 1; stroke-dashoffset: var(--intro-sign-trace, 1); }
+
 
 /*
  * Design system definition.
@@ -629,4 +628,40 @@ button.achievement-gallery-photo:focus-visible { outline: 2px solid var(--primar
  .achievement-awards[data-density="roomy"] .achievement-award-title { font-size: 0.875rem; line-height: 1.375rem; }
  .achievement-scene-media { inset: 104px 0 60px; }
  .achievement-navigation button { width: 30px; }
+}
+
+/* A single editorial opening: quiet quotes, oversized name, and an unboxed portrait. */
+.professional-intro { position: relative; isolation: isolate; padding: 110px 24px 0; max-width: 1440px; margin-inline: auto; background: color-mix(in oklab, var(--background) 88%, transparent); }
+.intro-composition { position: relative; max-width: 1152px; margin-inline: auto; height: clamp(430px, 52vw, 560px); }
+.intro-name { position: absolute; z-index: 1; top: 18%; left: 0; width: 100%; margin: 0; font-size: clamp(72px, 13.8vw, 172px); font-weight: 700; line-height: 1; letter-spacing: -0.075em; text-align: center; white-space: nowrap; color: var(--foreground); }
+.intro-portrait { position: absolute; z-index: 2; bottom: 64px; left: 50%; transform: translateX(-50%); width: auto; height: 85%; max-width: 50%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 14px 24px color-mix(in oklab, var(--background) 65%, transparent)); }
+.intro-role { position: absolute; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 760px); min-height: 48px; text-align: center; font-size: clamp(13px, 1.5vw, 18px); }
+.intro-role .text-neon { color: var(--muted-foreground); }
+.intro-quotes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.intro-quote { position: absolute; width: 25%; margin: 0; color: color-mix(in oklab, var(--muted-foreground) 68%, var(--background)); }
+.intro-quote p { font-family: var(--font-handwritten); font-size: clamp(19px, 2.2vw, 28px); line-height: 1.25; }
+.intro-quote cite { display: block; margin-top: 10px; font-family: var(--font-mono); font-size: 9px; font-style: normal; letter-spacing: 0.02em; }
+.intro-quote--0 { left: 1%; top: 46%; transform: rotate(-4deg); }
+.intro-quote--1 { right: 1%; top: 48%; transform: rotate(3deg); }
+.intro-quote--2 { right: 0; top: 76%; width: 23%; transform: rotate(-2deg); }
+.intro-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1152px; margin: 26px auto 0; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.intro-stats .tactile-surface { min-height: 144px; padding: 20px; }
+.intro-stats .text-5xl { font-size: 40px; }
+.intro-stats .mt-6 { margin-top: 16px; gap: 12px; }
+.intro-stats img { width: 48px; height: 42px; }
+.intro-stats .uppercase { font-size: 9px; }
+.intro-organizations { margin-top: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+@media (max-width: 767px) {
+  .professional-intro { padding: 104px 20px 0; }
+  .intro-composition { height: 520px; }
+  .intro-name { top: 6%; font-size: clamp(48px, 14vw, 100px); letter-spacing: -0.075em; }
+  .intro-portrait { bottom: 170px; height: 60%; max-width: 84%; }
+  .intro-role { bottom: 104px; min-height: 56px; }
+  .intro-quotes { inset: auto 0 0; height: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .intro-quote { position: static; width: auto; transform: none; }
+  .intro-quote p { font-size: 15px; }
+  .intro-quote cite { margin-top: 5px; font-size: 7px; }
+  .intro-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+  .intro-stats .tactile-surface { min-height: 128px; padding: 16px; }
+  .intro-stats .text-5xl { font-size: 34px; }
 }

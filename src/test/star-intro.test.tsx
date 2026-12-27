@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { StarIntro } from "@/components/star-intro";
-import { sagittariusStars, sagittariusPosition } from "@/data/sagittarius";
 
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
@@ -22,7 +21,7 @@ describe("Star entrance", () => {
     const done = vi.fn();
     const view = render(<StarIntro onComplete={done} />);
     expect(document.body.style.overflow).toBe("hidden");
-    act(() => vi.advanceTimersByTime(6249));
+    act(() => vi.advanceTimersByTime(2449));
     expect(done).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(done).toHaveBeenCalledOnce();
@@ -41,44 +40,18 @@ describe("Star entrance", () => {
     expect(done).toHaveBeenCalledOnce();
   });
 
-  it("aligns the stars before tracing the constellation and then the sign", () => {
+  it("keeps the brief entrance free of constellation and zodiac tracing", () => {
     const ctx = prepare();
     let callback: FrameRequestCallback | undefined;
     vi.spyOn(window, "requestAnimationFrame").mockImplementation(next => { callback = next; return 1; });
     const start = performance.now();
     const view = render(<StarIntro onComplete={vi.fn()} />);
-    const advance = (elapsed: number) => {
-      if (!callback) throw new Error("Missing animation frame");
-      act(() => callback?.(start + elapsed));
-    };
-    advance(2000);
-    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "align");
+    act(() => callback?.(start + 1000));
+    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "swirl");
     expect(ctx.stroke).not.toHaveBeenCalled();
-    advance(4000);
-    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "trace");
-    expect(ctx.stroke).toHaveBeenCalled();
-    advance(5100);
-    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "sign");
-    expect(Number(screen.getByTestId("star-intro").style.getPropertyValue("--intro-sign-trace"))).toBeLessThan(1);
+    expect(view.container.querySelector("svg")).toBeNull();
+    act(() => callback?.(start + 2000));
+    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "reveal");
     view.unmount();
-  });
-
-  it("lands at the rendered Sagittarius transform rather than the screen center", () => {
-    const ctx = prepare();
-    let callback: FrameRequestCallback | undefined;
-    vi.spyOn(window, "requestAnimationFrame").mockImplementation(next => { callback = next; return 1; });
-    const start = performance.now();
-    const chart = document.createElement("div");
-    chart.className = "sagittarius-art";
-    chart.innerHTML = '<svg><g class="sagittarius-lines"></g></svg>';
-    const lines = chart.querySelector("g")!;
-    Object.defineProperty(lines, "getScreenCTM", { value: () => ({ a: 0.6, b: 0, c: 0, d: 0.6, e: 700, f: 200 }) });
-    document.body.append(chart);
-    const view = render(<StarIntro onComplete={vi.fn()} />);
-    try {
-      act(() => callback?.(start + 4600));
-      const point = sagittariusPosition(sagittariusStars[0]!);
-      expect(ctx.moveTo).toHaveBeenCalledWith(point.x * 0.6 + 700, point.y * 0.6 + 200);
-    } finally { view.unmount(); chart.remove(); }
   });
 });
