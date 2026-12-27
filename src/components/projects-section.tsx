@@ -55,7 +55,7 @@ export function ProjectsSection() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Reveal><p className="font-mono text-sm text-lime">{"\n"}</p></Reveal>
-            <Reveal delay={100}><h2 className="section-heading mt-4"><span className="text-gradient">Case Studies.</span></h2></Reveal>
+            <Reveal delay={100}><h2 className="section-heading mt-4"><span className="text-gradient">Case Studies</span></h2></Reveal>
             <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">{"\n"}</p>
           </div>
           <div className="flex items-center gap-2" aria-label="Project orbit controls">
