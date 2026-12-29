@@ -116,7 +116,7 @@ export function ProjectsSection() {
                   {cover && <img src={cover.src} alt={cover.alt} loading="lazy" draggable={false} className="size-full object-contain" />}
                 </div>
                 <div className="flex min-h-0 flex-1 flex-col p-5">
-                  <span className="project-orbit-number mb-2 font-mono text-xs">PROJECT {pad(index + 1)}</span>
+                  <span className="project-orbit-number mb-2 font-mono text-xs">{"\n"}</span>
                   <h3 className="text-xl font-semibold leading-tight group-hover:text-neon">{project.title}</h3>
                   {project.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">{project.sub}</p>}
                   <p className="mt-4 text-sm leading-6 text-muted-foreground">{project.tagline}</p>
