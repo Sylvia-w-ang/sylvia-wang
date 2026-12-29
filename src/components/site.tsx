@@ -312,9 +312,6 @@ export function ContactSection() {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Open to internships, research, collaborations, chats...
           </p>
-          <Button asChild variant="outline" size="lg" className="group mt-8"><a href={`mailto:${CONTACT_EMAIL}`}>
-            Shoot me an email <DirectionalArrow direction="external" animate />
-          </a></Button>
         </div>
       </Reveal>
       <div className="contact-cards mt-12 grid gap-4 md:grid-cols-3">

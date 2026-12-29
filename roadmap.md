@@ -106,3 +106,6 @@
 - [x] Match case-study and note detail pages to the cover style and unify their navigation.
 - [x] Refine note rows/dates, project numbering/light covers, journey labels, and contact action.
 - [x] Verify desktop/phone layouts, both themes, navigation endpoints, and existing tests.
+
+- [x] Remove the separate “Shoot me an email” button and verify the email contact remains available.
+- [ ] Show contact details at the end of Case Studies without a skyline; waiting for the owner's carousel-card versus below-section placement choice.
