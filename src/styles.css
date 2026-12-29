@@ -384,7 +384,9 @@
 .note-cover-research { object-position: center 25%; }
 .note-cover-utek { object-position: center 65%; }
 .note-cover-fraser { object-position: center 60%; }
-.note-cover-apex { object-fit: contain; background: var(--surface); }
+.note-cover-apex { object-fit: contain; background: transparent; width: auto; height: auto; max-width: 100%; aspect-ratio: 402 / 544; }
+.scrapbook-photo:has(> .note-cover-apex) { width: fit-content; max-width: 100%; justify-self: center; }
+#notes .note-cover-apex { max-height: 200px; }
 .media-collage { position: relative; isolation: isolate; width: 100%; max-width: 420px; margin-inline: auto; }
 .media-collage--tall { aspect-ratio: 1 / 2; }
 .media-collage--gallery { aspect-ratio: 10 / 17; }
