@@ -112,11 +112,11 @@ export function ProjectsSection() {
                 draggable={false} data-tactile className="project-orbit-card tactile-surface group"
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") setHeld(true); }}
                 onPointerLeave={(event) => { if (event.pointerType === "mouse") setHeld(false); }}>
-                <div className="project-card-cover scrapbook-photo relative aspect-video">
+                <div className="project-card-cover scrapbook-photo relative aspect-video" data-light-cover={project.slug === "femtech-cpr" || project.slug === "handy"}>
                   {cover && <img src={cover.src} alt={cover.alt} loading="lazy" draggable={false} className="size-full object-contain" />}
-                  <span className="project-orbit-number font-mono text-xs">PROJECT {pad(index + 1)}</span>
                 </div>
                 <div className="flex min-h-0 flex-1 flex-col p-5">
+                  <span className="project-orbit-number mb-2 font-mono text-xs">PROJECT {pad(index + 1)}</span>
                   <h3 className="text-xl font-semibold leading-tight group-hover:text-neon">{project.title}</h3>
                   {project.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">{project.sub}</p>}
                   <p className="mt-4 text-sm leading-6 text-muted-foreground">{project.tagline}</p>

@@ -55,7 +55,7 @@ export function NoteBlockContent({ block }: { block: NoteBlock }) {
   return (
     <div className="overflow-x-auto border-y border-border" tabIndex={0} role="region" aria-label={`Comparison: ${block.headers.join(", ")}`}>
       <table className={`w-full border-collapse text-left text-sm ${block.headers.length > 3 ? "min-w-[900px]" : "min-w-[560px]"}`}>
-        <thead className="bg-surface/80 font-mono text-xs uppercase tracking-wider text-lime">
+        <thead className="bg-surface/80 font-mono text-xs uppercase tracking-wider text-muted-foreground">
           <tr>
             {block.headers.map((header) => (
               <th key={header} scope="col" className="border-b border-border px-4 py-4 font-medium">{header}</th>
@@ -81,8 +81,8 @@ export function NoteBlockContent({ block }: { block: NoteBlock }) {
 export function NoteArticle({ note }: { note: EventNote }) {
   return (
     <article className="min-w-0">
-      {note.takeaway && <div className="border-l-2 border-lime bg-surface/50 px-5 py-5 md:px-7">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">Key takeaway</p>
+      {note.takeaway && <div className="border-l-2 border-border bg-surface/50 px-5 py-5 md:px-7">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Key takeaway</p>
         <p className="mt-3 max-w-3xl text-lg font-medium leading-8 text-foreground">{note.takeaway}</p>
       </div>}
 
@@ -93,7 +93,7 @@ export function NoteArticle({ note }: { note: EventNote }) {
               <span className="font-mono text-xs text-neon">{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <h2 className="text-2xl font-semibold leading-tight text-foreground md:text-3xl">{section.title}</h2>
-                {section.speaker && <p className="mt-2 font-mono text-sm text-amber">{section.speaker}</p>}
+                {section.speaker && <p className="mt-2 font-mono text-sm text-muted-foreground">{section.speaker}</p>}
               </div>
             </div>
             <div className="space-y-7 md:ml-[64px]">

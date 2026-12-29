@@ -17,7 +17,7 @@ export function ProjectNotebook({ sections, title = "Design notebook", intro, co
     <section aria-labelledby="design-notebook-title" className="mt-16 border-t border-border pt-10 md:mt-20 md:pt-14">
       <div className="mb-10 flex flex-wrap items-start justify-between gap-6">
         <div className="min-w-0 flex-1 basis-64">
-          <h2 id="design-notebook-title" className="text-3xl font-semibold">{title}</h2>
+          <h2 id="design-notebook-title" className="text-gradient text-3xl font-semibold">{title}</h2>
           {intro && <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">{intro}</p>}
         </div>
         {controls}

@@ -89,7 +89,7 @@ describe("event notes", () => {
 
   it("records the edited APEX keynote and supplied event cover", () => {
     const note = getEventNote("apex-business-case-competition");
-    expect(note?.date).toBe("MAR 8,2026");
+    expect(note?.date).toBe("MAR 8, 2026");
     expect(note?.sections.map((section) => section.id)).toEqual(["keynote-takeaways"]);
     expect(note?.cover?.src).toBeTruthy();
     expect(note?.cover?.width).toBe(402);

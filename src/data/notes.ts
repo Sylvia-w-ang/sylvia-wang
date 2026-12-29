@@ -49,7 +49,7 @@ const noteEntries: EventNote[] = [
   {
     slug: "apex-business-case-competition",
     cover: noteCovers.apex,
-    date: "MAR 8,2026",
+    date: "MAR 8, 2026",
     title: "APEX Business Case Competition",
     event: "APEX Business Case Competition",
     topics: ["Entrepreneurship", "Business strategy"],
@@ -83,7 +83,7 @@ const noteEntries: EventNote[] = [
   {
     slug: "wegrow-economics-conference",
     cover: noteCovers.wegrow,
-    date: "OCT 17,2026",
+    date: "OCT 17, 2026",
     title: "WEGrow Economics Conference",
     event: "WEGrow Economics Conference",
     host: "UofT Economics Club x Women in Economics",
@@ -158,7 +158,7 @@ const noteEntries: EventNote[] = [
   {
     slug: "public-policy-issues-seminar",
     cover: noteCovers.fraser,
-    date: "OCT 31,2026",
+    date: "OCT 31, 2026",
     title: "Explore Public Policy Issues Vancouver Seminar",
     event: "Explore Public Policy Issues Vancouver Seminar",
     host: "Fraser Institute",
@@ -524,7 +524,7 @@ const noteEntries: EventNote[] = [
   },
   {
     slug: "biomedical-graduate-school",
-    date: "NOV 20,2026",
+    date: "NOV 20, 2026",
     title: "Biomedical Engineering Grad School & Networking Night",
     event: "Biomedical Engineering Grad School & Networking Night",
     host: "Club for Undergraduate Biomedical Engineering",
@@ -631,7 +631,7 @@ const noteEntries: EventNote[] = [
   {
     slug: "utek-networking",
     cover: noteCovers.utek,
-    date: "NOV 22,2026",
+    date: "NOV 22, 2026",
     title: "University of Toronto Engineering Kompetitions Networking",
     event: "University of Toronto Engineering Kompetitions Networking",
     host: "University of Toronto Engineering Kompetitions",
@@ -659,7 +659,7 @@ const noteEntries: EventNote[] = [
   {
     slug: "reading-research-papers",
     cover: noteCovers.researchPaper,
-    date: "NOV 25,2026",
+    date: "NOV 25, 2026",
     title: "How to Read a Research Paper",
     event: "How to Read a Research Paper",
     host: "Club for Undergraduate Biomedical Engineering x Journal Club",

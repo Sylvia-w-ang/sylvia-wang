@@ -102,3 +102,7 @@
 
 - [x] Display every case-study description as a continuous page without paragraph pagination.
 - [x] Verify all case-study sections, project navigation, and desktop/phone layouts.
+
+- [x] Match case-study and note detail pages to the cover style and unify their navigation.
+- [x] Refine note rows/dates, project numbering/light covers, journey labels, and contact action.
+- [x] Verify desktop/phone layouts, both themes, navigation endpoints, and existing tests.

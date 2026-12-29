@@ -1,11 +1,12 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 
 
 import { NoteArticle } from "@/components/note-article";
 import { NoteSectionNav } from "@/components/note-section-nav";
 import { Button } from "@/components/ui/button";
 import { eventNotes, getEventNote } from "@/data/notes";
+import { DetailNavigation } from "@/components/detail-navigation";
 
 export const Route = createFileRoute("/notes_/$slug")({
   loader: ({ params }) => {
@@ -32,24 +33,19 @@ export const Route = createFileRoute("/notes_/$slug")({
 
 function EventNotePage() {
   const note = Route.useLoaderData();
-  const index = eventNotes.findIndex((item) => item.slug === note.slug);
-  const previous = eventNotes[index - 1];
-  const next = eventNotes[index + 1];
+  const navigationItems = eventNotes.map((item) => ({ slug: item.slug, title: item.event }));
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-foreground">
       <header className="relative border-b border-border">
-        <div className="grid-bg absolute inset-0 -z-10" />
         <div className="mx-auto max-w-6xl px-6 pb-14 pt-28 md:pb-20 md:pt-32">
-          <Button asChild variant="link" className="px-0 text-muted-foreground hover:text-neon"><Link to="/" hash="notes">
-            <DirectionalArrow direction="left" /> All notes
-          </Link></Button>
-          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.16em] text-lime">
+          <DetailNavigation kind="notes" slug={note.slug} items={navigationItems} />
+          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
             <span>{note.date}</span>
             <span aria-hidden="true" className="text-border">/</span>
             <span>{note.categories.join(" · ")}</span>
           </div>
-          <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
+          <h1 className="text-gradient mt-6 max-w-4xl text-4xl font-bold leading-[1.1] md:text-6xl">{note.title}</h1>
           {note.host && <p className="mt-4 max-w-3xl font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
             <span className="text-foreground">{note.host}</span>
           </p>}
@@ -68,25 +64,7 @@ function EventNotePage() {
           <NoteArticle note={note} />
         </div>
 
-        <nav aria-label="More event notes" className="mt-20 grid border-y border-border md:grid-cols-2">
-          {previous ? (
-            <Link to="/notes/$slug" params={{ slug: previous.slug }} className="group border-b border-border py-6 pr-6 md:border-b-0 md:border-r">
-              <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground"><DirectionalArrow direction="left" animate /> Previous notes</span>
-              <span className="mt-3 block font-semibold leading-6 transition-colors group-hover:text-neon">{previous.event}</span>
-            </Link>
-          ) : <span className="hidden md:block" />}
-          {next ? (
-            <Link to="/notes/$slug" params={{ slug: next.slug }} className="group py-6 md:pl-6 md:text-right">
-              <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground md:justify-end">Next notes <DirectionalArrow animate /></span>
-              <span className="mt-3 block font-semibold leading-6 transition-colors group-hover:text-neon">{next.event}</span>
-            </Link>
-          ) : (
-            <Link to="/" hash="notes" className="group py-6 md:pl-6 md:text-right">
-              <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground md:justify-end">Back to the notebook <DirectionalArrow animate /></span>
-              <span className="mt-3 block font-semibold transition-colors group-hover:text-neon">Explore all seven events</span>
-            </Link>
-          )}
-        </nav>
+        <div className="mt-16 border-t border-border pt-6"><DetailNavigation kind="notes" slug={note.slug} items={navigationItems} /></div>
       </main>
     </div>
   );
