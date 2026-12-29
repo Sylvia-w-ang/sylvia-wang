@@ -302,7 +302,7 @@ export function SiteFooter() {
 
 const CONTACT_EMAIL = "sylviajh.wang@mail.utoronto.ca";
 
-export function ContactSection() {
+export function ContactSection({ showSkyline = true }: { showSkyline?: boolean }) {
   const [emailName = "", emailHost = ""] = CONTACT_EMAIL.split("@");
   return (
     <>
@@ -350,7 +350,7 @@ export function ContactSection() {
         </Reveal>
       </div>
     </Section>
-    <CityScenes />
+    {showSkyline && <CityScenes />}
     </>
   );
 }

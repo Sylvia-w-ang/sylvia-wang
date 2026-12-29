@@ -108,4 +108,4 @@
 - [x] Verify desktop/phone layouts, both themes, navigation endpoints, and existing tests.
 
 - [x] Remove the separate “Shoot me an email” button and verify the email contact remains available.
-- [ ] Show contact details at the end of Case Studies without a skyline; waiting for the owner's carousel-card versus below-section placement choice.
+- [x] Verify contact details at the bottom of every case-study page without a skyline, keeping the homepage contact and skyline ending unchanged.

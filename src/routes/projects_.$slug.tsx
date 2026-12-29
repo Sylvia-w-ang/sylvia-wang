@@ -85,7 +85,7 @@ function ProjectDetailPage() {
         {project.bilingualNotebook && <BilingualProjectNotebook key={project.slug} notebook={project.bilingualNotebook} />}
         <div className="mt-12 border-t border-border pt-6"><DetailNavigation kind="projects" slug={project.slug} items={projects} /></div>
       </div>
-      <ContactSection />
+      <ContactSection showSkyline={false} />
     </main>
   );
 }
