@@ -328,7 +328,7 @@
 .skills-journey-title { font-size: 22px; font-weight: 600; line-height: 1.25; text-wrap: balance; overflow-wrap: break-word; transition: color 500ms ease; }
 .skills-journey-description { margin-top: 10px; color: var(--muted-foreground); font-size: 16px; line-height: 1.6; }
 .skills-journey-ending { min-height: 280px; display: flex; align-items: center; justify-content: center; padding: 48px 12px; }
-.skills-journey-signoff { font-family: var(--font-handwritten); font-size: clamp(42px, 7vw, 96px); font-weight: 500; line-height: 1.2; text-align: center; color: var(--foreground); }
+.skills-journey-signoff { font-family: var(--font-handwritten); font-size: clamp(42px, 7vw, 96px); font-weight: 500; line-height: 1.2; text-align: center; color: color-mix(in oklab, var(--muted-foreground) 68%, var(--background)); }
 @media (min-width: 768px) {
   .skills-journey-step { min-height: 210px; padding: 36px 48px; }
   .skills-journey-content { width: 68%; }
