@@ -96,3 +96,6 @@
 
 - [x] Align every section with the cover page: softer portrait, matte achievement planet, margin notes, Title Case headings, calmer chrome.
 - [x] Verify the aligned sections on desktop and phone in both themes.
+
+- [x] Theme upgrade: morning gradient and logo surface, portrait cleanup and ambience, solid project cards, clean contact wrapping, Achievements note, dark-mode photo tone.
+- [x] Verify the theme upgrade on desktop and phone in both themes.

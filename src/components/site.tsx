@@ -267,7 +267,7 @@ export function SiteNav() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 bg-background/60 backdrop-blur-xl">
       <div className="relative mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 font-mono text-[10px] min-[380px]:text-xs sm:px-6 sm:text-sm">
-        <Link to="/" hash="top" aria-label="Sylvia Wang home" className="size-8 justify-self-start overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10">
+        <Link to="/" hash="top" aria-label="Sylvia Wang home" className="site-logo size-8 justify-self-start overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-10">
           <img src={sylviaLogo.url} alt="Sylvia Wang logo" width={40} height={40} className="h-full w-full object-contain" />
         </Link>
         <div className="flex items-center gap-3 text-muted-foreground min-[380px]:gap-5 sm:gap-6 md:gap-8">
@@ -300,7 +300,10 @@ export function SiteFooter() {
 
 /* ---------- Contact (shared closing CTA) ---------- */
 
+const CONTACT_EMAIL = "sylviajh.wang@mail.utoronto.ca";
+
 export function ContactSection() {
+  const [emailName = "", emailHost = ""] = CONTACT_EMAIL.split("@");
   return (
     <>
     <Section id="contact" label={"\n"} title="Let's Build Together">
@@ -309,20 +312,20 @@ export function ContactSection() {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Open to internships, research, collaborations, chats...
           </p>
-          <Button asChild size="lg" className="group mt-8 hover:glow"><a href="mailto:sylviajh.wang@mail.utoronto.ca">
+          <Button asChild size="lg" className="group mt-8 hover:glow"><a href={`mailto:${CONTACT_EMAIL}`}>
             Shoot me an email <DirectionalArrow direction="external" animate />
           </a></Button>
         </div>
       </Reveal>
       <div className="contact-cards mt-12 grid gap-4 md:grid-cols-3">
         <Reveal delay={100}>
-          <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-neon/40 bg-neon/10 text-neon">
               <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
             </span>
             <span className="min-w-0">
               <span className="block font-mono text-xs uppercase tracking-widest text-muted-foreground">Email</span>
-              <span className="block truncate font-medium transition-colors group-hover:text-neon">sylviajh.wang@mail.utoronto.ca</span>
+              <span className="block truncate font-medium transition-colors group-hover:text-neon">{emailName}@<wbr />{emailHost}</span>
             </span>
           </a>
         </Reveal>
@@ -333,7 +336,7 @@ export function ContactSection() {
             </span>
             <span className="min-w-0">
               <span className="block font-mono text-xs uppercase tracking-widest text-muted-foreground">LinkedIn</span>
-              <span className="block truncate font-medium transition-colors group-hover:text-lime">linkedin.com/in/wang-sylvia</span>
+              <span className="block truncate font-medium transition-colors group-hover:text-lime">linkedin.com/<wbr />in/wang-sylvia</span>
             </span>
           </a>
         </Reveal>

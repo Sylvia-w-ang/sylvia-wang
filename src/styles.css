@@ -213,6 +213,8 @@
   --constellation-sketch: color-mix(in oklch, var(--amber) 80%, var(--foreground));
   --shadow-constellation-sketch: 0 0 4px color-mix(in oklch, var(--amber) 45%, transparent);
   --gradient-heading: linear-gradient(90deg, var(--neon), var(--amber), var(--lime), var(--neon));
+  --photo-tone: brightness(0.9) sepia(0.12);
+  --portrait-ambience: color-mix(in oklab, var(--neon) 13%, transparent);
 }
 :root { color-scheme: dark; }
 :root[data-theme="morning"] {
@@ -236,7 +238,13 @@
   --surface: oklch(0.96 0.015 85);
   --collage-shadow: 0 12px 24px oklch(0.27 0.035 305 / 15%);
   --scrapbook-shadow: 0 10px 18px color-mix(in oklch, var(--foreground) 18%, transparent);
+  --gradient-heading: linear-gradient(90deg, oklch(0.63 0.17 52), oklch(0.53 0.15 35), oklch(0.56 0.13 8), oklch(0.63 0.17 52));
+  --photo-tone: brightness(1);
+  --portrait-ambience: color-mix(in oklab, var(--neon) 9%, transparent);
 }
+/* Morning: the supplied mark keeps its shape and crown on a softer plum surface. */
+:root[data-theme="morning"] .site-logo { isolation: isolate; background: var(--foreground); }
+:root[data-theme="morning"] .site-logo img { mix-blend-mode: lighten; }
 :root[data-theme="morning"] .logo-track img:not([aria-hidden]) { filter: brightness(0); }
 .sagittarius-chart { color: var(--constellation-chart); }
 .sagittarius-field { color: var(--foreground); }
@@ -572,13 +580,13 @@
 .scrapbook-photo { position: relative; isolation: isolate; overflow: visible; rotate: -1.5deg; }
 .scrapbook-photo:nth-child(even) { rotate: 1.5deg; }
 .scrapbook-photo::before { content: ""; position: absolute; z-index: 3; pointer-events: none; top: -8px; left: 50%; width: clamp(36px, 18%, 72px); height: 18px; background: var(--scrapbook-tape); border: 1px solid var(--scrapbook-tape-edge); opacity: 0.65; transform: translateX(-50%) rotate(-6deg); clip-path: polygon(3% 0, 98% 2%, 96% 25%, 100% 50%, 97% 78%, 99% 100%, 0 97%, 3% 72%, 0 48%, 4% 24%); }
-.scrapbook-photo > img, .scrapbook-photo > video, .scrapbook-photo > a > img { filter: drop-shadow(var(--scrapbook-shadow)); }
+.scrapbook-photo > img, .scrapbook-photo > video, .scrapbook-photo > a > img { filter: var(--photo-tone) drop-shadow(var(--scrapbook-shadow)); }
 .scrapbook-photo > figcaption { font-family: var(--font-handwritten); font-size: 1.125rem; line-height: 1.4; }
 .scrapbook-document { rotate: -0.5deg; }
 .scrapbook-photo.media-collage-frame { rotate: none; }
 .scrapbook-photo.media-collage-frame::before { top: 22px; }
 .project-card-cover.scrapbook-photo { margin: 26px 14px 0; flex-shrink: 0; border-bottom: 0; }
-.project-card-cover.scrapbook-photo > img { background: color-mix(in oklab, var(--foreground) 6%, var(--background)); outline: 1px solid var(--border); filter: brightness(0.92) drop-shadow(var(--scrapbook-shadow)); }
+.project-card-cover.scrapbook-photo > img { background: color-mix(in oklab, var(--foreground) 6%, var(--background)); outline: 1px solid var(--border); filter: var(--photo-tone) drop-shadow(var(--scrapbook-shadow)); }
 /* Quiet handwritten margin notes, matching the cover quotes. */
 .margin-note { width: fit-content; margin: 10px 0 0 4px; font-family: var(--font-handwritten); font-size: clamp(19px, 2.2vw, 28px); line-height: 1.25; color: color-mix(in oklab, var(--muted-foreground) 68%, var(--background)); rotate: -2deg; }
 .notes-filters > button { padding: 4px 10px; font-size: 12px; color: var(--muted-foreground); }
@@ -650,10 +658,16 @@ button.achievement-gallery-photo:focus-visible { outline: 2px solid var(--primar
 .contact-cards a { min-width: 0; background: color-mix(in oklab, var(--background) 92%, var(--surface)); box-shadow: 0 14px 24px color-mix(in oklab, var(--background) 35%, transparent); }
 .contact-cards a > span:first-child { border-color: var(--border); background: transparent; color: var(--muted-foreground); }
 .contact-cards .truncate { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+@media (min-width: 768px) and (max-width: 1099px) {
+  .contact-cards a { gap: 12px; padding: 16px; }
+  .contact-cards a > span:first-child { width: 40px; height: 40px; }
+  .contact-cards .truncate { font-size: 14px; }
+}
 .professional-intro { position: relative; isolation: isolate; padding: 110px 24px 0; max-width: 1440px; margin-inline: auto; background: color-mix(in oklab, var(--background) 88%, transparent); }
 .intro-composition { position: relative; max-width: 1152px; margin-inline: auto; height: clamp(430px, 52vw, 560px); }
+.intro-composition::before { content: ""; position: absolute; z-index: 0; pointer-events: none; left: 50%; bottom: 0; width: min(100%, 820px); height: 92%; transform: translateX(-50%); background: radial-gradient(ellipse closest-side at 50% 50%, var(--portrait-ambience), transparent); }
 .intro-name { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; margin: 0; font-size: clamp(72px, 13.8vw, 172px); font-weight: 700; line-height: 1; letter-spacing: -0.075em; text-align: center; white-space: nowrap; background: var(--gradient-heading); background-size: 300% 100%; background-clip: text; color: transparent; animation: marquee-bg 6s linear infinite; }
-.intro-portrait { position: absolute; z-index: 2; top: clamp(90px, 15vw, 190px); left: 50%; transform: translateX(-50%); width: auto; height: calc(100% - clamp(90px, 15vw, 190px) - 64px); max-width: 50%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 14px 24px color-mix(in oklab, var(--background) 65%, transparent)); }
+.intro-portrait { position: absolute; z-index: 2; top: clamp(90px, 15vw, 190px); left: 50%; transform: translateX(-50%); width: auto; height: calc(100% - clamp(90px, 15vw, 190px) - 64px); max-width: 50%; object-fit: contain; object-position: bottom; }
 .intro-role { position: absolute; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 760px); min-height: 48px; text-align: center; font-size: clamp(13px, 1.5vw, 18px); }
 .intro-role .text-neon { color: var(--muted-foreground); }
 .intro-quotes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }

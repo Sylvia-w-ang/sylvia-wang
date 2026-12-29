@@ -335,7 +335,7 @@ export function ResumeSection() {
         <ExperienceTimeline />
       </Section>
 
-      <Section id="awards" label={"\n"} title="Achievements">
+      <Section id="awards" label={"\n"} title="Achievements" note="milestones along the way">
         <AwardCategories />
         <AchievementGallery />
       </Section>
