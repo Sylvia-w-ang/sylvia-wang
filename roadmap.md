@@ -99,3 +99,6 @@
 
 - [x] Theme upgrade: morning gradient and logo surface, portrait cleanup and ambience, solid project cards, clean contact wrapping, Achievements note, dark-mode photo tone.
 - [x] Verify the theme upgrade on desktop and phone in both themes.
+
+- [x] Display every case-study description as a continuous page without paragraph pagination.
+- [x] Verify all case-study sections, project navigation, and desktop/phone layouts.

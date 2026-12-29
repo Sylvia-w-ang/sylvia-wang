@@ -13,7 +13,7 @@
 - Achievement logos belong in the stat data and render in a fixed-size, unboxed area beside the description to keep tiles aligned without competing with their numbers.
 - Store project summaries and detail sections together with stable slugs; use an unnested dynamic detail route so project pages work independently of the overview without duplicating content.
 - Use the separate project tagline field on overview cards and the formal body and detail sections only on individual project pages, keeping short and long copy independent.
-- Render project detail sections through a keyed paragraph navigator with shared grid sizing so changing paragraphs preserves layout and changing projects resets the selection.
+- Render every project detail section in one continuous vertical article without paragraph pagination, preserving source order and wording so all descriptions are readable by scrolling.
 - Project detail pages share previous/next project navigation at the top and bottom, following the overview order with typed links and disabled endpoints so visitors can browse without returning to the list.
 - Use measured single-line text for the rotating intro role only; fit to container width and reserve the longest role so it stays complete without animation-driven resizing. The tagline under it and card descriptions keep their normal size and wrap instead of shrinking.
 - Present achievements in a pinned scene with a static left-hand planet and an orbiting moon; one category per scroll stop shows all its awards, placed by the pure dome layout from measured heights so tilts stay gentle and overlong lists slide along the dome instead of paging.
