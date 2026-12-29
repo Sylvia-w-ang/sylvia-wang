@@ -20,7 +20,7 @@ export function NotesSection() {
             <h2 className="section-heading text-gradient max-w-4xl">
               My Interdisciplinary Exploration
             </h2>
-            <p className="margin-note">notes from rooms I was curious about</p>
+            <p className="margin-note">some notes</p>
           </Reveal>
         </div>
       </header>
