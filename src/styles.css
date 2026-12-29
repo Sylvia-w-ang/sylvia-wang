@@ -421,13 +421,13 @@
   font-size: 2rem;
   line-height: 1.15;
   font-weight: 700;
-  letter-spacing: 0;
+  letter-spacing: -0.045em;
   text-wrap: balance;
   @media (min-width: 768px) { font-size: 3rem; }
 }
 @keyframes marquee-bg { to { background-position: 300% 0; } }
 @utility glass {
-  background: var(--card); backdrop-filter: blur(14px);
+  background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(14px);
   border: 1px solid var(--border);
 }
 @utility topic-tag {
@@ -481,12 +481,12 @@
 .project-orbit-ring { position: relative; width: var(--orbit-width); height: var(--orbit-height); transform-style: preserve-3d; transform: translateZ(calc(-1 * var(--orbit-radius))); }
 .project-orbit-slot { position: absolute; inset: 0; transform: rotateY(var(--orbit-angle)) translateZ(var(--orbit-radius)); transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
 .project-orbit-stage[data-dragging="true"] .project-orbit-slot { transition: none; }
-.project-orbit-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; color: var(--foreground); background: var(--surface); border: 1px solid color-mix(in oklch, var(--neon) 28%, var(--border)); box-shadow: 0 24px 65px -20px color-mix(in oklch, var(--background) 90%, transparent); transition: border-color 300ms, box-shadow 300ms; }
-.project-orbit-slot[data-active="true"] .project-orbit-card, .project-orbit-card:hover { border-color: var(--neon); box-shadow: 0 24px 65px -20px var(--background), 0 0 35px -12px color-mix(in oklch, var(--neon) 65%, transparent); }
+.project-orbit-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; color: var(--foreground); background: color-mix(in oklab, var(--background) 92%, var(--surface)); border: 1px solid var(--border); box-shadow: 0 14px 24px color-mix(in oklab, var(--background) 65%, transparent); transition: border-color 300ms, box-shadow 300ms; }
+.project-orbit-slot[data-active="true"] .project-orbit-card, .project-orbit-card:hover { border-color: color-mix(in oklab, var(--neon) 45%, var(--border)); box-shadow: 0 20px 36px color-mix(in oklab, var(--background) 75%, transparent); }
 .project-orbit-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 5px; }
 .project-card-cover { border-bottom: 1px solid var(--border); }
 .project-orbit-number { position: absolute; top: 12px; left: 12px; padding: 5px 8px; color: var(--neon); background: var(--background); border: 1px solid var(--border); }
-.project-orbit-floor { position: absolute; bottom: 32px; left: 8%; width: 84%; height: 170px; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in oklch, var(--neon) 14%, transparent), transparent 70%); transform: rotateX(58deg); pointer-events: none; }
+.project-orbit-floor { position: absolute; bottom: 32px; left: 8%; width: 84%; height: 170px; opacity: 0.35; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in oklch, var(--neon) 14%, transparent), transparent 70%); transform: rotateX(58deg); pointer-events: none; }
 .project-orbit-floor span { position: absolute; inset: 0; border: 1px solid color-mix(in oklch, var(--neon) 25%, transparent); border-radius: 50%; }
 .project-orbit-floor span:nth-child(2) { inset: 18%; border-color: color-mix(in oklch, var(--lime) 20%, transparent); }
 .project-orbit-floor span:nth-child(3) { inset: 36%; }
@@ -649,6 +649,13 @@ button.achievement-gallery-photo:focus-visible { outline: 2px solid var(--primar
 }
 
 /* A single editorial opening: quiet quotes, oversized name, and an unboxed portrait. */
+.portfolio-section { padding-block: clamp(64px, 7.5vw, 96px); }
+.portfolio-section-content { margin-top: clamp(32px, 4vw, 48px); }
+.portfolio-section-heading { padding-top: clamp(64px, 7.5vw, 96px); padding-bottom: clamp(32px, 4vw, 48px); }
+.portfolio-section-bottom { padding-bottom: clamp(64px, 7.5vw, 96px); }
+.contact-cards a { min-width: 0; background: color-mix(in oklab, var(--background) 92%, var(--surface)); box-shadow: 0 14px 24px color-mix(in oklab, var(--background) 35%, transparent); }
+.contact-cards a > span:first-child { border-color: var(--border); background: transparent; color: var(--muted-foreground); }
+.contact-cards .truncate { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .professional-intro { position: relative; isolation: isolate; padding: 110px 24px 0; max-width: 1440px; margin-inline: auto; background: color-mix(in oklab, var(--background) 88%, transparent); }
 .intro-composition { position: relative; max-width: 1152px; margin-inline: auto; height: clamp(430px, 52vw, 560px); }
 .intro-name { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; margin: 0; font-size: clamp(72px, 13.8vw, 172px); font-weight: 700; line-height: 1; letter-spacing: -0.075em; text-align: center; white-space: nowrap; background: var(--gradient-heading); background-size: 300% 100%; background-clip: text; color: transparent; animation: marquee-bg 6s linear infinite; }

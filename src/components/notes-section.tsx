@@ -15,20 +15,16 @@ export function NotesSection() {
   return (
     <div id="notes" className="relative scroll-mt-16 overflow-x-hidden text-foreground">
       <header className="relative">
-        <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-6xl px-6 pb-12 pt-20 md:pb-14 md:pt-24">
+        <div className="portfolio-section-heading mx-auto max-w-6xl px-6">
           <Reveal>
-            <p className="font-mono text-sm text-lime">{"\n"}</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h2 className="section-heading mt-4 max-w-4xl">
-              My <span className="text-gradient">interdisciplinary exploration</span>
+            <h2 className="section-heading text-gradient max-w-4xl">
+              My interdisciplinary exploration
             </h2>
           </Reveal>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 pb-28">
+      <main className="portfolio-section-bottom mx-auto max-w-6xl px-6">
         <section aria-label="Find notes" className="mb-12">
           <div className="flex flex-wrap gap-2" aria-label="Filter notes by topic">
             {noteCategories.map((item) => (
@@ -62,10 +58,10 @@ export function NotesSection() {
                   <img src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} loading="lazy" className={`aspect-video w-full object-contain md:aspect-[4/3] ${note.cover.className}`} />
                 </div>}
                 <div className={`col-start-1 min-w-0 ${note.cover ? "row-start-2" : "row-start-1"} md:row-start-1`}>
-                  <div className="mb-3 font-mono text-xs uppercase tracking-wider text-lime">{note.date}</div>
+                  <div className="mb-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">{note.date}</div>
                   <h2 className="max-w-3xl text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl">{note.event}</h2>
                   <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{note.topics.join(" · ")}</p>
-                  <div className="mt-3 font-mono text-xs text-amber">
+                  <div className="mt-3 font-mono text-xs text-muted-foreground">
                     <span>{note.categories.join(" · ")}</span>
                   </div>
                 </div>

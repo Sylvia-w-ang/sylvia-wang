@@ -201,7 +201,7 @@ export function Tilt({ children, className = "" }: { children: ReactNode; classN
   };
   return (
     <div ref={ref} onMouseMove={move} onMouseLeave={() => (ref.current!.style.transform = "")}
-      className={`group relative overflow-hidden rounded-2xl glass transition-transform duration-200 ease-out hover:glow ${className}`}>
+      className={`group relative overflow-hidden rounded-none glass transition-transform duration-200 ease-out ${className}`}>
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
         style={{ background: "radial-gradient(400px circle at var(--mx) var(--my), color-mix(in oklab, var(--neon) 18%, transparent), transparent 60%)" }} />
       {children}
@@ -213,12 +213,12 @@ export function Tilt({ children, className = "" }: { children: ReactNode; classN
 
 export function Section({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+    <section id={id} className="portfolio-section mx-auto max-w-6xl px-6">
       <Reveal>
-        <p className="font-mono text-sm text-lime">{label}</p>
-        <h2 className="section-heading text-gradient mt-4">{title}</h2>
+        {label.trim() && <p className="mb-4 font-mono text-sm text-muted-foreground">{label}</p>}
+        <h2 className="section-heading text-gradient">{title}</h2>
       </Reveal>
-      <div className="mt-14">{children}</div>
+      <div className="portfolio-section-content">{children}</div>
     </section>
   );
 }
@@ -302,7 +302,7 @@ export function SiteFooter() {
 export function ContactSection() {
   return (
     <>
-    <Section id="contact" label={"\n"} title="Let's build together.">
+    <Section id="contact" label={"\n"} title="Let's build together">
       <Reveal>
         <div className="text-center">
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -313,7 +313,7 @@ export function ContactSection() {
           </a></Button>
         </div>
       </Reveal>
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
+      <div className="contact-cards mt-12 grid gap-4 xl:grid-cols-3">
         <Reveal delay={100}>
           <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-neon/40 bg-neon/10 text-neon">

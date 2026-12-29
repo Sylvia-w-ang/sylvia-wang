@@ -90,3 +90,6 @@
 
 - [x] Unify project, résumé, gallery, and note photos with a restrained scrapbook style.
 - [x] Verify photo presentation and existing controls on desktop and phone in both themes.
+
+- [x] Unify section rhythm, typography, and quiet surfaces with the professional cover page.
+- [x] Verify the unified presentation and existing navigation on desktop and phone in both themes.

@@ -322,26 +322,11 @@ export function ExperienceTimeline() {
 export function ResumeSection() {
   return (
     <div id="resume" className="relative scroll-mt-16 overflow-x-clip text-foreground">
-      <header className="relative">
-        <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="mx-auto w-full max-w-6xl px-6 pb-8 pt-20 md:pt-24">
-          <Reveal>
-            <p className="font-mono text-sm text-lime">{"\n"}</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h2 className="section-heading mt-4">
-              {"\n"}
-            </h2>
-          </Reveal>
-        </div>
-      </header>
-
-      <section id="skills" className="mx-auto max-w-6xl px-6 pb-8 pt-8">
+      <section id="skills" className="portfolio-section mx-auto max-w-6xl px-6">
         <Reveal>
-          <p className="font-mono text-sm text-lime">{"\n"}</p>
-          <h2 className="section-heading text-gradient mt-4">Engineering Journey</h2>
+          <h2 className="section-heading text-gradient">Engineering Journey</h2>
         </Reveal>
-        <div className="mt-8">
+        <div className="portfolio-section-content">
           <SkillCategories />
         </div>
       </section>

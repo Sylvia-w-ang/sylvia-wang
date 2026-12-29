@@ -50,13 +50,11 @@ export function ProjectsSection() {
   };
 
   return (
-    <section id="projects" aria-label="Selected work" className="project-exhibition relative scroll-mt-20 overflow-x-clip py-16 text-foreground md:py-20">
+    <section id="projects" aria-label="Selected work" className="project-exhibition portfolio-section relative scroll-mt-20 overflow-x-clip text-foreground">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Reveal><p className="font-mono text-sm text-lime">{"\n"}</p></Reveal>
-            <Reveal delay={100}><h2 className="section-heading mt-4"><span className="text-gradient">Case Studies</span></h2></Reveal>
-            <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">{"\n"}</p>
+            <Reveal><h2 className="section-heading text-gradient">Case Studies</h2></Reveal>
           </div>
           <div className="flex items-center gap-2" aria-label="Project orbit controls">
             <Button variant="outline" size="icon" aria-label="Previous project" onClick={() => select(active - 1)}><DirectionalArrow direction="left" /></Button>
@@ -121,7 +119,7 @@ export function ProjectsSection() {
                 </div>
                 <div className="flex min-h-0 flex-1 flex-col p-5">
                   <h3 className="text-xl font-semibold leading-tight group-hover:text-neon">{project.title}</h3>
-                  {project.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-lime">{project.sub}</p>}
+                  {project.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">{project.sub}</p>}
                   <p className="mt-4 text-sm leading-6 text-muted-foreground">{project.tagline}</p>
                   {project.award && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{project.award}</p>}
                   <span className="mt-auto flex items-center justify-between border-t border-border pt-3 font-mono text-xs text-neon">VIEW CASE STUDY<DirectionalArrow animate /></span>
