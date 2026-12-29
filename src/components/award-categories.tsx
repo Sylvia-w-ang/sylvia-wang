@@ -4,8 +4,8 @@ import { awardCategories } from "@/data/awards";
 import { MediaCollage } from "@/components/media-collage";
 
 const EDGE = 0.85; // how far round the dome the outermost award sits
-const MAX_TILT = 14;
-const MIN_TILT = 6;
+const MAX_TILT = 8;
+const MIN_TILT = 4;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 

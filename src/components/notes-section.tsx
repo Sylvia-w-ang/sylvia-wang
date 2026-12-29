@@ -18,15 +18,16 @@ export function NotesSection() {
         <div className="portfolio-section-heading mx-auto max-w-6xl px-6">
           <Reveal>
             <h2 className="section-heading text-gradient max-w-4xl">
-              My interdisciplinary exploration
+              My Interdisciplinary Exploration
             </h2>
+            <p className="margin-note">notes from rooms I was curious about</p>
           </Reveal>
         </div>
       </header>
 
       <main className="portfolio-section-bottom mx-auto max-w-6xl px-6">
         <section aria-label="Find notes" className="mb-12">
-          <div className="flex flex-wrap gap-2" aria-label="Filter notes by topic">
+          <div className="notes-filters flex flex-wrap gap-1.5" aria-label="Filter notes by topic">
             {noteCategories.map((item) => (
               <Button variant="topic"
                 key={item}

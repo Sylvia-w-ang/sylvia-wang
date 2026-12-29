@@ -93,3 +93,6 @@
 
 - [x] Unify section rhythm, typography, and quiet surfaces with the professional cover page.
 - [x] Verify the unified presentation and existing navigation on desktop and phone in both themes.
+
+- [x] Align every section with the cover page: softer portrait, matte achievement planet, margin notes, Title Case headings, calmer chrome.
+- [x] Verify the aligned sections on desktop and phone in both themes.

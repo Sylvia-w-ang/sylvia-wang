@@ -331,7 +331,7 @@ export function ResumeSection() {
         </div>
       </section>
 
-      <Section id="experience" label={"\n"} title="Experience">
+      <Section id="experience" label={"\n"} title="Experience" note="where I learned by doing">
         <ExperienceTimeline />
       </Section>
 

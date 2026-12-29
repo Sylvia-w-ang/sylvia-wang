@@ -54,7 +54,7 @@ export function ProjectsSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Reveal><h2 className="section-heading text-gradient">Case Studies</h2></Reveal>
+            <Reveal><h2 className="section-heading text-gradient">Case Studies</h2><p className="margin-note">things I built, tested, and rebuilt</p></Reveal>
           </div>
           <div className="flex items-center gap-2" aria-label="Project orbit controls">
             <Button variant="outline" size="icon" aria-label="Previous project" onClick={() => select(active - 1)}><DirectionalArrow direction="left" /></Button>
@@ -100,7 +100,6 @@ export function ProjectsSection() {
         }}
         onPointerCancel={() => { drag.current = null; setHeld(false); }}
         onClickCapture={(event) => { if (dragged.current) { event.preventDefault(); event.stopPropagation(); dragged.current = false; } }}>
-        <div className="project-orbit-floor" aria-hidden="true"><span /><span /><span /></div>
         <div className="project-orbit-ring">
           {projects.map((project, index) => {
             const rotation = angle + index * step;

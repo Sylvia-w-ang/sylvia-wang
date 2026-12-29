@@ -486,10 +486,6 @@
 .project-orbit-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 5px; }
 .project-card-cover { border-bottom: 1px solid var(--border); }
 .project-orbit-number { position: absolute; top: 12px; left: 12px; padding: 5px 8px; color: var(--neon); background: var(--background); border: 1px solid var(--border); }
-.project-orbit-floor { position: absolute; bottom: 32px; left: 8%; width: 84%; height: 170px; opacity: 0.35; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in oklch, var(--neon) 14%, transparent), transparent 70%); transform: rotateX(58deg); pointer-events: none; }
-.project-orbit-floor span { position: absolute; inset: 0; border: 1px solid color-mix(in oklch, var(--neon) 25%, transparent); border-radius: 50%; }
-.project-orbit-floor span:nth-child(2) { inset: 18%; border-color: color-mix(in oklch, var(--lime) 20%, transparent); }
-.project-orbit-floor span:nth-child(3) { inset: 36%; }
 .project-orbit-choice[aria-pressed="true"] { color: var(--neon); background: color-mix(in oklch, var(--neon) 10%, var(--surface)); border-color: var(--neon); }
 @media (max-width: 639px) {
   .project-exhibition { --orbit-width: min(290px, calc(100vw - 64px)); --orbit-height: 475px; --orbit-radius: 480px; }
@@ -514,7 +510,7 @@
 .city-landmark-lines { fill: none; stroke: color-mix(in oklch, var(--lime) 70%, var(--neon)); stroke-width: 0.65; }
 .city-shoreline { fill: var(--background); stroke: color-mix(in oklch, var(--neon) 28%, transparent); stroke-width: 0.7; }
 .city-facade-shadow { fill: color-mix(in oklch, var(--neon) 7%, var(--background)); stroke: none; }
-.city-windows { fill: var(--lime); stroke: none; }
+.city-windows { fill: var(--lime); stroke: none; opacity: 0.5; }
 .city-mountain-ridges { fill: none; stroke: color-mix(in oklch, var(--amber) 14%, transparent); stroke-width: 0.7; }
 .city-annotation-leader, .city-annotation-rays { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .city-annotation-leader { opacity: 0.6; }
@@ -549,18 +545,12 @@
 .achievement-scene { position: sticky; top: 80px; height: calc(100svh - 80px); min-height: 550px; }
 .achievement-scene-heading { position: absolute; left: 0; top: 12px; width: 24%; z-index: 2; }
 .achievement-planet { position: absolute; left: 14%; top: calc(50% - 26px); width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); }
-.achievement-halo { position: absolute; inset: 9%; border-radius: 50%; background: radial-gradient(closest-side, transparent 72%, color-mix(in oklab, var(--neon) 38%, transparent) 80%, color-mix(in oklab, var(--amber) 14%, transparent) 90%, transparent 100%); filter: blur(8px); animation: achievement-halo 5s ease-in-out infinite alternate; }
-.achievement-globe { position: absolute; inset: 16%; z-index: 2; border-radius: 50%; overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 24%, color-mix(in oklab, var(--foreground) 34%, transparent), transparent 26%),
-    radial-gradient(circle at 36% 30%, color-mix(in oklab, var(--neon) 92%, var(--amber)), color-mix(in oklab, var(--neon) 55%, var(--background)) 42%, color-mix(in oklab, var(--amber) 18%, var(--background)) 72%, var(--background) 100%);
-  box-shadow: inset -30px -26px 54px color-mix(in oklab, var(--background) 94%, transparent), inset 2px 2px 3px color-mix(in oklab, var(--foreground) 45%, transparent), 0 0 0 1px color-mix(in oklab, var(--neon) 55%, transparent), 0 0 42px color-mix(in oklab, var(--neon) 34%, transparent), 0 0 120px color-mix(in oklab, var(--neon) 14%, transparent); }
-.achievement-globe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 78% 82%, color-mix(in oklab, var(--lime) 22%, transparent), transparent 38%); mix-blend-mode: screen; }
-.achievement-orbit-ring { position: absolute; inset: 29% -5%; z-index: 1; border: 1px solid color-mix(in oklab, var(--lime) 70%, transparent); border-radius: 50%; transform: rotate(-28deg); box-shadow: 0 0 10px color-mix(in oklab, var(--lime) 28%, transparent); }
+.achievement-halo { position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--neon) 10%, transparent) 70%, transparent 100%); }
+.achievement-globe { position: absolute; inset: 16%; z-index: 2; border-radius: 50%; overflow: hidden; background: linear-gradient(150deg, color-mix(in oklab, var(--neon) 62%, var(--background)), color-mix(in oklab, var(--neon) 26%, var(--background)) 78%); box-shadow: 0 0 0 1px color-mix(in oklab, var(--neon) 40%, transparent); }
+.achievement-orbit-ring { position: absolute; inset: 29% -5%; z-index: 1; border: 1px solid color-mix(in oklab, var(--muted-foreground) 55%, transparent); border-radius: 50%; transform: rotate(-28deg); }
 .achievement-orbit-ring-front { z-index: 3; clip-path: inset(50% -12px -12px -12px); }
 .achievement-moon-orbit { position: absolute; inset: 29% -5%; z-index: var(--moon-depth, 4); transform: rotate(-28deg); pointer-events: none; }
-.achievement-moon { position: absolute; left: calc(50% + cos(var(--moon-angle)) * 50%); top: calc(50% + sin(var(--moon-angle)) * 50%); width: 7%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(calc(0.95 + sin(var(--moon-angle)) * 0.3)); background: radial-gradient(circle at 32% 28%, var(--foreground), var(--lime) 38%, color-mix(in oklab, var(--lime) 25%, var(--background)) 100%); box-shadow: 0 0 14px color-mix(in oklab, var(--lime) 70%, transparent), 0 0 34px color-mix(in oklab, var(--lime) 28%, transparent); }
-@keyframes achievement-halo { from { opacity: 0.65; transform: scale(0.98); } to { opacity: 1; transform: scale(1.04); } }
+.achievement-moon { position: absolute; left: calc(50% + cos(var(--moon-angle)) * 50%); top: calc(50% + sin(var(--moon-angle)) * 50%); width: 7%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(calc(0.95 + sin(var(--moon-angle)) * 0.3)); background: color-mix(in oklab, var(--lime) 70%, var(--background)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--lime) 45%, transparent); }
 .achievement-awards { position: absolute; inset: 0 0 52px; margin: 0; animation: achievement-arrive 450ms ease both; }
 .achievement-award { position: absolute; left: 0; top: 0; width: fit-content; max-width: var(--award-max, 60%); transform-origin: left center; will-change: transform; }
 .achievement-award-heading { font-size: 11px; line-height: 16px; letter-spacing: 0.04em; }
@@ -587,7 +577,11 @@
 .scrapbook-document { rotate: -0.5deg; }
 .scrapbook-photo.media-collage-frame { rotate: none; }
 .scrapbook-photo.media-collage-frame::before { top: 22px; }
-.project-card-cover.scrapbook-photo { margin: 14px 12px 0; flex-shrink: 0; }
+.project-card-cover.scrapbook-photo { margin: 26px 14px 0; flex-shrink: 0; border-bottom: 0; }
+.project-card-cover.scrapbook-photo > img { background: color-mix(in oklab, var(--foreground) 6%, var(--background)); outline: 1px solid var(--border); filter: brightness(0.92) drop-shadow(var(--scrapbook-shadow)); }
+/* Quiet handwritten margin notes, matching the cover quotes. */
+.margin-note { width: fit-content; margin: 10px 0 0 4px; font-family: var(--font-handwritten); font-size: clamp(19px, 2.2vw, 28px); line-height: 1.25; color: color-mix(in oklab, var(--muted-foreground) 68%, var(--background)); rotate: -2deg; }
+.notes-filters > button { padding: 4px 10px; font-size: 12px; color: var(--muted-foreground); }
 .project-media-collage { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: clamp(24px, 3vw, 40px); align-items: center; padding: 24px 12px; }
 .project-media-collage > figure:first-child { grid-column: 1 / 3; }
 .project-media-collage > figure:nth-child(2) { grid-column: 1; grid-row: 2; align-self: start; }

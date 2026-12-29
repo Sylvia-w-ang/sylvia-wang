@@ -211,12 +211,13 @@ export function Tilt({ children, className = "" }: { children: ReactNode; classN
 
 /* ---------- Section shell ---------- */
 
-export function Section({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
+export function Section({ id, label, title, note, children }: { id: string; label: string; title: string; note?: string; children: ReactNode }) {
   return (
     <section id={id} className="portfolio-section mx-auto max-w-6xl px-6">
       <Reveal>
         {label.trim() && <p className="mb-4 font-mono text-sm text-muted-foreground">{label}</p>}
         <h2 className="section-heading text-gradient">{title}</h2>
+        {note && <p className="margin-note">{note}</p>}
       </Reveal>
       <div className="portfolio-section-content">{children}</div>
     </section>
@@ -302,7 +303,7 @@ export function SiteFooter() {
 export function ContactSection() {
   return (
     <>
-    <Section id="contact" label={"\n"} title="Let's build together">
+    <Section id="contact" label={"\n"} title="Let's Build Together">
       <Reveal>
         <div className="text-center">
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -313,7 +314,7 @@ export function ContactSection() {
           </a></Button>
         </div>
       </Reveal>
-      <div className="contact-cards mt-12 grid gap-4 xl:grid-cols-3">
+      <div className="contact-cards mt-12 grid gap-4 md:grid-cols-3">
         <Reveal delay={100}>
           <a href="mailto:sylviajh.wang@mail.utoronto.ca" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-neon/40 bg-neon/10 text-neon">

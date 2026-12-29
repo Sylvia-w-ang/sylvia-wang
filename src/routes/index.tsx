@@ -14,7 +14,7 @@ import { SingleLineText } from "@/components/single-line-text";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResumeSection } from "@/components/resume-section";
 import { NotesSection } from "@/components/notes-section";
-import sylviaCutout from "@/assets/sylvia-cutout.png.asset.json";
+import sylviaCutout from "@/assets/sylvia-portrait.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,7 +54,7 @@ function Typer() {
     }, !del && t === full ? 1600 : del ? 35 : 70);
     return () => clearTimeout(id);
   }, [t, del, i]);
-  return <span className="block font-mono text-neon"><SingleLineText text={`> ${roles.reduce((longest, role) => role.length > longest.length ? role : longest, "")}▋`}>{"> "}{t}<span className="animate-blink">▋</span></SingleLineText></span>;
+  return <span className="block font-mono text-neon"><SingleLineText text={`${roles.reduce((longest, role) => role.length > longest.length ? role : longest, "")}▋`}>{t}<span className="animate-blink">▋</span></SingleLineText></span>;
 }
 
 function LogoTicker() {
@@ -106,7 +106,7 @@ function Home() {
         <div className="intro-composition">
           <h1 className="intro-name">Sylvia Wang</h1>
           <IntroQuotes />
-          <img src={sylviaCutout.url} alt="Portrait of Sylvia Wang" width={543} height={614} fetchPriority="high" className="intro-portrait" />
+          <img src={sylviaCutout.url} alt="Portrait of Sylvia Wang" width={527} height={595} fetchPriority="high" className="intro-portrait" />
           <div className="intro-role"><Typer /></div>
         </div>
         <LogoTicker />
