@@ -87,3 +87,6 @@
 - [x] Replace T-nav summaries with the exact README content in a continuous one-page project section; verify all sections, tables, commands, and responsive layouts.
 
 - [x] Merge the opening into a professional portrait composition with background quotes and organization ticker; verify desktop, phone, and both themes.
+
+- [x] Unify project, résumé, gallery, and note photos with a restrained scrapbook style.
+- [x] Verify photo presentation and existing controls on desktop and phone in both themes.

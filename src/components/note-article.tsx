@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 export function NoteBlockContent({ block }: { block: NoteBlock }) {
   if (block.type === "image") {
     return (
-      <figure className="max-w-3xl">
+      <figure className="scrapbook-photo scrapbook-document max-w-3xl">
         <a href={block.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${block.alt}`} title="Open full-size image"
-          className="group relative block overflow-hidden border border-border transition-colors hover:border-neon/60 focus-visible:outline-2 focus-visible:outline-neon">
-          <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async" className="block h-auto w-full" />
+          className="group relative block focus-visible:outline-2 focus-visible:outline-neon">
+          <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async" className="block h-auto w-full object-contain" />
           <span aria-hidden="true" className="absolute right-3 top-3 flex size-8 items-center justify-center border border-border bg-background/90 text-neon transition-colors group-hover:bg-surface"><Maximize2 className="size-4" /></span>
         </a>
         <figcaption className="mt-3 border-l border-neon/40 pl-3 text-xs leading-5 text-muted-foreground">{block.alt}</figcaption>

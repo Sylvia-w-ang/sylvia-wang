@@ -277,13 +277,13 @@ export function ExperienceTimeline() {
                   className="flow-root space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8"
                 >
                   {e.photo && (
-                    <figure className="float-right mb-3 ml-5 w-[28%] max-w-[180px]">
+                    <figure className="scrapbook-photo float-right mb-3 ml-5 w-[28%] max-w-[180px]">
                       <a
                         href={e.photo.src}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="View Creative Destruction Lab photo full size"
-                        className="block border border-border p-1 focus-visible:outline-2 focus-visible:outline-neon"
+                        className="block focus-visible:outline-2 focus-visible:outline-neon"
                       >
                         <img
                           src={e.photo.src}
@@ -291,7 +291,7 @@ export function ExperienceTimeline() {
                           width={2000}
                           height={1500}
                           loading="lazy"
-                          className="aspect-[4/3] w-full object-cover"
+                          className="aspect-[4/3] w-full object-contain"
                         />
                       </a>
                     </figure>

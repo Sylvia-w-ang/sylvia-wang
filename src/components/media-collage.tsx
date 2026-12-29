@@ -32,7 +32,7 @@ function DraggableFrame({ children, label, className }: { children: ReactNode; l
   }
 
   return (
-    <div ref={frame} className={`${className} media-collage-frame`} data-dragging={active} style={{ translate: `${position.x}px ${position.y}px` }}
+    <div ref={frame} className={`${className} media-collage-frame scrapbook-photo`} data-dragging={active} style={{ translate: `${position.x}px ${position.y}px` }}
       onPointerDown={start}
       onPointerMove={event => {
         const current = drag.current;

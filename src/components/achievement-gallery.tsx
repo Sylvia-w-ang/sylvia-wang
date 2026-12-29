@@ -48,7 +48,7 @@ export function AchievementGallery() {
             <div className="achievement-gallery-track">
               <div className="achievement-gallery-group">
                 {collection.photos.map((photo) => (
-                  <button key={photo.src} type="button" className="achievement-gallery-photo" style={{ aspectRatio: `${photo.width} / ${photo.height}` }} aria-label={`View ${photo.label}`} onClick={() => setSelected(photo)}>
+                  <button key={photo.src} type="button" className="achievement-gallery-photo scrapbook-photo" style={{ aspectRatio: `${photo.width} / ${photo.height}` }} aria-label={`View ${photo.label}`} onClick={() => setSelected(photo)}>
                     <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" draggable={false} />
                   </button>
                 ))}
