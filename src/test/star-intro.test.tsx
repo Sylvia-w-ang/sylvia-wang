@@ -4,16 +4,10 @@ import { StarIntro } from "@/components/star-intro";
 
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
-describe("Star entrance", () => {
+describe("Signature entrance", () => {
   function prepare() {
     vi.useFakeTimers();
-    const ctx = {
-      setTransform: vi.fn(), clearRect: vi.fn(), beginPath: vi.fn(),
-      arc: vi.fn(), fill: vi.fn(), moveTo: vi.fn(), lineTo: vi.fn(), stroke: vi.fn(),
-    } as unknown as CanvasRenderingContext2D;
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctx);
     vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
-    return ctx;
   }
 
   it("automatically completes even when animation frames do not run and restores scrolling", () => {
@@ -21,7 +15,7 @@ describe("Star entrance", () => {
     const done = vi.fn();
     const view = render(<StarIntro onComplete={done} />);
     expect(document.body.style.overflow).toBe("hidden");
-    act(() => vi.advanceTimersByTime(2449));
+    act(() => vi.advanceTimersByTime(4199));
     expect(done).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(done).toHaveBeenCalledOnce();
@@ -40,18 +34,27 @@ describe("Star entrance", () => {
     expect(done).toHaveBeenCalledOnce();
   });
 
-  it("keeps the brief entrance free of constellation and zodiac tracing", () => {
-    const ctx = prepare();
+  it("draws the supplied signature in pen order, holds it, and fades into the site", () => {
+    prepare();
     let callback: FrameRequestCallback | undefined;
     vi.spyOn(window, "requestAnimationFrame").mockImplementation(next => { callback = next; return 1; });
     const start = performance.now();
     const view = render(<StarIntro onComplete={vi.fn()} />);
-    act(() => callback?.(start + 1000));
-    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "swirl");
-    expect(ctx.stroke).not.toHaveBeenCalled();
-    expect(view.container.querySelector("svg")).toBeNull();
-    act(() => callback?.(start + 2000));
+    const paths = screen.getByRole("img", { name: "Sylvia Wang’s handwritten signature" }).querySelectorAll("path");
+    act(() => callback?.(start + 600));
+    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "signing");
+    expect(Number(paths[0]?.style.strokeDashoffset)).toBeGreaterThan(0);
+    expect(Number(paths[0]?.style.strokeDashoffset)).toBeLessThan(1);
+    expect(paths[1]?.style.opacity).toBe("0");
+    act(() => callback?.(start + 3200));
+    expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "hold");
+    paths.forEach(path => expect(path.style.strokeDashoffset).toBe("0"));
+    expect(screen.getByTestId("star-intro").style.opacity).toBe("1");
+    act(() => callback?.(start + 3800));
     expect(screen.getByTestId("star-intro")).toHaveAttribute("data-phase", "reveal");
+    expect(Number(screen.getByTestId("star-intro").style.opacity)).toBeGreaterThan(0);
+    expect(Number(screen.getByTestId("star-intro").style.opacity)).toBeLessThan(1);
+    expect(view.container.querySelector("canvas")).toBeNull();
     view.unmount();
   });
 });

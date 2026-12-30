@@ -1,134 +1,68 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
-const FLIGHT_MS = 1800;
-const FADE_MS = 650;
+const SIGN_MS = 3000;
+const HOLD_MS = 450;
+const FADE_MS = 750;
 
-/** A tilted spiral in world space, projected through a moving perspective camera. */
+// Pen-order centerlines traced from Sylvia's supplied signature, not a font substitute.
+const strokes = [
+  { start: 120, duration: 850, d: "M324 180 C342 149 370 103 358 103 C344 95 296 148 280 175 C255 218 331 190 413 213 C466 227 485 248 426 282 C366 315 222 369 214 362 C192 347 283 282 371 253 C472 218 641 196 795 182" },
+  { start: 1010, duration: 80, d: "M469 196 L470 196" },
+  { start: 1140, duration: 680, d: "M477 114 C476 146 475 191 490 205 C512 225 525 180 536 159 C550 143 550 181 579 178 C596 171 603 126 601 88 C600 58 584 38 565 21" },
+  { start: 1860, duration: 330, d: "M648 134 C622 127 611 132 609 150 C604 170 613 179 627 178 C642 176 647 157 648 142 C651 168 659 186 673 194" },
+  { start: 2220, duration: 280, d: "M684 160 C682 139 682 112 692 104 C706 91 706 131 706 155 L706 204" },
+  { start: 2540, duration: 450, d: "M759 121 C735 107 735 125 740 136 C746 146 768 141 764 169 C755 217 685 253 634 272 C597 286 587 277 627 247 C707 187 849 123 950 70" },
+] as const;
+
+/** A real pen-order signature, followed by a quiet dissolve into the portfolio. */
 export function StarIntro({ onComplete }: { onComplete: () => void }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
+  const signatureRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
     const layer = layerRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !layer || !ctx) {
-      onComplete();
-      return;
-    }
-    let width = 0,
-      height = 0,
-      frame = 0;
+    const signature = signatureRef.current;
+    if (!layer || !signature) return;
+    const paths = signature.querySelectorAll<SVGPathElement>("path");
     const start = performance.now();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const stars = Array.from({ length: innerWidth < 640 ? 650 : 1100 }, (_, index) => {
-      const radius = 0.08 + Math.pow(Math.random(), 0.65) * 3.5;
-      return {
-        radius,
-        angle: ((index % 4) * Math.PI) / 2 + radius * 1.7 + (Math.random() - 0.5) * 0.55,
-        height: (Math.random() - 0.5) * (0.16 + radius * 0.18),
-        size: 0.4 + Math.random() * 1.3,
-        phase: Math.random() * Math.PI * 2,
-        color: index % 5,
-      };
-    });
-    let colors: string[] = [];
-    const palette = () => {
-      const style = getComputedStyle(document.documentElement);
-      colors = ["--foreground", "--lime", "--amber", "--neon", "--foreground"].map((token) =>
-        style.getPropertyValue(token).trim(),
-      );
-    };
-    const resize = () => {
-      width = innerWidth;
-      height = innerHeight;
-      const ratio = Math.min(devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    };
+    let frame = 0;
     const draw = (now: number) => {
       const elapsed = now - start;
-      const time = elapsed / 1000;
-      const entrance = Math.min(1, elapsed / 450);
-      const focal = Math.min(width, height) * 0.7;
-      ctx.clearRect(0, 0, width, height);
-      const projected = stars
-        .map((star, index) => {
-          const angle = star.angle + time * (0.55 + 0.22 / (star.radius + 0.4));
-          const radius = star.radius;
-          const x = Math.cos(angle) * radius;
-          const flatY = Math.sin(angle) * radius;
-          const tilt = 0.85 + Math.sin(time * 0.5) * 0.17;
-          const y = flatY * Math.cos(tilt) - star.height * Math.sin(tilt);
-          const z = flatY * Math.sin(tilt) + star.height * Math.cos(tilt);
-          const depth = Math.max(0.35, 5.8 - time * 0.22 + z);
-          const scale = focal / depth;
-          const orbitX = width / 2 + x * scale;
-          const orbitY = height * 0.48 + y * scale;
-          return {
-            star,
-            index,
-            x: orbitX,
-            y: orbitY,
-            depth,
-            scale,
-          };
-        })
-        .sort((a, b) => b.depth - a.depth);
-      for (const point of projected) {
-        if (point.x < -30 || point.x > width + 30 || point.y < -30 || point.y > height + 30) continue;
-        const { star, x, y, depth, scale } = point;
-        const size = Math.min(4, (star.size * scale) / 100);
-        const alpha =
-          entrance *
-          (0.45 + 0.55 * Math.pow(Math.sin(time * 1.8 + star.phase), 2)) *
-          Math.min(1, 5 / depth);
-        ctx.fillStyle = colors[star.color] ?? "transparent";
-        ctx.strokeStyle = ctx.fillStyle;
-        ctx.globalAlpha = alpha * 0.1;
-        ctx.beginPath();
-        ctx.arc(x, y, size * 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      layer.style.opacity = String(1 - Math.min(1, Math.max(0, (elapsed - FLIGHT_MS) / FADE_MS)));
-      layer.dataset["phase"] = elapsed < FLIGHT_MS ? "swirl" : "reveal";
-      frame = requestAnimationFrame(draw);
+      paths.forEach((path, index) => {
+        const stroke = strokes[index];
+        if (!stroke) return;
+        const progress = Math.min(1, Math.max(0, (elapsed - stroke.start) / stroke.duration));
+        // Gentle acceleration/deceleration at each pen lift, with no abrupt reveal.
+        const eased = progress * progress * (3 - 2 * progress);
+        path.style.strokeDashoffset = String(1 - eased);
+        path.style.opacity = progress > 0 ? "1" : "0";
+      });
+      const fade = Math.min(1, Math.max(0, (elapsed - SIGN_MS - HOLD_MS) / FADE_MS));
+      layer.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
+      layer.dataset["phase"] = elapsed < SIGN_MS ? "signing" : elapsed < SIGN_MS + HOLD_MS ? "hold" : "reveal";
+      if (fade < 1) frame = requestAnimationFrame(draw);
     };
-    palette();
-    resize();
     frame = requestAnimationFrame(draw);
-    // A separate deadline guarantees entry even if animation frames are throttled.
-    const deadline = window.setTimeout(onComplete, FLIGHT_MS + FADE_MS);
-    const observer = new MutationObserver(palette);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    addEventListener("resize", resize);
+    // The deadline also releases visitors when a background tab throttles frames.
+    const deadline = window.setTimeout(onComplete, SIGN_MS + HOLD_MS + FADE_MS);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(deadline);
-      observer.disconnect();
-      removeEventListener("resize", resize);
       document.body.style.overflow = previousOverflow;
     };
   }, [onComplete]);
 
   return (
-    <div ref={layerRef} className="star-intro" data-testid="star-intro" data-phase="swirl">
-      <canvas ref={canvasRef} className="star-intro-canvas" aria-hidden="true" />
-      <div className="star-intro-halo" aria-hidden="true" />
-      <div className="star-intro-caption" role="status">
-        <span className="font-mono text-xs uppercase tracking-[0.35em] text-lime">Sylvia Wang</span>
-        <span className="mt-3 block font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          Engineering · Design · Research
-        </span>
-      </div>
+    <div ref={layerRef} className="star-intro" data-testid="star-intro" data-phase="signing">
+      <svg ref={signatureRef} viewBox="180 0 800 395" className="intro-signature" role="img" aria-label="Sylvia Wang’s handwritten signature">
+        {strokes.map((stroke, index) => (
+          <path key={index} d={stroke.d} pathLength={1} strokeDasharray={1} strokeDashoffset={1} opacity={0} />
+        ))}
+      </svg>
+      <span className="sr-only" role="status">Signing Sylvia Wang’s signature</span>
       <Button type="button" variant="ghost" className="star-intro-skip font-mono text-xs" onClick={onComplete}>
         Skip intro
       </Button>
