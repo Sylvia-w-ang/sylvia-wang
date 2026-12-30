@@ -2,6 +2,7 @@ import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import type { NoteBlock, EventNote } from "@/data/notes";
 import { Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/site";
 
 export function NoteBlockContent({ block }: { block: NoteBlock }) {
   if (block.type === "image") {
@@ -89,16 +90,18 @@ export function NoteArticle({ note }: { note: EventNote }) {
       <div className="mt-14 space-y-16 md:mt-20 md:space-y-20">
         {note.sections.map((section, index) => (
           <section key={section.id} id={section.id} className="scroll-mt-28 border-t border-border pt-7">
-            <div className="mb-7 grid gap-2 md:grid-cols-[44px_minmax(0,1fr)] md:gap-5">
+            <Reveal motion="lift" className="mb-7 grid gap-2 md:grid-cols-[44px_minmax(0,1fr)] md:gap-5">
               <span className="font-mono text-xs text-neon">{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <h2 className="text-2xl font-semibold leading-tight text-foreground md:text-3xl">{section.title}</h2>
                 {section.speaker && <p className="mt-2 font-mono text-sm text-muted-foreground">{section.speaker}</p>}
               </div>
-            </div>
+            </Reveal>
             <div className="space-y-7 md:ml-[64px]">
               {section.blocks.map((block, blockIndex) => (
-                <NoteBlockContent key={`${section.id}-${blockIndex}`} block={block} />
+                <Reveal key={`${section.id}-${blockIndex}`} motion={block.type === "image" ? "photo" : "lift"}>
+                  <NoteBlockContent block={block} />
+                </Reveal>
               ))}
             </div>
           </section>

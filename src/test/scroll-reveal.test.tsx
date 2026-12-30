@@ -2,7 +2,40 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Reveal } from "@/components/site";
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+describe("restrained content entrances", () => {
+  it.each(["lift", "photo", "ink"] as const)("replays %s on re-entry without hiding already-read content", (motion) => {
+    let notify: IntersectionObserverCallback = () => {};
+    let observer: IntersectionObserver;
+    vi.stubGlobal("innerHeight", 1000);
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) { notify = callback; observer = this as unknown as IntersectionObserver; }
+      observe() {}
+      disconnect() {}
+    });
+    render(<Reveal motion={motion}><button>Read section</button></Reveal>);
+    const el = screen.getByRole("button").parentElement!;
+    const enter = (isIntersecting: boolean, top: number) => act(() => notify([
+      { isIntersecting, boundingClientRect: { top } } as IntersectionObserverEntry,
+    ], observer));
+    expect(el.classList.contains("in")).toBe(false);
+    enter(true, 800);
+    expect(el.classList.contains("in")).toBe(true);
+    enter(false, -1200);
+    expect(el.classList.contains("in")).toBe(true);
+    enter(false, 945);
+    expect(el.classList.contains("in")).toBe(false);
+    act(() => screen.getByRole("button").focus());
+    expect(el.classList.contains("in")).toBe(true);
+    enter(false, 1200);
+    expect(el.classList.contains("in")).toBe(true);
+    act(() => screen.getByRole("button").blur());
+    enter(false, 1200);
+    enter(true, 850);
+    expect(el.classList.contains("in")).toBe(true);
+  });
+});
 
 describe("scroll-driven Skills and Experience reveals", () => {
   it.each(["fade", "rise"] as const)("updates %s on scrolling and resets for another pass", (motion) => {

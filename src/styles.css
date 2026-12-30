@@ -338,6 +338,14 @@
 .reveal[data-reveal="fade"] { opacity: var(--reveal-progress, 0); transform: none; transition: none; }
 .experience-reveal-row { overflow: clip; overflow-clip-margin: 4px; }
 .reveal[data-reveal="rise"] { opacity: var(--reveal-progress, 0); transform: translateY(var(--reveal-offset, 64px)); transition: none; }
+.reveal[data-reveal="lift"] { transform: translateY(24px); transition-property: opacity, transform; transition-duration: 700ms; }
+.reveal[data-reveal="photo"] { transform: translateY(20px) scale(0.985); transition-property: opacity, transform; transition-duration: 850ms; transform-origin: center top; }
+.reveal[data-reveal="ink"] { transform: none; transition-property: opacity; transition-duration: 1000ms; }
+.reveal[data-reveal="ink"] > * { clip-path: inset(-12% 100% -12% -4%); transition: clip-path 1000ms cubic-bezier(.2,.7,.2,1); }
+.reveal[data-reveal="lift"].in, .reveal[data-reveal="photo"].in { opacity: 1; transform: none; }
+.reveal[data-reveal="ink"].in { opacity: 1; }
+.reveal[data-reveal="ink"].in > *, .reveal[data-reveal="ink"]:focus-within > * { clip-path: inset(-12% -4% -12% -4%); }
+.reveal:focus-within { opacity: 1; transform: none; clip-path: none; }
 .skills-journey-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
 .skills-journey-date { color: var(--lime); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; }
 .skills-journey-age { color: var(--muted-foreground); font-family: var(--font-mono); font-size: 12px; line-height: 16px; text-transform: uppercase; letter-spacing: 0.08em; }

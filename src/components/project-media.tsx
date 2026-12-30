@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/site";
+
 export type ProjectMediaItem = {
   type: "image" | "video";
   src: string;
@@ -11,6 +13,7 @@ export type ProjectMediaItem = {
 export function ProjectMedia({ items, layout }: { items: ProjectMediaItem[]; layout?: "collage" | undefined }) {
   const collage = layout === "collage";
   return <section aria-label="Project photos and demonstrations" className="mt-12 border-t border-border pt-8">
+    <Reveal motion="photo">
     <div className={collage ? "project-media-collage" : "grid gap-8"} data-count={items.length}>
       {items.map((item) => <figure key={item.src} className="scrapbook-photo min-w-0">
         {item.type === "video" ? <video
@@ -23,5 +26,6 @@ export function ProjectMedia({ items, layout }: { items: ProjectMediaItem[]; lay
         {item.caption && <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.caption}</figcaption>}
       </figure>)}
     </div>
+    </Reveal>
   </section>;
 }

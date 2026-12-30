@@ -109,3 +109,6 @@
 
 - [x] Remove the separate “Shoot me an email” button and verify the email contact remains available.
 - [x] Verify contact details at the bottom of every case-study page without a skyline, keeping the homepage contact and skyline ending unchanged.
+
+- [x] Add restrained scroll entrances to reading sections, Notes rows, photo groups, and handwritten sign-off.
+- [x] Verify entrance/re-entry, keyboard access, and desktop/phone layouts without disrupting existing showcases.

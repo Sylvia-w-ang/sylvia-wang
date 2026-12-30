@@ -138,7 +138,7 @@ export function SkillCategories() {
         </li>
       ))}
     </ol>
-    <Reveal motion="fade" className="skills-journey-ending">
+    <Reveal motion="ink" className="skills-journey-ending">
       <p className="skills-journey-signoff">To be continued...</p>
     </Reveal>
     </>

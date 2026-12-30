@@ -144,12 +144,12 @@ export function CursorGlow() {
 
 /* ---------- Scroll reveal ---------- */
 
-export function Reveal({ children, className = "", delay = 0, motion = "default" }: { children: ReactNode; className?: string; delay?: number; motion?: "default" | "fade" | "rise" }) {
+export function Reveal({ children, className = "", delay = 0, motion = "default" }: { children: ReactNode; className?: string; delay?: number; motion?: "default" | "fade" | "rise" | "lift" | "photo" | "ink" }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (motion !== "default") {
+    if (motion === "fade" || motion === "rise") {
       // Measure the stationary row, never the translated content itself.
       const row = el.parentElement ?? el;
       let raf = 0;
@@ -179,12 +179,16 @@ export function Reveal({ children, className = "", delay = 0, motion = "default"
         el.removeEventListener("focusout", schedule);
       };
     }
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("in");
+      return;
+    }
     const o = new IntersectionObserver(([e]) => {
-      if (e?.isIntersecting && ref.current) {
-        ref.current.classList.add("in");
-        o.unobserve(ref.current);
-      }
-    }, { threshold: motion === "default" ? .15 : .08, rootMargin: motion === "default" ? "0px" : "0px 0px -6% 0px" });
+      if (!e) return;
+      if (e.isIntersecting || el.contains(document.activeElement)) el.classList.add("in");
+      // Re-arm below the entrance line, never hide content already read above it.
+      else if (motion !== "default" && e.boundingClientRect.top >= (e.rootBounds?.bottom ?? innerHeight * 0.94)) el.classList.remove("in");
+    }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
     o.observe(el); return () => o.disconnect();
   }, [motion]);
   return <div ref={ref} data-reveal={motion} onFocusCapture={() => ref.current?.classList.add("in")} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
@@ -315,7 +319,7 @@ export function ContactSection({ showSkyline = true }: { showSkyline?: boolean }
         </div>
       </Reveal>
       <div className="contact-cards mt-12 grid gap-4 md:grid-cols-3">
-        <Reveal delay={100}>
+        <Reveal motion="lift" delay={60}>
           <a href={`mailto:${CONTACT_EMAIL}`} className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-neon hover:glow">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-neon/40 bg-neon/10 text-neon">
               <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
@@ -326,7 +330,7 @@ export function ContactSection({ showSkyline = true }: { showSkyline?: boolean }
             </span>
           </a>
         </Reveal>
-        <Reveal delay={200}>
+        <Reveal motion="lift" delay={120}>
           <a href="https://www.linkedin.com/in/wang-sylvia" target="_blank" rel="noreferrer" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-lime hover:glow">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-lime/40 bg-lime/10 text-lime">
               <svg className="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" /></svg>
@@ -337,7 +341,7 @@ export function ContactSection({ showSkyline = true }: { showSkyline?: boolean }
             </span>
           </a>
         </Reveal>
-        <Reveal delay={300}>
+        <Reveal motion="lift" delay={180}>
           <a href="tel:6049104935" className="group flex h-full items-center gap-4 rounded-none border border-border bg-muted/40 p-5 transition hover:border-amber hover:glow">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-none border border-amber/40 bg-amber/10 text-amber">
               <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
