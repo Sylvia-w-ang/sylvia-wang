@@ -19,11 +19,12 @@
   overflow: visible;
   transform: translate(-50%, -50%);
   fill: none;
-  stroke: color-mix(in oklab, var(--foreground) 85%, var(--muted-foreground));
+  stroke: var(--signature-ink);
   stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.signature-guide { stroke: var(--signature-guide); }
 .star-intro-skip { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 3; }
 
 
@@ -86,6 +87,8 @@
 }
 
 :root {
+  --signature-ink: oklch(1 0 0);
+  --signature-guide: oklch(0.62 0 0 / 0.3);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
