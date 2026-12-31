@@ -1,14 +1,10 @@
 import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, ContactSection } from "@/components/site";
-import { projects } from "@/data/projects";
-import { ProjectParagraphs } from "@/components/project-paragraphs";
-import { ProjectNotebook } from "@/components/project-notebook";
-import { BilingualProjectNotebook } from "@/components/bilingual-project-notebook";
-import { ProjectMedia } from "@/components/project-media";
 import { DetailNavigation } from "@/components/detail-navigation";
+import { ProjectDetailContent } from "@/components/project-detail";
+import { projects } from "@/data/projects";
 
 export const Route = createFileRoute("/projects_/$slug")({
   loader: ({ params }) => {
@@ -42,7 +38,6 @@ function ProjectUnavailable({ title }: { title: string }) {
 function ProjectDetailPage() {
   const project = Route.useLoaderData();
   const [role, date] = (project.tag ?? "").split(" · ");
-  const sections = project.details ?? (project.body && !project.notebook ? [{ heading: "Project overview", body: project.body }] : []);
   return (
     <main className="min-h-screen text-foreground">
       <header className="relative border-b border-border">
@@ -66,25 +61,7 @@ function ProjectDetailPage() {
           </div>
         </div>
       </header>
-      <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-20">
-          <ProjectParagraphs key={project.slug} sections={sections} />
-          <aside className="space-y-10">
-            <section>
-              <h2 className="font-mono text-xs uppercase tracking-wide text-muted-foreground">SKILLS APPLIED</h2>
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">{project.stack.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-            </section>
-            {project.award && <section className="border-t border-border pt-6">
-              <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground"><Award className="size-4 shrink-0" /> Recognition</h2>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">{project.award}</p>
-            </section>}
-          </aside>
-        </div>
-        {project.media && <ProjectMedia key={project.slug} items={project.media} layout={project.mediaLayout} />}
-        {project.notebook && <ProjectNotebook key={project.slug} sections={project.notebook} title={project.notebookTitle ?? "Design notebook"} />}
-        {project.bilingualNotebook && <BilingualProjectNotebook key={project.slug} notebook={project.bilingualNotebook} />}
-        <div className="mt-12 border-t border-border pt-6"><DetailNavigation kind="projects" slug={project.slug} items={projects} /></div>
-      </div>
+      <ProjectDetailContent project={project} />
       <ContactSection showSkyline={false} />
     </main>
   );
