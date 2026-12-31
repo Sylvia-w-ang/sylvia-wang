@@ -4,7 +4,8 @@ export const tnavReadme: NoteSection[] = [
   {
     id: "overview",
     title: "Overview",
-    blocks: [
+    blocks: [],
+  },
   {
     id: "why-i-built-it",
     title: "Why I built it",
