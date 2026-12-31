@@ -20,10 +20,10 @@ export const tnavReadme: NoteSection[] = [
         type: "bullets",
         items: [
           "Search by building code (BA), name, nickname (con hall), address or room (SS 2117)",
-          "Visit up to eight destinations in one trip, and drag them into another order",
+          "Visit up to eight destinations in one trip, and drag them to reorder",
           "Choose the shortest route, more indoors, or fewest steps",
           "Start from your current location when you are on campus",
-          "Copy a link to share a route",
+          "Copy link to share a route",
         ],
       },
       { type: "subheading", text: "Explore" },
@@ -31,7 +31,7 @@ export const tnavReadme: NoteSection[] = [
         type: "bullets",
         items: [
           "Switch between a 2D and a 3D map",
-          "Show me flies along the route, and Walk it lets you walk it",
+          "Shows fly along the route, and Walk it lets you walk it",
           "Drop the walker anywhere on campus and set the walking speed, from 5 to 216 km/h",
           "Food and Coffee list the nearest places by walking time",
           "Indoor links shows tunnels, bridges and covered passages",
@@ -45,7 +45,7 @@ export const tnavReadme: NoteSection[] = [
         rows: [
           ["/", "Search"],
           ["M", "Switch between map and walk"],
-          ["W A S D", "Walk (hold Shift to run)"],
+          ["W A S D", "Walk"],
           ["[ ]", "Walk slower or faster"],
           ["T", "Show or hide indoor links"],
           ["Space", "Pause or resume Show me"],
@@ -71,7 +71,7 @@ export const tnavReadme: NoteSection[] = [
       },
       {
         type: "paragraph",
-        text: "Privacy: your location stays on your device. It is never put in a shared link.",
+        text: "\n",
       },
     ],
   },

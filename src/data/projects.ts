@@ -41,7 +41,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "t-nav",
-    timeline: "Dec 2026 - Now",
+    timeline: "December 2026 - Now",
     title: "T-nav",
     sub: "U of T Campus Navigation",
     tagline: "Helping students get to places on time.",
