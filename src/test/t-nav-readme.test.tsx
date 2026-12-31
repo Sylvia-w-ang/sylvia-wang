@@ -38,7 +38,6 @@ describe("T-nav README", () => {
     }
     const aside = screen.getByRole("complementary");
     expect(screen.queryByRole("heading", { name: /^Overview$/ })).not.toBeInTheDocument();
-    expect(aside).toContainElement(screen.getByRole("link", { name: "Open live map" }));
     expect(aside).toContainElement(screen.getByRole("heading", { name: "SKILLS APPLIED" }));
     expect(aside).toContainElement(screen.getByRole("navigation", { name: "On this page" }));
     for (const skill of tnavProject().stack) expect(aside).toContainElement(screen.getByText(skill));

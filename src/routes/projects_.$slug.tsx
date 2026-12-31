@@ -39,7 +39,6 @@ function ProjectDetailPage() {
   const project = Route.useLoaderData();
   const [role, tagDate] = (project.tag ?? "").split(" · ");
   const date = project.timeline ?? tagDate;
-  const mainNotebook = project.notebook && !project.details?.length;
   return (
     <main className="min-h-screen text-foreground">
       <header className="relative border-b border-border">
@@ -55,11 +54,11 @@ function ProjectDetailPage() {
               {role && <div><dt className="font-mono text-xs uppercase text-muted-foreground">Role</dt><dd className="mt-2 text-sm">{role}</dd></div>}
               {date && <div><dt className="font-mono text-xs uppercase text-muted-foreground">Timeline</dt><dd className="mt-2 text-sm">{date}</dd></div>}
             </dl>}
-            {!mainNotebook && <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3">
               {project.links?.map((link) => <Button asChild key={link.href} variant="outline" className="border-neon/40 bg-surface text-neon hover:bg-neon/10 hover:text-neon">
                 <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<DirectionalArrow direction="external" /></a>
               </Button>)}
-            </div>}
+            </div>
           </div>
         </div>
       </header>

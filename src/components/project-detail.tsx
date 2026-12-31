@@ -1,6 +1,4 @@
 import { Award } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { DirectionalArrow } from "@/components/ui/directional-arrow";
 import { BilingualProjectNotebook } from "@/components/bilingual-project-notebook";
 import { DetailNavigation } from "@/components/detail-navigation";
 import { NoteSectionNav } from "@/components/note-section-nav";
@@ -24,11 +22,6 @@ export function ProjectDetailContent({ project }: { project: Project }) {
             : <ProjectParagraphs key={project.slug} sections={sections} />}
         </div>
         <aside className={cn("space-y-10", mainNotebook && "lg:sticky lg:top-28 lg:self-start")}>
-          {mainNotebook && project.links?.length && <div className="flex flex-wrap gap-3">
-            {project.links.map((link) => <Button asChild key={link.href} variant="outline" className="border-neon/40 bg-surface text-neon hover:bg-neon/10 hover:text-neon">
-              <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<DirectionalArrow direction="external" /></a>
-            </Button>)}
-          </div>}
           {mainNotebook && <NoteSectionNav key={project.slug} sections={mainNotebook} />}
           <section>
             <h2 className="font-mono text-xs uppercase tracking-wide text-muted-foreground">SKILLS APPLIED</h2>
