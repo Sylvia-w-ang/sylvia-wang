@@ -19,14 +19,14 @@ function tnavProject() {
 }
 
 describe("T-nav README", () => {
-  it("uses the complete README as the project's notebook instead of summarized paragraphs", () => {
+  it("uses the selected README sections as the project's main description", () => {
     const project = tnavProject();
     expect(project.notebook).toBe(tnavReadme);
     expect(project.notebookTitle).toBe("README");
     expect(project.details).toBeUndefined();
     expect(tnavReadme.map((section) => section.id)).toEqual([
       "why-i-built-it", "what-it-does", "how-it-works",
-      "run-it-yourself", "update-the-data", "known-limits", "credits",
+      "known-limits", "credits",
     ]);
   });
 
@@ -43,11 +43,12 @@ describe("T-nav README", () => {
     for (const skill of tnavProject().stack) expect(aside).toContainElement(screen.getByText(skill));
   });
 
-  it("renders every README section together with its tables and commands", () => {
+  it("renders the remaining README sections together without setup or data-update sections", () => {
     render(<ProjectDetailContent project={tnavProject()} />);
     expect(screen.queryByRole("button", { name: "Next paragraph" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("table")).toHaveLength(3);
-    expect(screen.getByText("node --test", { exact: true })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Run it yourself", exact: true })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Update the data", exact: true })).not.toBeInTheDocument();
     expect(screen.getByText("51 of 151 coded buildings at St. George, and 2 of 15 at Mississauga, have no mapped door. Those routes end at the nearest path, and the app says so.", { exact: true })).toBeVisible();
   });
 });
