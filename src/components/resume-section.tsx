@@ -222,96 +222,104 @@ export function ExperienceTimeline() {
         const bullets = parts.filter((part) => part.startsWith("•")).map((part) => part.replace(/^•\s*/, ""));
 
         return (
-          <div
-            key={e.role}
-            className="experience-reveal-row relative border-b border-border"
-          >
+          <div key={e.role} className="experience-reveal-row relative border-b border-border">
             <Reveal motion="rise" className="grid grid-cols-1 md:grid-cols-[224px_minmax(0,1fr)]">
-            <div className="hidden min-w-0 pt-11 pr-8 text-right font-mono text-xs uppercase tracking-wider md:block">
-              <span className="block text-lime">{e.date}</span>
-              {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
-            </div>
-            <div className="relative min-w-0 md:pl-8">
-              <div className="py-7 md:py-9">
-              <Button
-                variant="disclosure"
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls={detailsId}
-                aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role}${e.org ? ` at ${e.org}` : ""}`}
-                onClick={() => setOpenRole(isOpen ? null : e.role)}
-                className="items-start gap-4 py-0 md:py-0"
-              >
-                <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
-                  <span className="min-w-0">
-                    <span
-                      className={`block text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl ${isOpen ? "text-neon" : "text-foreground"}`}
-                    >
-                      {e.role}
-                    </span>
-
-                  </span>
-                  <span className="shrink-0 font-mono text-xs uppercase tracking-wider sm:text-right md:hidden">
-                    <span className="block text-lime">{e.date}</span>
-                    {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
-                  </span>
-                </span>
-                <DirectionalArrow expanded={isOpen} className="mt-1 text-neon" />
-              </Button>
-              {e.org && (e.website ? (
-                <Button asChild variant="link" className="group mt-2 h-auto max-w-full justify-start whitespace-normal p-0 text-left text-sm font-normal leading-relaxed text-muted-foreground hover:text-neon md:text-base">
-                  <a href={e.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${e.org} website (opens in a new tab)`}>
-                    <span>{e.org}</span>
-                    <DirectionalArrow direction="external" className="shrink-0 text-neon" />
-                  </a>
-                </Button>
-              ) : (
-                <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground md:text-base">{e.org}</span>
-              ))}
+              <div className="hidden min-w-0 pt-11 pr-8 text-right font-mono text-xs uppercase tracking-wider md:block">
+                <span className="block text-lime">{e.date}</span>
+                {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
               </div>
-              {isOpen && (
-                <div
-                  id={detailsId}
-                  role="region"
-                  aria-label={`${e.role} details`}
-                  className="flow-root space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8"
-                >
-                  {e.photo && (
-                    <figure className="scrapbook-photo float-right mb-3 ml-5 w-[28%] max-w-[180px]">
-                      <a
-                        href={e.photo.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="View Creative Destruction Lab photo full size"
-                        className="block focus-visible:outline-2 focus-visible:outline-neon"
+              <div className="relative min-w-0 md:pl-8">
+                <div className="py-7 md:py-9">
+                  <Button
+                    variant="disclosure"
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={detailsId}
+                    aria-label={`${isOpen ? "Hide" : "Show"} details for ${e.role}${e.org ? ` at ${e.org}` : ""}`}
+                    onClick={() => setOpenRole(isOpen ? null : e.role)}
+                    className="items-start gap-4 py-0 md:py-0"
+                  >
+                    <span className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:gap-6">
+                      <span className="min-w-0">
+                        <span
+                          className={`block text-xl font-semibold leading-snug transition-colors group-hover:text-neon md:text-2xl ${isOpen ? "text-neon" : "text-foreground"}`}
+                        >
+                          {e.role}
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-mono text-xs uppercase tracking-wider sm:text-right md:hidden">
+                        <span className="block text-lime">{e.date}</span>
+                        {e.loc && <span className="mt-2 block normal-case tracking-normal text-amber">{e.loc}</span>}
+                      </span>
+                    </span>
+                    <DirectionalArrow expanded={isOpen} className="mt-1 text-neon" />
+                  </Button>
+                  {e.org &&
+                    (e.website ? (
+                      <Button
+                        asChild
+                        variant="link"
+                        className="group mt-2 h-auto max-w-full justify-start whitespace-normal p-0 text-left text-sm font-normal leading-relaxed text-muted-foreground hover:text-neon md:text-base"
                       >
-                        <img
-                          src={e.photo.src}
-                          alt={e.photo.alt}
-                          width={2000}
-                          height={1500}
-                          loading="lazy"
-                          className="aspect-[4/3] w-full object-contain"
-                        />
-                      </a>
-                    </figure>
-                  )}
-                  {paragraphs.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-                  {bullets.length > 0 && (
-                    <ul className="list-disc space-y-4 pl-5 marker:text-neon/70">
-                      {bullets.map((bullet, index) => (
-                        <li key={index} className="pl-2">
-                          {bullet}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                        <a
+                          href={e.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${e.org} website (opens in a new tab)`}
+                        >
+                          <span>{e.org}</span>
+                          <DirectionalArrow direction="external" className="shrink-0 text-neon" />
+                        </a>
+                      </Button>
+                    ) : (
+                      <span className="mt-2 block text-sm font-normal leading-relaxed text-muted-foreground md:text-base">
+                        {e.org}
+                      </span>
+                    ))}
                 </div>
-              )}
-            </div>
-          </Reveal>
+                {isOpen && (
+                  <div
+                    id={detailsId}
+                    role="region"
+                    aria-label={`${e.role} details`}
+                    className="flow-root space-y-5 pb-8 pr-2 text-base leading-7 text-foreground/80 md:pr-8"
+                  >
+                    {e.photo && (
+                      <figure className="scrapbook-photo float-right mb-3 ml-5 w-[28%] max-w-[180px]">
+                        <a
+                          href={e.photo.src}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="View Creative Destruction Lab photo full size"
+                          className="block focus-visible:outline-2 focus-visible:outline-neon"
+                        >
+                          <img
+                            src={e.photo.src}
+                            alt={e.photo.alt}
+                            width={2000}
+                            height={1500}
+                            loading="lazy"
+                            className="aspect-[4/3] w-full object-contain"
+                          />
+                        </a>
+                      </figure>
+                    )}
+                    {paragraphs.map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
+                    {bullets.length > 0 && (
+                      <ul className="list-disc space-y-4 pl-5 marker:text-neon/70">
+                        {bullets.map((bullet, index) => (
+                          <li key={index} className="pl-2">
+                            {bullet}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+            </Reveal>
           </div>
         );
       })}
