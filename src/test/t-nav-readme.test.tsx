@@ -25,7 +25,7 @@ describe("T-nav README", () => {
     expect(project.notebookTitle).toBe("README");
     expect(project.details).toBeUndefined();
     expect(tnavReadme.map((section) => section.id)).toEqual([
-      "overview", "why-i-built-it", "what-it-does", "how-it-works",
+      "why-i-built-it", "what-it-does", "how-it-works",
       "run-it-yourself", "update-the-data", "known-limits", "credits",
     ]);
   });
@@ -37,6 +37,8 @@ describe("T-nav README", () => {
       expect(article).toContainElement(screen.getByRole("heading", { name: section.title }));
     }
     const aside = screen.getByRole("complementary");
+    expect(screen.queryByRole("heading", { name: /^Overview$/ })).not.toBeInTheDocument();
+    expect(aside).toContainElement(screen.getByRole("link", { name: "Open live map" }));
     expect(aside).toContainElement(screen.getByRole("heading", { name: "SKILLS APPLIED" }));
     expect(aside).toContainElement(screen.getByRole("navigation", { name: "On this page" }));
     for (const skill of tnavProject().stack) expect(aside).toContainElement(screen.getByText(skill));
