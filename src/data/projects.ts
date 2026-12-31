@@ -43,7 +43,7 @@ export const projects: Project[] = [
     title: "T-nav",
     sub: "U of T Campus Navigation",
     tagline: "Helping students get to places on time.",
-    body: "A 3D walking map of the University of Toronto’s St. George, Mississauga and Scarborough campuses. Search for a building, plan a walking route, then fly along it or walk it yourself.",
+    body: "A 2D + 3D walking map of the University of Toronto's three campuses: St. George, Mississauga and Scarborough.",
     stack: ["JavaScript", "Three.js", "Dijkstra’s Algorithm", "OpenStreetMap", "Overture Maps", "Python"],
     links: [{ href: "https://sylvia-w-ang.github.io/T-nav/", label: "Open live map" }],
     notebook: tnavReadme,
