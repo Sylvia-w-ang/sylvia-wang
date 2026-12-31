@@ -5,18 +5,6 @@ export const tnavReadme: NoteSection[] = [
     id: "overview",
     title: "Overview",
     blocks: [
-      {
-        type: "paragraph",
-        text: "A 3D walking map of the University of Toronto's three campuses: St. George, Mississauga and Scarborough. Search for a building, get a walking route, then fly along it or walk it yourself.",
-      },
-      { type: "link", label: "Open the map", url: "https://sylvia-w-ang.github.io/T-nav/" },
-      { type: "paragraph", text: "It runs in the browser on computers and phones, with nothing to install." },
-      {
-        type: "paragraph",
-        text: 'Important: This is an independent project. It is not affiliated with or endorsed by the University of Toronto. Routes come from open map data and can be wrong or out of date. "Fewest steps" is not an accessibility guarantee. See Known limits.',
-      },
-    ],
-  },
   {
     id: "why-i-built-it",
     title: "Why I built it",
@@ -51,6 +39,7 @@ export const tnavReadme: NoteSection[] = [
           "Drop the walker anywhere on campus and set the walking speed, from 5 to 216 km/h",
           "Food and Coffee list the nearest places by walking time",
           "Indoor links shows tunnels, bridges and covered passages",
+          "Emergency list the nearest AED, Phone, Safety, Shelter, and Hospital by walking time",
         ],
       },
       { type: "subheading", text: "Keyboard shortcuts" },
