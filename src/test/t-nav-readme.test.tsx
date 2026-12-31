@@ -47,8 +47,8 @@ describe("T-nav README", () => {
     render(<ProjectDetailContent project={tnavProject()} />);
     expect(screen.queryByRole("button", { name: "Next paragraph" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("table")).toHaveLength(3);
-    expect(screen.queryByRole("heading", { name: "Run it yourself", exact: true })).not.toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Update the data", exact: true })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /^Run it yourself$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /^Update the data$/ })).not.toBeInTheDocument();
     expect(screen.getByText("51 of 151 coded buildings at St. George, and 2 of 15 at Mississauga, have no mapped door. Those routes end at the nearest path, and the app says so.", { exact: true })).toBeVisible();
   });
 });
