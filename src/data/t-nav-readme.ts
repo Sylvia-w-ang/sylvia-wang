@@ -13,7 +13,7 @@ export const tnavReadme: NoteSection[] = [
       { type: "paragraph", text: "It runs in the browser on computers and phones, with nothing to install." },
       {
         type: "paragraph",
-        text: "Important: This is an independent project. It is not affiliated with or endorsed by the University of Toronto. Routes come from open map data and can be wrong or out of date. \"Fewest steps\" is not an accessibility guarantee. See Known limits.",
+        text: 'Important: This is an independent project. It is not affiliated with or endorsed by the University of Toronto. Routes come from open map data and can be wrong or out of date. "Fewest steps" is not an accessibility guarantee. See Known limits.',
       },
     ],
   },
@@ -23,7 +23,7 @@ export const tnavReadme: NoteSection[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "The University of Waterloo has ThruLoo, a 3D map for finding your way around campus. I wanted the same for U of T, on all three campuses. The goal is to let you see a walk before you take it: which way to go, what the buildings look like, and where to get food or coffee nearby.",
+        text: "Inspired by ThurLoo for The University of Waterloo, I built an interactive map for University of Toronto's three campuses. Users can preview campus walks through personalized route recommendations, explore what different buildings look like, and discover nearby food and coffee spots.",
       },
     ],
   },
@@ -79,7 +79,7 @@ export const tnavReadme: NoteSection[] = [
           ["#UC", "One building"],
           ["#route-BA-to-SS-room-2117", "A route to a room"],
           ["#route-BA-to-SS-to-RL", "A route with several stops"],
-          ["#route-WB-to-MS-covered", "The \"more indoors\" route (-stepfree for fewest steps)"],
+          ["#route-WB-to-MS-covered", 'The "more indoors" route (-stepfree for fewest steps)'],
           ["#utm", "The Mississauga campus"],
           ["#utsc-route-IC-to-SW", "A route at Scarborough"],
         ],
@@ -94,13 +94,16 @@ export const tnavReadme: NoteSection[] = [
     id: "how-it-works",
     title: "How it works",
     blocks: [
-      { type: "paragraph", text: "T-nav is a static site in plain JavaScript. There is no server, account or build step." },
+      {
+        type: "paragraph",
+        text: "T-nav is a static site in plain JavaScript. There is no server, account or build step.",
+      },
       {
         type: "numbered",
         items: [
           "Collect. Python scripts download buildings, paths, doors and places to eat from OpenStreetMap and Overture Maps.",
           "Bake. scripts/bake.py combines them with building codes and hand corrections into one JSON file per campus.",
-          "Route. The browser turns the paths into a network and finds the best route with Dijkstra's algorithm. Each route type weighs paths differently: \"more indoors\" favours covered paths, and \"fewest steps\" uses stairs only when there is no other way.",
+          'Route. The browser turns the paths into a network and finds the best route with Dijkstra\'s algorithm. Each route type weighs paths differently: "more indoors" favours covered paths, and "fewest steps" uses stairs only when there is no other way.',
           "Draw. three.js draws the campus in 2D or 3D from the same data.",
         ],
       },
@@ -180,14 +183,14 @@ node scripts/stamp.mjs`,
           "There are no floor plans. Only a few buildings have mapped corridors, and floors are not told apart.",
           "Nine of the 15 hand-listed indoor links are unconfirmed. The app warns you when a route uses one.",
           "51 of 151 coded buildings at St. George, and 2 of 15 at Mississauga, have no mapped door. Those routes end at the nearest path, and the app says so.",
-          "Floor hints such as \"likely on floor 2\" are guessed from the room number.",
+          'Floor hints such as "likely on floor 2" are guessed from the room number.',
         ],
       },
       { type: "subheading", text: "Accessibility" },
       {
         type: "bullets",
         items: [
-          "\"Fewest steps\" only avoids stairs that are on the map. It does not check ramps, slopes, elevators or automatic doors.",
+          '"Fewest steps" only avoids stairs that are on the map. It does not check ramps, slopes, elevators or automatic doors.',
         ],
       },
       { type: "subheading", text: "Food and coffee" },
