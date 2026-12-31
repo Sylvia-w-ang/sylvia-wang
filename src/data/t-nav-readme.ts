@@ -31,7 +31,7 @@ export const tnavReadme: NoteSection[] = [
         type: "bullets",
         items: [
           "Switch between a 2D and a 3D map",
-          "Shows fly along the route, and Walk it lets you walk it",
+          "Shows camera flythrough of the route, and Walk it lets you walk the route",
           "Drop the walker anywhere on campus and set the walking speed, from 5 to 216 km/h",
           "Food and Coffee list the nearest places by walking time",
           "Indoor links shows tunnels, bridges and covered passages",
