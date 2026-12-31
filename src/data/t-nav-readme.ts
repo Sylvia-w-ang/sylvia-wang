@@ -110,54 +110,6 @@ export const tnavReadme: NoteSection[] = [
     ],
   },
   {
-    id: "run-it-yourself",
-    title: "Run it yourself",
-    blocks: [
-      { type: "paragraph", text: "Any web server works:" },
-      { type: "code", language: "bash", code: "python3 -m http.server 8000" },
-      {
-        type: "paragraph",
-        text: "Then open http://localhost:8000. To host your own copy, upload the folder to GitHub Pages, Netlify or similar. Live location needs HTTPS or localhost.",
-      },
-      { type: "paragraph", text: "Run the tests with Node.js:" },
-      { type: "code", language: "bash", code: "node --test" },
-      {
-        type: "paragraph",
-        text: "After changing anything in js/, data/ or style.css, run the command below. It updates the version in the file addresses, so browsers never mix old and new files.",
-      },
-      { type: "code", language: "bash", code: "node scripts/stamp.mjs" },
-    ],
-  },
-  {
-    id: "update-the-data",
-    title: "Update the data",
-    blocks: [
-      {
-        type: "code",
-        language: "bash",
-        code: `pip install pyarrow shapely requests
-bash scripts/fetch_all.sh
-for c in stg utm utsc; do python3 scripts/bake.py $c; done
-node scripts/stamp.mjs`,
-      },
-      {
-        type: "paragraph",
-        text: "To do one campus, name it: bash scripts/fetch_all.sh utm, then python3 scripts/bake.py utm.",
-      },
-      {
-        type: "bullets",
-        items: [
-          "data/overrides.json holds the corrections: building names, indoor links, and food and coffee places",
-          "data/campuses.json holds each campus's area, starting view and suggested searches",
-        ],
-      },
-      {
-        type: "paragraph",
-        text: "To fix a path, door or café for everyone, edit it on OpenStreetMap, then update the data.",
-      },
-    ],
-  },
-  {
     id: "known-limits",
     title: "Known limits",
     blocks: [
