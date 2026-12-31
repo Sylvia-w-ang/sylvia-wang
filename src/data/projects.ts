@@ -186,7 +186,7 @@ export const projects: Project[] = [
     slug: "biomedical-wearable",
     notebook: biomedicalDesignNotes,
     tag: "Design Team Member · September 2026 — Now",
-    title: "Biomedical Engineering Design Team",
+    title: "UT BIOME",
     sub: "ECG + GSR Wearable",
     tagline: "How does physiological signals correlate to stress and emotions?",
     body: "",
