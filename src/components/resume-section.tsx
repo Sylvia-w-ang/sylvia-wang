@@ -60,7 +60,7 @@ const experienceData: Experience[] = [
     date: "JULY 2026 — PRESENT",
     loc: "Toronto, ON",
     description:
-      "• Designing MSE’s chariot for the annual Chariot Race. \n• Organizing and promoting the Torstein A. Unigard Ping Pong Tournament. \n• Coordinating interdisciplinary sports events. \n• Proposing and organizing a wellness event through the Skule Wellness Grant Program.",
+      "• Leading the designing and building of MSE’s chariot for the annual faculty wide Chariot Race. \n• Organizing and promoting the department wide Torstein A. Unigard Ping Pong Tournament. \n• Coordinating interdisciplinary sports events. \n• Organizing a therapy dog event through the Skule Wellness Grant Program. ",
   },
   {
     role: "Apprentice",
