@@ -51,7 +51,7 @@ const experienceData: Experience[] = [
     date: "JULY 2026 — PRESENT",
     loc: "Toronto, ON",
     description:
-      "• Coordinating and managing CCR for executive team members. \n• Serve as supporting personnel when a given ask or project requires additional help. \n• Support and facilitate instruction through techinque demonstrating, target/pad holding, acting as sprring partners, providing tips and instructions for students, etc. ",
+      "• Coordinate and manage CCR for executive team members. \n• Serve as supporting personnel when a given ask or project requires additional help. \n• Support and facilitate instruction through techinque demonstrating, target/pad holding, acting as sprring partners, providing tips and instructions for students, etc. ",
   },
   {
     role: "Sports and Wellness Director",
