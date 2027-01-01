@@ -472,10 +472,10 @@ export const projects: Project[] = [
   },
   {
     slug: "human-genome-project",
-    title: "Human Genome Project Research",
+    title: "Human Genome Project",
     sub: "Research paper",
     tag: "Author",
-    tagline: "How does mapping the human genome change people's lives?",
+    tagline: "How has the human genome project impacted our lives?",
     body: "The Impact of the Human Genome Project on People's Lives — a research paper exploring applications in medicine, biology, the environment, law, and social sciences, alongside ethical, legal, and social issues.",
     stack: ["Literature Review", "Scientific Writing", "Research Synthesis", "Bioethics"],
     links: [
