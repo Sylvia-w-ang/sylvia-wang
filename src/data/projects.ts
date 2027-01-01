@@ -498,48 +498,48 @@ export const projects: Project[] = [
         id: "exploring-s",
         title: "Exploring the Letter S",
         blocks: [
-          { type: "paragraph", text: "Using Christopher Rouleau’s ALPHABET100 worksheet, I explored the letter S through curved, angular, geometric, and decorative variations. The page compares different silhouettes and includes an enlarged, triangle-based direction in the upper-right corner." },
-          { type: "image", src: logoS.url, alt: "Page 1 — Hand-drawn S variations on the ALPHABET100 worksheet", width: 1369, height: 1800 },
+          { type: "paragraph", text: "Using Christopher Rouleau’s ALPHABET100 worksheet, I explored variations of the letter S." },
+          { type: "image", src: logoS.url, alt: "Hand-drawn S variations on the ALPHABET100 worksheet", width: 1369, height: 1800 },
         ],
       },
       {
         id: "exploring-w",
         title: "Exploring the Letter W",
         blocks: [
-          { type: "paragraph", text: "A second ALPHABET100 worksheet explores the letter W through changes in line weight, rhythm, and shape. The enlarged crown-like form highlights how a letter can also become a graphic symbol." },
-          { type: "image", src: logoW.url, alt: "Page 2 — Hand-drawn W variations with an enlarged crown-like form", width: 1444, height: 1800 },
+          { type: "paragraph", text: "Using Christopher Rouleau’s ALPHABET100 worksheet, I explored variations of the letter W." },
+          { type: "image", src: logoW.url, alt: "Hand-drawn W variations on the ALPHABET100 worksheet", width: 1444, height: 1800 },
         ],
       },
       {
         id: "idea-one",
-        title: "Idea 1 — Angular Initials",
+        title: "Idea 1",
         blocks: [
-          { type: "paragraph", text: "The first concept separates the text and graphic before combining them. Slanted, segmented initials are paired with a red-and-yellow geometric shape, creating a bold, angular composition." },
-          { type: "image", src: logoIdeaOne.url, alt: "Page 3 — Angular initials, a red-and-yellow graphic, and their combined sketch", width: 1405, height: 1800 },
+          { type: "paragraph", text: "\n" },
+          { type: "image", src: logoIdeaOne.url, alt: "Idea 1", width: 1405, height: 1800 },
         ],
       },
       {
         id: "idea-two",
-        title: "Idea 2 — Curves and a Crown",
+        title: "Idea 2",
         blocks: [
-          { type: "paragraph", text: "The second concept pairs a flowing letterform with a yellow crown. The separate text and symbol studies lead to a combined sketch, establishing the curved lettering and crown motif carried into the final logo." },
-          { type: "image", src: logoIdeaTwo.url, alt: "Page 4 — Flowing letterform, yellow crown, and combined logo sketch", width: 1426, height: 1800 },
+          { type: "paragraph", text: "\n" },
+          { type: "image", src: logoIdeaTwo.url, alt: "Idea 2", width: 1426, height: 1800 },
         ],
       },
       {
         id: "idea-three",
-        title: "Idea 3 — Geometric Symbol",
+        title: "Idea 3",
         blocks: [
-          { type: "paragraph", text: "The third concept explores a more minimal direction: handwritten S. W initials beneath an outlined triangular symbol. The page shows the text, graphic, and combined arrangement as separate studies." },
-          { type: "image", src: logoIdeaThree.url, alt: "Page 5 — S. W initials beneath an outlined triangular symbol", width: 1401, height: 1800 },
+          { type: "paragraph", text: "\n" },
+          { type: "image", src: logoIdeaThree.url, alt: "Idea 3", width: 1401, height: 1800 },
         ],
       },
       {
         id: "final-logo",
         title: "Final Logo — Adobe Illustrator",
         blocks: [
-          { type: "paragraph", text: "I made the final logo in Adobe Illustrator, refining the curved letterform and crown concept into a clean digital mark. White sweeping curves and a yellow outlined crown stand out against the black background." },
-          { type: "image", src: logoFinal.url, alt: "Final personal logo made in Adobe Illustrator — white curved monogram with a yellow crown on black", width: 634, height: 600 },
+          { type: "paragraph", text: "I made the final logo in Adobe Illustrator, refining idea 2." },
+          { type: "image", src: logoFinal.url, alt: "Final logo", width: 634, height: 600 },
         ],
       },
     ],
