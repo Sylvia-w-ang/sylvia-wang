@@ -472,7 +472,7 @@ export const projects: Project[] = [
   },
   {
     slug: "human-genome-project",
-    title: "Human Genome Project",
+    title: "Human Genome Project Research",
     sub: "Research paper",
     tag: "Author",
     tagline: "How does mapping the human genome change people's lives?",
