@@ -39,7 +39,7 @@ describe("Personal Logo Design case study", () => {
       expect(section.blocks.filter((block) => block.type === "image")).toHaveLength(1);
     }
     expect(within(article).getByRole("img", { name: /Final personal logo made in Adobe Illustrator/ })).toHaveAttribute("src", finalLogo.url);
-    expect(screen.getByRole("link", { name: "Previous project: Human Genome Project" })).toHaveAttribute("href", "/projects/human-genome-project");
+    expect(screen.getByRole("link", { name: "Previous project: Human Genome Project Research" })).toHaveAttribute("href", "/projects/human-genome-project");
     expect(screen.getByRole("button", { name: "Next project" })).toBeDisabled();
   });
 });

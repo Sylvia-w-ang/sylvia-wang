@@ -106,8 +106,9 @@ export function ProjectsSection() {
             const depth = Math.cos(rotation * Math.PI / 180);
             const front = index === active;
             const cover = projectCovers[project.slug];
+            const rad = rotation * Math.PI / 180;
             return <div key={project.slug} className="project-orbit-slot" data-active={front}
-              style={{ "--orbit-angle": `${rotation}deg`, zIndex: Math.round((depth + 1) * 50), opacity: Math.min(1, 0.35 + (depth + 1) * 0.65), pointerEvents: depth > 0.2 ? "auto" : "none" } as CSSProperties}>
+              style={{ "--orbit-angle": `${rotation}deg`, "--orbit-x": `calc(var(--orbit-spread) * ${Math.sin(rad).toFixed(4)})`, "--orbit-z": `calc(var(--orbit-depth) * ${(Math.cos(rad) - 1).toFixed(4)})`, zIndex: Math.round((depth + 1) * 50), opacity: Math.max(0, Math.min(1, (depth - 0.56) / 0.25)), pointerEvents: depth > 0.2 ? "auto" : "none" } as CSSProperties}>
               <Link to="/projects/$slug" params={{ slug: project.slug }} aria-label={`Explore ${project.title}`} tabIndex={front ? 0 : -1}
                 draggable={false} data-tactile className="project-orbit-card tactile-surface group"
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") setHeld(true); }}
