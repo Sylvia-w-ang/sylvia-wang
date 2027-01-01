@@ -38,7 +38,7 @@ export const skillJourney = [
   { date: "OCT 2022", age: 13, tools: ["HTML", "CSS", "JavaScript"], description: "First time text-coding; built websites and experimented with UI design." },
   { date: "FEB 2023", age: 14, tools: ["MIT App Inventor"], description: "Developed survey mobile apps." },
   { date: "SEPT 2023", age: 14, tools: ["Soldering", "PCB", "Arduino", "Breadboarding", "Woodworking"], description: "Built a race car, coin flipper, and RNG LED dice box; learned electronics fundamentals; used drill press, band saw, miter saw, and belt, disk, edge, and spindle sander." },
-  { date: "JAN 2024", age: 15, tools: ["Adobe Illustrator", "Photoshop", "InDesign"], description: "Took a break from engineering; designed magazine covers, typographic illustrations, flat illustrations, frankenstein's monsters, destination postcards, freaky fruits, and logos; learned Gestalt Principles, colour theory, typography, and alignment." },
+  { date: "JAN 2024", age: 15, tools: ["Adobe Illustrator", "Photoshop", "InDesign"], description: "Designed magazine covers, typographic illustrations, flat illustrations, frankenstein's monsters, destination postcards, freaky fruits, and logos; learned Gestalt Principles, colour theory, typography, and alignment." },
   { date: "JAN 2025", age: 16, tools: ["C++", "Unity"], description: "Developed 2D/3D games (Space Invaders, Rolling Ball 3D, Flappy Bird) with custom sprites." },
   { date: "May 2025", age: 16, tools: ["Web Development", "MediaPipe", "GitHub"], description: "Built PoomBot." },
   { date: "JAN 2026", age: 17, tools: ["Java"], description: "Scored 5/5 on AP Computer Science A." },
