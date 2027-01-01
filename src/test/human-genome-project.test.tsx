@@ -2,11 +2,10 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { ProjectDetailContent } from "@/components/project-detail";
-import { humanGenomePaper } from "@/data/human-genome-paper";
 import { projects } from "@/data/projects";
 import { projectCovers } from "@/data/project-covers";
 import finalPaper from "@/assets/human-genome-final.pdf.asset.json";
-import researchNotes from "@/assets/human-genome-research.pdf.asset.json";
+import researchNotes from "@/assets/human-genome-research-streaming.pdf.asset.json";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, params, hash, children, ...props }: { to: string; params?: { slug: string }; hash?: string; children: ReactNode }) =>
@@ -31,20 +30,12 @@ describe("Human Genome Project case study", () => {
     expect(projectCovers["human-genome-project"]?.src).toMatch(/^\/__l5e\/assets-v1\//);
   });
 
-  it("shows the entire final paper continuously with skills to its right", () => {
+  it("keeps skills and project navigation without transcribing the paper", () => {
     render(<ProjectDetailContent project={genomeProject()} />);
-    const article = screen.getByRole("article");
-    expect(humanGenomePaper.map((section) => section.title)).toEqual([
-      "Initial Goals and Principles", "Applications in Medicine, Biology, and Environment",
-      "Applications in Law and Social Sciences", "Ethical, Legal, and Social Issues", "References",
-    ]);
-    expect(humanGenomePaper.slice(0, 4).flatMap((section) => section.blocks)).toHaveLength(10);
-    for (const section of humanGenomePaper) {
-      expect(within(article).getByRole("heading", { name: section.title })).toBeVisible();
-      for (const block of section.blocks) {
-        if (block.type === "paragraph") expect(within(article).getByText(block.text, { exact: true })).toBeVisible();
-      }
-    }
+    expect(genomeProject().notebook).toBeUndefined();
+    expect(screen.queryByRole("article")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Project details" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "On this page" })).not.toBeInTheDocument();
     const aside = screen.getByRole("complementary");
     for (const skill of genomeProject().stack) expect(within(aside).getByText(skill)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Next paragraph" })).not.toBeInTheDocument();

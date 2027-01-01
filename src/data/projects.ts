@@ -1,8 +1,7 @@
 import { biomedicalDesignNotes } from "@/data/biomedical-design-notes";
 import { tnavReadme } from "@/data/t-nav-readme";
-import { humanGenomePaper } from "@/data/human-genome-paper";
 import humanGenomeFinal from "@/assets/human-genome-final.pdf.asset.json";
-import humanGenomeResearch from "@/assets/human-genome-research.pdf.asset.json";
+import humanGenomeResearch from "@/assets/human-genome-research-streaming.pdf.asset.json";
 import { dentsteinNotebook, type BilingualNotebook } from "@/data/dentstein-notes";
 import type { NoteSection } from "@/data/notes";
 import type { ProjectMediaItem } from "@/components/project-media";
@@ -477,7 +476,6 @@ export const projects: Project[] = [
       { href: humanGenomeFinal.url, label: "Read final paper" },
       { href: humanGenomeResearch.url, label: "View research notes" },
     ],
-    notebook: humanGenomePaper,
-    notebookTitle: "The Impact of the Human Genome Project on People's Lives",
+    details: [],
   },
 ];
