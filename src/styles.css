@@ -510,14 +510,14 @@
 .project-orbit-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; color: var(--foreground); background: color-mix(in oklab, var(--background) 92%, var(--surface)); border: 1px solid var(--border); box-shadow: 0 14px 24px color-mix(in oklab, var(--background) 65%, transparent); transition: border-color 300ms, box-shadow 300ms; }
 .project-orbit-slot[data-active="true"] .project-orbit-card, .project-orbit-card:hover { border-color: color-mix(in oklab, var(--neon) 45%, var(--border)); box-shadow: 0 20px 36px color-mix(in oklab, var(--background) 75%, transparent); }
 .project-orbit-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 5px; }
-.project-card-cover { border-bottom: 1px solid var(--border); }
+.project-card-cover { border-bottom: 1px solid var(--border); min-height: 0; height: var(--cover-height, auto); }
 .project-orbit-number { color: var(--muted-foreground); letter-spacing: 0.08em; }
 .project-orbit-choice[aria-pressed="true"] { color: var(--neon); background: color-mix(in oklch, var(--neon) 10%, var(--surface)); border-color: var(--neon); }
 @media (max-width: 639px) {
   .project-exhibition { --orbit-width: min(290px, calc(100vw - 64px)); --orbit-height: 475px; --orbit-spread: 690px; --orbit-depth: 120px; }
   .project-orbit-stage { height: 575px; perspective: 1300px; }
   .project-orbit-card h3 { font-size: 1.1rem; }
-  .project-orbit-card .project-card-cover { aspect-ratio: 1.85; }
+  .project-orbit-card .project-card-cover { aspect-ratio: 1.85; height: var(--cover-height-sm, auto); }
   .project-orbit-choice { font-size: 11px; }
 }
 
