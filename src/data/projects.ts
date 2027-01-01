@@ -489,7 +489,7 @@ export const projects: Project[] = [
     title: "Personal Logo Design",
     sub: "Visual identity",
     tag: "Designer",
-    tagline: "From handwritten initials to a personal identity.",
+    tagline: "\n",
     body: "A personal logo developed through letterform exploration and three sketch concepts, with the final design made in Adobe Illustrator.",
     stack: ["Adobe Illustrator", "Logo Design", "Typography", "Visual Identity", "Concept Development", "Sketching"],
     notebookTitle: "Design process",
