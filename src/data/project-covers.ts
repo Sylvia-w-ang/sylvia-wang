@@ -9,6 +9,7 @@ import airline from "@/assets/airline-stocks-cover.jpg.asset.json";
 import luxury from "@/assets/sustainable-luxury-cover.jpg.asset.json";
 import coffee from "@/assets/coffee-cover.jpg.asset.json";
 import cpr from "@/assets/cpr-cover.jpg.asset.json";
+import humanGenome from "@/assets/human-genome-paper-cover.jpg.asset.json";
 
 export type ProjectCover = { src: string; alt: string };
 
@@ -25,4 +26,5 @@ export const projectCovers: Record<string, ProjectCover> = {
   "sustainable-luxury": { src: luxury.url, alt: "Sustainable Luxury pitch deck cover slide" },
   "coffee-andradas": { src: coffee.url, alt: "The Coffee of Andradas pitch deck cover slide" },
   "femtech-cpr": { src: cpr.url, alt: "CPR4All pitch deck cover slide" },
+  "human-genome-project": { src: humanGenome.url, alt: "First page of Sylvia Wang's paper, The Impact of the Human Genome Project on People's Lives" },
 };

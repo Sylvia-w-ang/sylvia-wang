@@ -15,7 +15,7 @@ function groupBlocks(blocks: NoteBlock[]) {
 
 function NotebookArticle({ sections }: { sections: NoteSection[] }) {
   return (
-    <article className="min-w-0 space-y-14 md:space-y-20">
+    <article className="min-w-0 space-y-14 [overflow-wrap:anywhere] md:space-y-20">
       {sections.map((section, index) => (
         <section key={section.id} id={section.id} className="scroll-mt-28 border-t border-border pt-6">
           <p className="mb-3 font-mono text-xs text-neon">{String(index + 1).padStart(2, "0")}</p>

@@ -112,3 +112,6 @@
 
 - [x] Add restrained scroll entrances to reading sections, Notes rows, photo groups, and handwritten sign-off.
 - [x] Verify entrance/re-entry, keyboard access, and desktop/phone layouts without disrupting existing showcases.
+
+- [x] Add the Human Genome Project paper as case study 12 with continuous source content, a document cover, and both PDFs.
+- [x] Verify the new case study, carousel selection, navigation, and desktop/phone layouts.
