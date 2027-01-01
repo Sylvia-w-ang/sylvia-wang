@@ -116,3 +116,6 @@
 - [x] Add the Human Genome Project paper as case study 12 with a short introduction, document cover, and both PDF links (without transcribing the paper).
 - [x] Verify the new case study, carousel selection, navigation, and desktop/phone layouts.
 - [x] Verify both Human Genome document links and the concise page on desktop and phone.
+
+- [x] Add Personal Logo Design as case study 13 with all five process pages, individual descriptions, and the final Illustrator logo; no PDF link.
+- [x] Verify images, carousel selection, neighboring navigation, and desktop/phone layouts.

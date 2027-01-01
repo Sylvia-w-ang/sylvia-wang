@@ -40,6 +40,6 @@ describe("Human Genome Project case study", () => {
     for (const skill of genomeProject().stack) expect(within(aside).getByText(skill)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Next paragraph" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Previous project: CPR4All" })).toHaveAttribute("href", "/projects/femtech-cpr");
-    expect(screen.getByRole("button", { name: "Next project" })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "Next project: Personal Logo Design" })).toHaveAttribute("href", "/projects/personal-logo-design");
   });
 });
