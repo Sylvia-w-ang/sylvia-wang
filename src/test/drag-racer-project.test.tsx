@@ -25,20 +25,25 @@ describe("Drag Racer case study", () => {
     expect(projectCovers["drag-racer"]?.src).toBe(sidePhoto.url);
   });
 
-  it("shows five captioned images without adding a detailed write-up", () => {
+  it("includes the standard basics and five captioned images without a detailed write-up", () => {
     const project = dragRacerProject();
-    expect(project.body).toBe("");
+    expect(project.tag).toBe("Designer & Builder · September 2023");
+    expect(project.sub).toBe("Engineering Design Project");
+    expect(project.tagline).toBe("From initial sketches to a motorized wooden racer.");
+    expect(project.body).toBe("A motorized drag racer designed and built from initial sketches, with a wooden chassis, electric motor, gears, and battery connector.");
+    expect(project.stack).toEqual(["Sketching", "Electronics Fundamentals", "Woodworking", "Mechanical Assembly", "Prototyping"]);
     expect(project.details).toEqual([]);
     expect(project.notebook).toBeUndefined();
     expect(project.links).toBeUndefined();
     render(<ProjectDetailContent project={project} />);
+    expect(screen.getByRole("heading", { name: "SKILLS APPLIED" })).toBeVisible();
+    for (const skill of project.stack) expect(screen.getByText(skill)).toBeVisible();
     const gallery = screen.getByRole("region", { name: "Project photos and demonstrations" });
     expect(within(gallery).getAllByRole("img")).toHaveLength(5);
-    for (const caption of ["Side profile", "Initial body sketches", "Motor and gear layout", "Chassis and wheel assembly", "Motor and battery connector"]) {
+    for (const caption of ["Side view", "Initial sketches", "Component layout", "Bottom view", "Top view"]) {
       expect(within(gallery).getByText(caption)).toBeVisible();
     }
     expect(screen.queryByRole("region", { name: "Project details" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "SKILLS APPLIED" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Previous project: Personal Logo Design" })).toHaveAttribute("href", "/projects/personal-logo-design");
     expect(screen.getByRole("button", { name: "Next project" })).toBeDisabled();
   });
