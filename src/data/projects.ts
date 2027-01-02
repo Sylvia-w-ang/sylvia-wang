@@ -551,7 +551,7 @@ export const projects: Project[] = [
   },
   {
     slug: "drag-racer",
-    tag: "Designer & Builder · September 2023",
+    tag: "Designer & Builder · September 2023 — October 2023",
     title: "Drag Racer",
     sub: "Engineering Design Project",
     tagline: "From initial sketches to a motorized wooden racer.",
