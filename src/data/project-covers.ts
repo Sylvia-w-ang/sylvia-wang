@@ -11,6 +11,7 @@ import coffee from "@/assets/coffee-cover.jpg.asset.json";
 import cpr from "@/assets/cpr-cover.jpg.asset.json";
 import humanGenome from "@/assets/human-genome-paper-cover.jpg.asset.json";
 import personalLogo from "@/assets/personal-logo-final.png.asset.json";
+import dragRacerSide from "@/assets/drag-racer-side.jpg.asset.json";
 
 export type ProjectCover = { src: string; alt: string; height?: number; heightSmall?: number };
 
@@ -29,4 +30,5 @@ export const projectCovers: Record<string, ProjectCover> = {
   "femtech-cpr": { src: cpr.url, alt: "CPR4All pitch deck cover slide" },
   "human-genome-project": { src: humanGenome.url, alt: "First page of Sylvia Wang's paper, The Impact of the Human Genome Project on People's Lives", height: 210, heightSmall: 150 },
   "personal-logo-design": { src: personalLogo.url, alt: "Sylvia Wang’s final personal logo made in Adobe Illustrator", height: 210, heightSmall: 150 },
+  "drag-racer": { src: dragRacerSide.url, alt: "Side view of Sylvia Wang’s blue and white motorized drag racer" },
 };

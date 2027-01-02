@@ -24,7 +24,7 @@ describe("Human Genome Project case study", () => {
     expect(projects[11]?.slug).toBe("human-genome-project");
     expect(projects[10]?.slug).toBe("femtech-cpr");
     expect(genomeProject().links).toEqual([
-      { href: finalPaper.url, label: "Read final paper" },
+      { href: finalPaper.url, label: "Read final research project" },
       { href: researchNotes.url, label: "View research notes" },
     ]);
     expect(projectCovers["human-genome-project"]?.src).toMatch(/^\/__l5e\/assets-v1\//);

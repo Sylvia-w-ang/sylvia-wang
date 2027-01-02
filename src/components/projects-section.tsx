@@ -121,7 +121,7 @@ export function ProjectsSection() {
                   <span className="project-orbit-number mb-2 font-mono text-xs">{"\n"}</span>
                   <h3 className="text-xl font-semibold leading-tight group-hover:text-neon">{project.title}</h3>
                   {project.sub && <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">{project.sub}</p>}
-                  <p className="mt-4 text-sm leading-6 text-muted-foreground">{project.tagline}</p>
+                  {project.tagline && <p className="mt-4 text-sm leading-6 text-muted-foreground">{project.tagline}</p>}
                   {project.award && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-amber"><Award className="mt-0.5 size-4 shrink-0" />{project.award}</p>}
                   <span className="mt-auto flex items-center justify-between border-t border-border pt-3 font-mono text-xs text-neon">VIEW CASE STUDY<DirectionalArrow animate /></span>
                 </div>

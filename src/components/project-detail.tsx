@@ -12,10 +12,11 @@ export function ProjectDetailContent({ project }: { project: Project }) {
   const sections = project.details ?? (project.body && !project.notebook ? [{ heading: "Project overview", body: project.body }] : []);
   // A project with no separate detail sections lets its notebook carry the main description.
   const mainNotebook = project.notebook && sections.length === 0 ? project.notebook : undefined;
+  const hasOverview = Boolean(mainNotebook || sections.length || project.stack.length || project.award);
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-20">
+      {hasOverview && <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-20">
         <div className="min-w-0">
           {mainNotebook
             ? <ProjectNotebook key={project.slug} sections={mainNotebook} title={project.notebookTitle ?? "Design notebook"} layout="main" />
@@ -32,7 +33,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
             <p className="mt-4 text-sm leading-7 text-muted-foreground">{project.award}</p>
           </section>}
         </aside>
-      </div>
+      </div>}
       {project.media && <ProjectMedia key={project.slug} items={project.media} layout={project.mediaLayout} />}
       {project.notebook && !mainNotebook && <ProjectNotebook key={project.slug} sections={project.notebook} title={project.notebookTitle ?? "Design notebook"} />}
       {project.bilingualNotebook && <BilingualProjectNotebook key={project.slug} notebook={project.bilingualNotebook} />}

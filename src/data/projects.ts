@@ -26,6 +26,11 @@ import logoIdeaOne from "@/assets/personal-logo-process-3.jpg.asset.json";
 import logoIdeaTwo from "@/assets/personal-logo-process-4.jpg.asset.json";
 import logoIdeaThree from "@/assets/personal-logo-process-5.jpg.asset.json";
 import logoFinal from "@/assets/personal-logo-final.png.asset.json";
+import dragRacerSide from "@/assets/drag-racer-side.jpg.asset.json";
+import dragRacerChassis from "@/assets/drag-racer-chassis.jpg.asset.json";
+import dragRacerMotor from "@/assets/drag-racer-motor.jpg.asset.json";
+import dragRacerSketchViews from "@/assets/drag-racer-sketch-views.png.asset.json";
+import dragRacerSketchMechanism from "@/assets/drag-racer-sketch-mechanism.png.asset.json";
 
 export type Project = {
   slug: string;
@@ -544,4 +549,56 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "drag-racer",
+    title: "Drag Racer",
+    tagline: "",
+    body: "",
+    stack: [],
+    details: [],
+    mediaLayout: "collage",
+    media: [
+      {
+        type: "image",
+        src: dragRacerSide.url,
+        alt: "Side view of the blue and white motorized drag racer",
+        caption: "Side profile",
+        width: 1800,
+        height: 1350,
+      },
+      {
+        type: "image",
+        src: dragRacerSketchViews.url,
+        alt: "Hand-drawn drag racer body sketches from side and front views",
+        caption: "Initial body sketches",
+        width: 324,
+        height: 130,
+      },
+      {
+        type: "image",
+        src: dragRacerSketchMechanism.url,
+        alt: "Annotated drag racer sketch labeling the switch, axles, motor, gears, battery connector, and straws",
+        caption: "Motor and gear layout",
+        width: 320,
+        height: 206,
+      },
+      {
+        type: "image",
+        src: dragRacerChassis.url,
+        alt: "Top view of the drag racer chassis, wheels, axles, and gears",
+        caption: "Chassis and wheel assembly",
+        width: 1800,
+        height: 1350,
+      },
+      {
+        type: "image",
+        src: dragRacerMotor.url,
+        alt: "Close-up of the drag racer motor, wiring, and battery connector",
+        caption: "Motor and battery connector",
+        width: 1350,
+        height: 1800,
+      },
+    ],
+  },
+
 ];
