@@ -554,7 +554,7 @@ export const projects: Project[] = [
     tag: "Designer & Builder · September 2023 — October 2023",
     title: "Drag Racer",
     sub: "Engineering Design Project",
-    tagline: "From initial sketches to a motorized wooden racer.",
+    tagline: "\n",
     body: "A motorized drag racer designed and built from initial sketches, with a wooden chassis, electric motor, gears, and battery connector.",
     stack: ["Sketching", "Electronics Fundamentals", "Woodworking", "Mechanical Assembly", "Prototyping"],
     details: [],
